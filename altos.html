@@ -998,7 +998,8 @@ R.log=function(){
    <p class="small muted">목소리 목록이 비어 있거나 소리가 안 나면, 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 Google 음성 엔진과 영어 음성 데이터를 설치하세요.</p></div>
    <label class="f" for="sRate">기본 속도</label><select id="sRate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${st.prefs.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
    <div class="row" style="margin-top:22px"><button class="btn sm" id="sExport">기록 내보내기</button><button class="btn sm" id="sReset">기록 초기화</button></div>
-   <p class="small muted">기록은 이 휴대폰 안에만 저장됩니다. 비용이 들지 않고, 인터넷이 끊겨도 열립니다.</p>`;
+   <p class="small muted">기록은 이 휴대폰 안에만 저장됩니다. 비용이 들지 않고, 인터넷이 끊겨도 열립니다.</p>
+   <p class="small muted">앱 버전: ${BUILD}</p>`;
   $('#sVoice').onchange=e=>{st.prefs.voice=e.target.value;save()};
   $('#sNat').onchange=e=>{st.prefs.natural=e.target.value==='1';save();$('#sDev').hidden=st.prefs.natural};
   $('#sDl').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const all=[...new Set(Object.values(ITEMS).map(x=>audioUrl(x.say||x.en)))];let n=0,f=0;
@@ -1034,7 +1035,16 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('altos-sw.js').catch(()=>{});
+const BUILD='2026-12-16 자연 음성';
+/* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.register('altos-sw.js',{updateViaCache:'none'}).then(reg=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded)return;reloaded=true;
+    if(P.on){toast('새 버전이 준비됐습니다. 연습을 마치면 앱을 다시 열어 주세요');return}location.reload()});
+}
 
 /* ================= init ================= */
 setMain(false);

@@ -1,10 +1,10 @@
 /* 알토스 영어 페이지 오프라인 캐시 — 항상 네트워크 먼저, 끊겼을 때만 캐시 */
-const CACHE = 'altos-v5';
+const CACHE = 'altos-v6';
 const AUDIO = 'altosaudio-1'; /* 음성 파일은 내용이 바뀌면 이름이 바뀌므로 따로 오래 보관 */
 const PRE = ['altos.html', 'altos.webmanifest', 'altos-icon-192.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   if (font) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req);
-      const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => hit);
+      const net = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => hit);
       return hit || net;
     }));
     return;
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(new Promise(resolve => {
     let done = false;
     const cached = () => caches.match(req, { ignoreSearch: true });
-    const net = fetch(req).then(r => {
+    const net = fetch(req, { cache: 'no-cache' }).then(r => {
       if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
       return r;
     });

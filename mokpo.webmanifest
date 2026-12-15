@@ -3,7 +3,7 @@
   "short_name": "목포",
   "description": "10/8~10/10 목포 일정 · 지금 할 일 · 1/N 정산",
   "start_url": "./mokpo.html",
-  "scope": "./",
+  "scope": "./mokpo",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",

@@ -4,7 +4,7 @@
   "description": "핵심 문장 40, 표현 115, 패턴 저널, 1분 모놀로그",
   "id": "./altos.html",
   "start_url": "./altos.html",
-  "scope": "./",
+  "scope": "./altos",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",

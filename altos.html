@@ -208,6 +208,12 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:0;border-
 .settings .rowi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .settings label{font-size:14px;color:var(--ink-2);font-weight:600;min-width:84px}
 .settings input[type=date]{width:auto}
+.install{margin-top:18px;border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.install img{width:44px;height:44px;border-radius:10px;flex:none}
+.install .ib{flex:1 1 220px;min-width:0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.install .ib b{color:var(--ink);font-size:15px}
+.install ol{margin:6px 0 0;padding-left:18px}
+.install .x2{appearance:none;border:none;background:none;color:var(--ink-3);font-size:13px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;
   font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -226,6 +232,11 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:0;border-
     <span class="fact">문장 <b>40</b></span>
     <span class="fact">표현 <b>115</b></span>
     <span class="fact">패턴 <b>8</b> · 모놀로그 <b>5</b></span>
+  </div>
+  <div class="install" id="install" hidden>
+    <img src="altos-icon-192.png" alt="">
+    <div class="ib" id="installMsg"></div>
+    <div class="btnrow" id="installAct"></div>
   </div>
 </header>
 
@@ -908,6 +919,42 @@ $('#resetBtn').onclick=e=>{const b=e.currentTarget;if(!resetArm){resetArm=true;b
 /* 홈 화면 앱: 오프라인 캐시 */
 if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))
   navigator.serviceWorker.register('altos-sw.js',{scope:'./altos'}).catch(()=>{});
+/* 홈 화면 설치 안내 */
+(function(){
+  const box=$('#install'), msg=$('#installMsg'), act=$('#installAct');
+  const ua=navigator.userAgent;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone||localStorage.getItem('altos-install-hide')===TODAY)return;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(ua);
+  const inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|Slack|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  const url=location.href.split('#')[0];
+  const hide='<button class="x2" id="installHide" aria-label="오늘 그만 보기">✕</button>';
+  const show=(m,a)=>{msg.innerHTML=m;act.innerHTML=(a||'')+hide;box.hidden=false;
+    $('#installHide').onclick=()=>{box.hidden=true;try{localStorage.setItem('altos-install-hide',TODAY)}catch(e){}}};
+  const copyBtn='<button class="btn sm" id="copyUrl">주소 복사</button>';
+  const bindCopy=()=>{const b=$('#copyUrl');if(b)b.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('주소를 복사했습니다'),()=>prompt('주소를 복사하세요',url))}};
+  if(inapp){
+    const kakao=/KAKAOTALK/i.test(ua);
+    show(`<b>지금은 앱 안의 브라우저라 설치가 안 됩니다</b><br>${ios?'Safari':'Chrome'}에서 열어야 홈 화면에 추가할 수 있습니다.${kakao?'':' 오른쪽 위 메뉴의 "다른 브라우저로 열기"를 누르거나 주소를 복사해 붙여 넣으세요.'}`,
+      (kakao?`<a class="btn sm ink" href="kakaotalk://web/openExternal?url=${encodeURIComponent(url)}">${ios?'Safari로':'Chrome으로'} 열기</a>`:'')+copyBtn);
+    bindCopy();return;
+  }
+  if(ios){
+    const safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|Whale|NAVER/.test(ua);
+    show(safari?`<b>홈 화면에 추가하기</b><ol><li>아래쪽(또는 위쪽) <b>공유 버튼</b> ⬆︎ 누르기</li><li><b>홈 화면에 추가</b> 선택 → 추가</li></ol>`
+      :`<b>홈 화면에 추가하기</b><br>iOS 16.4 이상이면 이 브라우저의 공유 버튼 → 홈 화면에 추가로 됩니다. 메뉴에 없으면 Safari에서 열어 주세요.`, safari?'':copyBtn);
+    bindCopy();return;
+  }
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+    show('<b>홈 화면 앱으로 설치</b><br>주소창 없이 앱처럼 열리고, 인터넷이 끊겨도 열립니다.','<button class="btn sm ink" id="doInstall">설치</button>');
+    $('#doInstall').onclick=async()=>{deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted'){box.hidden=true;toast('설치했습니다')}};
+  });
+  window.addEventListener('appinstalled',()=>{box.hidden=true});
+  if(android)setTimeout(()=>{if(!deferred&&box.hidden){
+    show('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>(또는 앱 설치)를 누르세요. 이미 설치했다면 홈 화면에서 "알토스 영어"를 찾아 주세요.');}},2500);
+})();
 /* init */
 const h=location.hash.slice(1);
 showTab(RENDER[h]?h:'today');

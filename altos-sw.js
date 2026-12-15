@@ -1,5 +1,5 @@
 /* 알토스 영어 페이지 오프라인 캐시 — 항상 네트워크 먼저, 끊겼을 때만 캐시 */
-const CACHE = 'altos-v1';
+const CACHE = 'altos-v2';
 const PRE = ['altos.html', 'altos.webmanifest', 'altos-icon-192.png'];
 
 self.addEventListener('install', e => {

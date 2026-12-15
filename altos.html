@@ -53,12 +53,18 @@ h2 small{display:block;font:600 15px/1.3 var(--en);color:var(--ink3);letter-spac
 .card.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--accs)}
 .en{font:500 19px/1.5 var(--en);color:var(--ink);margin:0;letter-spacing:-.003em}
 .kr{font:400 15px/1.55 var(--kr);color:var(--ink2);margin:6px 0 0}
+.bad{display:flex;gap:8px;align-items:baseline;margin:0 0 8px;font-size:15px;color:#a3402c;text-decoration:line-through;text-decoration-color:rgba(163,64,44,.5)}
+.bad span{flex:none;text-decoration:none;display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#c9573f;border-radius:5px;padding:1px 6px;letter-spacing:.02em}
+.good-l{margin:0 0 2px;font-size:11.5px;font-weight:700;color:var(--ok)}
+.ic.fav{min-width:40px;padding:0 10px;font-size:18px;color:var(--acc)}
+.ic.fav.faved{background:var(--accs);border-color:#f6c9bd}
 .tip{font-size:13px;color:var(--ink3);margin:6px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .hide-kr .kr,.hide-kr .tip{display:none}
 .hide-en .en{display:none}
 .hide-en .kr{font-size:17px;color:var(--ink);font-weight:500;margin-top:0}
-.acts{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.acts .ic{padding:0 10px}
 .ic{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:99px;min-width:44px;height:40px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 .ic svg{width:15px;height:15px}
 .ic.play{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -675,6 +681,166 @@ const BIZ = [
    ["So my suggestion is simple.","그래서 제 제안은 간단합니다.","스토리를 요청으로 연결하는 다리."]]}
  ]}
 ];
+/* ============ 스몰토크 · 원어민 표현 ============ */
+const SMALL={id:'small', name:'스몰토크', en:'Small Talk', desc:'화상회의 시작, 고객사 식사, 네트워킹에서 어색하지 않게 대화를 여닫는 말',
+ scripts:[
+  {id:'t1', t:'화상회의 시작 전 1분', lines:[
+   ["Hey, good to see you again. How've you been?","다시 뵙네요. 그동안 어떻게 지내셨어요?"],
+   ["Pretty good, thanks. It's been a busy few weeks, but in a good way.","잘 지냈어요. 몇 주 바빴는데, 좋은 쪽으로요."],
+   ["Oh, nice. Anything exciting going on?","오, 좋네요. 재밌는 일 있으셨어요?"],
+   ["We just wrapped up a big project, so I'm finally catching my breath.","큰 프로젝트를 막 끝내서 이제야 좀 숨을 돌리고 있어요."],
+   ["Good for you. You've earned it.","잘됐네요. 그럴 자격 있으세요."],
+   ["Thanks. Anyway, I know we've got a lot to cover, so shall we dive in?","고마워요. 아무튼 다룰 게 많으니 시작할까요?"]]},
+  {id:'t2', t:'고객사와 저녁 자리', lines:[
+   ["Thanks so much for having us tonight. This place is great.","오늘 자리 마련해 주셔서 정말 감사합니다. 여기 정말 좋네요."],
+   ["Have you been here before?","전에 와 보신 적 있으세요?"],
+   ["I'd love to hear your recommendation. What's good here?","추천 메뉴 듣고 싶어요. 여기 뭐가 맛있어요?"],
+   ["So, how long have you been with the company?","회사에는 얼마나 계셨어요?"],
+   ["That's impressive. You must have seen a lot of changes.","대단하시네요. 변화를 많이 보셨겠어요."],
+   ["What do you like to do when you're not working?","일 안 하실 때는 뭐 하는 걸 좋아하세요?"],
+   ["This was really nice. Let's do it again sometime.","정말 즐거웠어요. 언제 또 해요."]]},
+  {id:'t3', t:'컨퍼런스 네트워킹', lines:[
+   ["Hi, I don't think we've met. I'm Jinyoung.","안녕하세요, 처음 뵙는 것 같아요. 진영입니다."],
+   ["What brings you to the conference?","이 컨퍼런스는 어떻게 오셨어요?"],
+   ["What did you think of the last session?","방금 세션 어떠셨어요?"],
+   ["That's interesting. How did you get into that?","흥미롭네요. 그 일은 어떻게 시작하셨어요?"],
+   ["It was great talking to you. Do you mind if I connect with you on LinkedIn?","이야기 나눠서 즐거웠어요. 링크드인으로 연결해도 될까요?"],
+   ["I'll let you go, but let's stay in touch.","이제 놓아 드릴게요. 계속 연락하고 지내요."]]}
+ ],
+ groups:[
+  {t:'첫인사, 안부', en:'Greetings', items:[
+   ["Good to see you again.","다시 뵙게 되어 반가워요.","Nice to meet you는 처음 만날 때만. 두 번째부터는 see."],
+   ["How've you been?","그동안 어떻게 지내셨어요?","오랜만일 때. How are you보다 대화가 이어집니다."],
+   ["How's your week going so far?","이번 주는 어떠세요?","주중 미팅 첫마디로 가장 무난합니다."],
+   ["Pretty good, thanks. How about you?","잘 지내요, 고마워요. 그쪽은요?","I'm fine, thank you, and you? 대신."],
+   ["Can't complain.","그럭저럭 괜찮아요.","불평할 게 없다 = 꽤 괜찮다. 원어민이 자주 씁니다."],
+   ["It's been a while!","오랜만이에요!","Long time no see보다 자연스럽습니다."]]},
+  {t:'화상회의 시작', en:'Video call openers', items:[
+   ["Can you hear me okay?","제 소리 잘 들리세요?",""],
+   ["Sorry, you're breaking up a little.","죄송해요, 소리가 조금 끊겨요.","break up = 소리가 끊기다."],
+   ["I think you're on mute.","음소거 되어 있으신 것 같아요.",""],
+   ["Let's give it another minute for the others to join.","다른 분들 들어오시게 1분만 더 기다릴게요.",""],
+   ["Where are you calling in from today?","오늘 어디서 접속하셨어요?","재택, 출장 등 대화를 열기 좋은 질문."],
+   ["Sorry I'm a couple of minutes late. My last meeting ran over.","몇 분 늦어서 죄송해요. 앞 회의가 길어졌어요.","run over = 예정 시간을 넘기다."]]},
+  {t:'주말, 근황', en:'Weekends & life', items:[
+   ["Did you get up to anything fun this weekend?","주말에 재밌는 거 하셨어요?","get up to = 뭔가를 하다(구어)."],
+   ["Nothing special, just took it easy.","특별한 건 없고 그냥 쉬었어요.","take it easy = 푹 쉬다."],
+   ["I finally got some rest. I really needed it.","드디어 좀 쉬었어요. 정말 필요했거든요.",""],
+   ["Any plans for the holidays?","연휴에 계획 있으세요?",""],
+   ["Things have been pretty hectic lately.","요즘 꽤 정신없었어요.","hectic = 정신없이 바쁜."],
+   ["I'm swamped this week, but it should calm down soon.","이번 주는 일에 파묻혀 있는데 곧 좀 나아질 거예요.","swamped = 일이 넘쳐서 바쁜."]]},
+  {t:'날씨, 출장', en:'Weather & travel', items:[
+   ["It's freezing out there today.","오늘 밖이 엄청 추워요.",""],
+   ["The weather's been all over the place lately.","요즘 날씨가 오락가락해요.","all over the place = 들쭉날쭉한."],
+   ["How was your flight?","비행은 어떠셨어요?","출장 온 상대에게 가장 먼저."],
+   ["Are you still jet-lagged?","아직 시차 적응 중이세요?",""],
+   ["Is this your first time in Seoul?","서울은 처음이세요?",""],
+   ["If you have some free time, I'd be happy to recommend a few places.","시간 나시면 몇 군데 추천해 드릴게요.",""]]},
+  {t:'반응, 맞장구', en:'Reactions', items:[
+   ["That makes sense.","그렇겠네요. 이해돼요.","I understand보다 부드럽고 자주 씁니다."],
+   ["Fair enough.","그럴 만하네요. 일리 있어요.","상대 의견을 수긍할 때."],
+   ["No way! That's amazing.","말도 안 돼요! 대단하네요.","놀라움, 감탄."],
+   ["Oh, I didn't know that.","오, 그건 몰랐네요.",""],
+   ["That sounds tough. How are you holding up?","힘드셨겠어요. 괜찮으세요?","hold up = 버티다. 공감 표현."],
+   ["Good for you!","잘됐네요!","상대의 좋은 소식에."],
+   ["I know what you mean.","무슨 말인지 알아요.",""]]},
+  {t:'대화 이어 가기', en:'Keeping it going', items:[
+   ["How did you get into that?","그 일은 어떻게 시작하게 되셨어요?","상대 이야기를 깊게 듣는 질문."],
+   ["What's that like?","그건 어때요?","짧지만 상대가 길게 답하게 만드는 질문."],
+   ["What do you enjoy most about it?","그게 어떤 점이 제일 좋으세요?",""],
+   ["Speaking of which, have you tried the new place downstairs?","말 나온 김에, 아래층 새로 생긴 곳 가 보셨어요?","speaking of which = 말 나온 김에. 화제 전환."],
+   ["That reminds me of something that happened last week.","그러고 보니 지난주에 있었던 일이 생각나네요.",""],
+   ["What do you like to do outside of work?","일 외에는 뭐 하는 걸 좋아하세요?","What's your hobby?보다 자연스럽습니다."]]},
+  {t:'식사, 회식', en:'Meals with clients', items:[
+   ["Thanks so much for having us.","초대해 주셔서 정말 감사합니다.",""],
+   ["What would you recommend?","뭘 추천하세요?",""],
+   ["Do you have any dietary restrictions?","못 드시는 음식 있으세요?","해외 고객 식사 전 꼭 확인."],
+   ["This is on me.","이건 제가 낼게요.","It's my treat도 가능."],
+   ["Let's call it a night.","오늘은 여기까지 하죠.","자리를 마무리할 때."],
+   ["Cheers to a great partnership.","좋은 파트너십을 위해, 건배.","원샷은 bottoms up. 하지만 강요하는 뉘앙스."]]},
+  {t:'자연스럽게 끝내기', en:'Wrapping up', items:[
+   ["I'll let you go. I know you're busy.","바쁘실 텐데 이만 놓아 드릴게요.","대화를 정중하게 끝내는 대표 문장."],
+   ["It was great catching up.","근황 나눠서 즐거웠어요.","catch up = 밀린 이야기를 나누다."],
+   ["Let's grab coffee sometime.","언제 커피 한잔해요.",""],
+   ["Let's stay in touch.","계속 연락하고 지내요.",""],
+   ["Have a good rest of your day.","남은 하루 잘 보내세요.","Have a nice day보다 자연스러운 마무리."],
+   ["Talk soon!","곧 또 얘기해요!",""]]}
+ ]};
+
+/* 원어민 표현: [자연스러운 표현, 뜻, 왜, 흔히 쓰는 어색한 표현] */
+const FIX={id:'fix', name:'원어민 표현', en:'Sound Like a Native', desc:'한국인이 흔히 쓰지만 어색하거나 틀린 표현을, 원어민이 실제로 쓰는 세련된 표현으로 바꿉니다',
+ scripts:[],
+ groups:[
+  {t:'인사와 반응', en:'Greetings & replies', items:[
+   ["Pretty good, thanks. You?","잘 지내요, 당신은요?","교과서 문장은 대본처럼 들립니다. 짧고 가볍게.","I'm fine, thank you. And you?"],
+   ["Nice to see you again.","다시 뵙게 되어 반가워요.","meet은 처음 만날 때만 씁니다.","Nice to meet you again."],
+   ["It's been a while.","오랜만이에요.","틀린 건 아니지만 장난스럽게 들립니다. 업무 자리에선 이쪽.","Long time no see."],
+   ["Sure, no problem.","네, 물론이죠.","OK, OK를 반복하면 성의 없게 들립니다.","OK, OK."],
+   ["You're welcome. / Happy to help.","천만에요. 도움이 돼서 기뻐요.","Of course는 '당연히 해야 할 일'처럼 들릴 수 있습니다.","Of course. (감사 인사에 대한 답으로)"],
+   ["Sorry, could you say that again?","죄송한데 다시 말씀해 주시겠어요?","What?은 무례하게 들립니다. Pardon?도 다소 격식체.","What?"]]},
+  {t:'콩글리시 단어', en:'Konglish words', items:[
+   ["You've got this!","파이팅! 할 수 있어요!","fighting은 '싸우는 중'이라는 뜻입니다.","Fighting!"],
+   ["laptop","노트북","notebook은 공책입니다.","notebook"],
+   ["cell phone / phone","핸드폰","handphone은 영어권에서 거의 안 씁니다.","handphone"],
+   ["signature","(서류) 사인","sign은 표지판. 연예인 사인은 autograph.","sign"],
+   ["slides / deck","PPT 자료","PPT는 파일 형식 이름. 회의 자료는 slides나 deck.","PPT"],
+   ["social media","SNS","SNS는 영어권에서 잘 안 쓰는 약어입니다.","SNS"],
+   ["team retreat / offsite","워크숍, MT","MT는 통하지 않습니다.","MT"],
+   ["It's on the house.","서비스예요(무료).","service는 무료라는 뜻이 아닙니다.","It's service."],
+   ["window shopping","아이쇼핑","eye shopping은 콩글리시입니다.","eye shopping"],
+   ["repair service / customer support","A/S","after-sales service는 통하지만 A/S라고만 하면 못 알아듣습니다.","A/S"]]},
+  {t:'몸 상태, 일정', en:'Health & plans', items:[
+   ["I'm not feeling well today.","오늘 컨디션이 안 좋아요.","condition은 질병이나 상태를 뜻해 심각하게 들립니다.","My condition is bad."],
+   ["I have plans tonight.","오늘 밤 약속 있어요.","promise는 '맹세, 약속하다'. 일정은 plans.","I have a promise tonight."],
+   ["I have a meeting at three.","3시에 미팅 있어요.","미팅이 진행되는 상황이 아니라면 have.","I'm meeting at three."],
+   ["I'm running a bit late.","조금 늦을 것 같아요.","be late는 이미 늦은 것. 가는 중이면 running late.","I will be late a little."],
+   ["Let's push it to next week.","다음 주로 미루죠.","delay보다 회의 일정엔 push, move가 자연스럽습니다.","Let's delay it to next week."],
+   ["I'm off tomorrow.","내일 쉬어요(휴가예요).","I'm on vacation도 가능. rest는 '휴식을 취하다'.","Tomorrow I rest."]]},
+  {t:'메일, 메신저', en:'Email & chat', items:[
+   ["Could you take a look at this when you get a chance?","시간 되실 때 이거 한번 봐 주시겠어요?","Please check는 지시처럼 들립니다.","Please check."],
+   ["Just a quick reminder about tomorrow's meeting.","내일 미팅 관련해 짧게 다시 알려 드려요.","Don't forget은 상대를 의심하는 느낌을 줍니다.","Don't forget tomorrow's meeting."],
+   ["I hope you're doing well.","잘 지내고 계시길 바랍니다.","How are you?로 메일을 시작하면 답을 요구하는 느낌.","How are you? (메일 첫 문장)"],
+   ["Let me know if you have any questions.","궁금한 점 있으면 알려 주세요.","If you have questions, ask me.는 딱딱합니다.","If you have any questions, please ask me."],
+   ["Thanks for getting back to me.","답장 주셔서 감사합니다.","reply를 쓸 수도 있지만 get back to가 훨씬 자연스럽습니다.","Thank you for your reply."],
+   ["I'll keep you posted.","진행 상황 계속 알려 드릴게요.","I will inform you는 공문처럼 딱딱합니다.","I will inform you."],
+   ["Sorry for the late reply.","답장이 늦어 죄송합니다.","late answer는 퀴즈 답처럼 들립니다.","Sorry for the late answer."]]},
+  {t:'회의에서', en:'In meetings', items:[
+   ["Could I ask a quick question?","간단히 질문 하나 드려도 될까요?","I have a question도 되지만, 허락을 구하면 더 세련됩니다.","I have a question."],
+   ["I see your point, but...","말씀하신 뜻은 알겠는데요...","No, I disagree는 대화를 닫습니다.","No, I don't agree."],
+   ["Let's circle back to that later.","그건 나중에 다시 얘기하죠.","next time은 '다음 회의 때'로 들립니다.","Let's talk about it next time."],
+   ["Just to be on the same page...","서로 같은 이해인지 확인하자면...","Do you understand?는 상대 능력을 의심하는 질문.","Do you understand?"],
+   ["Does that make sense?","이해가 되셨나요? (제 설명이 괜찮았나요?)","설명한 사람의 책임으로 돌리는 정중한 확인.","Do you understand?"],
+   ["That's a good point.","좋은 지적이에요.","Good question은 남발하면 기계적으로 들립니다.","Good question. Good question."],
+   ["Can you give me a ballpark figure?","대략적인 숫자를 알려 주실 수 있나요?","ballpark = 대략. 견적 이야기에서 아주 자주 씁니다.","Can you tell me the approximate number?"]]},
+  {t:'너무 직설적인 말 부드럽게', en:'Softening', items:[
+   ["I'm afraid that won't work for us.","죄송하지만 저희에겐 어려울 것 같습니다.","It's impossible은 문을 닫아 버립니다.","It's impossible."],
+   ["That might be a bit tricky.","그건 조금 까다로울 수 있어요.","원어민은 거절을 이렇게 돌려 말합니다.","That is difficult."],
+   ["Would it be possible to move the deadline?","마감을 조정하는 게 가능할까요?","명령문 대신 가능성을 묻습니다.","Change the deadline, please."],
+   ["I was wondering if you could help me with this.","혹시 이거 좀 도와주실 수 있을까 해서요.","Help me.는 너무 직접적입니다.","Please help me."],
+   ["I'd suggest we go with option B.","B안으로 가는 걸 제안드려요.","You should는 가르치는 말투로 들립니다.","You should choose option B."],
+   ["Unfortunately, we can't go lower on price.","아쉽게도 가격은 더 낮추기 어렵습니다.","No discount.는 협상을 끝냅니다.","No more discount."]]},
+  {t:'세련되게 업그레이드', en:'Level up', items:[
+   ["This is critical for us.","이건 저희에게 정말 중요합니다.","very important보다 무게감이 있습니다.","This is very very important."],
+   ["I'm confident this will work.","분명 효과가 있을 거라 확신합니다.","I think를 줄이면 자신감 있게 들립니다.","I think maybe this will work."],
+   ["It's a no-brainer.","고민할 필요도 없는 선택이에요.","아주 쉬운 결정이라는 구어. 확신을 줄 때.","It is a very easy decision."],
+   ["Let me walk you through it.","차근차근 설명해 드릴게요.","explain보다 친절하고 자연스럽습니다.","I will explain it to you."],
+   ["We're on track to hit our target.","목표를 달성할 수 있는 궤도에 있어요.","on track = 계획대로 가고 있는.","We will probably achieve the goal."],
+   ["Here's the bottom line.","결론은 이겁니다.","핵심을 짚을 때. In conclusion은 발표문처럼 딱딱합니다.","In conclusion,"],
+   ["That's a game changer.","판도를 바꾸는 일이에요.","very good change보다 임팩트가 있습니다.","It is a very good change."],
+   ["I'll take care of it.","제가 처리할게요.","I will do it도 되지만 책임감이 더 느껴집니다.","I will do it."]]},
+  {t:'원어민 업무 구어', en:'Everyday work idioms', items:[
+   ["Thanks for the heads-up.","미리 알려 줘서 고마워요.","heads-up = 미리 주는 알림.",""],
+   ["Let's touch base next week.","다음 주에 잠깐 연락해서 확인하죠.","touch base = 짧게 연락해 상황을 맞추다.",""],
+   ["I'm on it.","바로 할게요.","요청을 받았을 때 짧고 믿음직한 답.",""],
+   ["No worries.","괜찮아요, 신경 쓰지 마세요.","사과나 감사에 대한 가벼운 답.",""],
+   ["Sounds good.","좋아요.","제안에 동의할 때 가장 많이 쓰는 말.",""],
+   ["Let's take this offline.","이건 회의 끝나고 따로 얘기하죠.","회의 중 길어지는 주제를 분리할 때.",""],
+   ["I'll loop you in.","당신도 (메일, 논의에) 포함시킬게요.","loop in = 논의에 끼워 주다.",""],
+   ["Can we get the ball rolling?","시작해 볼까요?","get the ball rolling = 일을 시작하다.",""],
+   ["That's above my pay grade.","그건 제 권한 밖이에요.","가볍게 결정권이 없음을 말할 때.",""],
+   ["We're back to square one.","원점으로 돌아왔네요.","square one = 출발점.",""]]}
+ ]};
+BIZ.unshift(SMALL,FIX);
 
 const CORE = new Set([1,4,8,12,13,14,15,17,19,23,24,25,26,28,29,30,31,33,34,35,38,39,40,41,42,45,46,47,48,50,51,53,54,58,59,60,61,66,70,71,73,77,81,83,90,92,93,95,96,98,103,105,107,108,110,111,112]);
 /* ================= helpers ================= */
@@ -697,6 +863,7 @@ const KEY='altos-biz-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 let st=Object.assign({reps:{},known:{},days:{},prefs:{}},load()||{});
 st.prefs=Object.assign({show:'both',rate:0.95,gap:'mid',rep:1,mode:'shadow',voice:''},st.prefs||{});
+st.fav=st.fav||{};
 if(st.prefs.natural===undefined){st.prefs.natural=true;st.prefs.rate=1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function addRep(id){st.reps[id]=(st.reps[id]||0)+1;st.days[TODAY]=(st.days[TODAY]||0)+1;save();head()}
@@ -707,7 +874,7 @@ function streak(){let n=0,d=TODAY;if(!st.days[d])d=addDays(d,-1);while(st.days[d
 const ITEMS={};const SECITEMS={};
 BIZ.forEach(sec=>{
   SECITEMS[sec.id]=[];
-  sec.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{const o={id:`${sec.id}.g${gi}.${ii}`,en:it[0],kr:it[1],tip:it[2]||'',sec:sec.id,g:gi};ITEMS[o.id]=o;SECITEMS[sec.id].push(o)}));
+  sec.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{const o={id:`${sec.id}.g${gi}.${ii}`,en:it[0],kr:it[1],tip:it[2]||'',bad:it[3]||'',sec:sec.id,g:gi};ITEMS[o.id]=o;SECITEMS[sec.id].push(o)}));
   sec.scripts.forEach(s=>s.lines.forEach((l,li)=>{const o={id:`${sec.id}.${s.id}.${li}`,en:l[0],kr:l[1],tip:'',sec:sec.id,script:s.id};ITEMS[o.id]=o}));
 });
 SECITEMS.altos=[];
@@ -820,6 +987,7 @@ async function playerGo(){
     const nx=P.q[P.i+1]; if(nx)prefetch(nx.say||nx.en);
     const res=await speak(it.say||it.en); if(!P.on||run!==P.run)return;
     const g2=res&&res.dur>500?Math.max(1500,res.dur*GAPS[st.prefs.gap]):gap;
+    if(st.prefs.mode==='listen'){if(!await wait(700,run))return;P.i++;continue}
     if(!recall){setSt('따라 말하기','say');if(!await wait(g2,run))return}
     else if(!ok){}
     addRep(it.id); updateRepBadge(it.id);
@@ -833,9 +1001,10 @@ $('#plMain').onclick=()=>{if(P.running)playerPause();else playerGo()};
 $('#plNext').onclick=()=>{P.r=0;P.i=Math.min(P.q.length-1,P.i+1);if(P.running)playerGo();else showLine()};
 $('#plPrev').onclick=()=>{P.r=0;P.i=Math.max(0,P.i-1);if(P.running)playerGo();else showLine()};
 $('#plClose').onclick=playerStop;
-$('#plMode').onclick=()=>{st.prefs.mode=st.prefs.mode==='shadow'?'recall':'shadow';save();renderOpts();toast(st.prefs.mode==='recall'?'떠올리기: 한국어를 보고 먼저 말한 뒤 영어를 듣습니다':'따라하기: 듣고 바로 따라 말합니다');if(P.running)playerGo();else showLine()};
+const MODES={shadow:['따라하기','따라하기: 듣고 바로 따라 말합니다'],recall:['떠올리기','떠올리기: 한국어를 보고 먼저 말한 뒤 영어를 듣습니다'],listen:['듣기만','듣기만: 출퇴근길처럼 쉬지 않고 이어서 듣습니다']};
+$('#plMode').onclick=()=>{const o=['shadow','recall','listen'];st.prefs.mode=o[(o.indexOf(st.prefs.mode)+1)%3];save();renderOpts();toast(MODES[st.prefs.mode][1]);if(P.running)playerGo();else showLine()};
 function renderOpts(){
-  $('#plMode').textContent=st.prefs.mode==='shadow'?'따라하기':'떠올리기';
+  $('#plMode').textContent=(MODES[st.prefs.mode]||MODES.shadow)[0];
   const o=st.prefs;
   $('#plOpt').innerHTML=[1,2,3].map(n=>`<button data-rep="${n}" class="${o.rep===n?'on':''}">${n}번씩</button>`).join('')+
    [['short','간격 짧게'],['mid','보통'],['long','길게']].map(([k,l])=>`<button data-gap="${k}" class="${o.gap===k?'on':''}">${l}</button>`).join('')+
@@ -851,12 +1020,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function card(it){
   const r=st.reps[it.id]||0;
   return `<div class="card${known(it.id)?' known':''}" data-id="${esc(it.id)}">
-    <p class="en">${it.core?'<span class="star" title="실전 핵심">★ </span>':''}${hl(it.en)}</p>
+    ${it.bad?`<p class="bad"><span>흔한 표현</span>${esc(it.bad)}</p><p class="good-l">원어민은 이렇게</p>`:''}<p class="en">${it.core?'<span class="star" title="실전 핵심">★ </span>':''}${hl(it.en)}</p>
     <p class="kr">${esc(it.kr)}</p>${it.tip?`<p class="tip">${hl(it.tip)}</p>`:''}
     <div class="acts"><button class="ic play" data-play="${esc(it.id)}" aria-label="듣기">${I.play}</button>
-      <button class="ic" data-slow="${esc(it.id)}" aria-label="천천히 듣기">${I.slow}느리게</button>
+      <button class="ic" data-slow="${esc(it.id)}" aria-label="천천히 듣기">0.8×</button>
       <button class="ic rep" data-rep1="${esc(it.id)}" aria-label="따라 말했어요">따라함 <b>${r}</b></button>
       <span class="sp"></span>
+      <button class="ic fav${st.fav[it.id]?' faved':''}" data-fav="${esc(it.id)}" aria-pressed="${!!st.fav[it.id]}" aria-label="내 문장에 담기">${st.fav[it.id]?'♥':'♡'}</button>
       <button class="ic${known(it.id)?' done':''}" data-known="${esc(it.id)}" aria-pressed="${known(it.id)}">${known(it.id)?'✓ 익힘':'익힘'}</button></div></div>`;
 }
 function updateRepBadge(id){$$(`[data-rep1="${CSS.escape(id)}"] b`).forEach(b=>b.textContent=st.reps[id]||0)}
@@ -865,6 +1035,8 @@ document.addEventListener('click',e=>{
   if(b=e.target.closest('[data-play]'))return playOne(b.dataset.play,b,false);
   if(b=e.target.closest('[data-slow]'))return playOne(b.dataset.slow,b,true);
   if(b=e.target.closest('[data-rep1]')){addRep(b.dataset.rep1);updateRepBadge(b.dataset.rep1);b.animate&&b.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:180});return}
+  if(b=e.target.closest('[data-fav]')){const id=b.dataset.fav;if(st.fav[id])delete st.fav[id];else st.fav[id]=Date.now();save();
+    b.classList.toggle('faved',!!st.fav[id]);b.textContent=st.fav[id]?'♥':'♡';b.setAttribute('aria-pressed',!!st.fav[id]);toast(st.fav[id]?'내 문장에 담았습니다':'내 문장에서 뺐습니다');return}
   if(b=e.target.closest('[data-known]')){const id=b.dataset.known;if(st.known[id])delete st.known[id];else st.known[id]=TODAY;save();head();
     const c=b.closest('.card');c.classList.toggle('known',!!st.known[id]);b.classList.toggle('done',!!st.known[id]);b.textContent=st.known[id]?'✓ 익힘':'익힘';b.setAttribute('aria-pressed',!!st.known[id]);return}
   if(b=e.target.closest('[data-line]')){const s=b.closest('[data-script]');const list=JSON.parse(s.dataset.ids);playerOpen(list,s.dataset.title,+b.dataset.line);return}
@@ -874,7 +1046,7 @@ function applyShow(){const m=$('#main');m.classList.toggle('hide-kr',st.prefs.sh
 const showBar=()=>`<div class="show">보기 <button data-show="both" aria-pressed="${st.prefs.show==='both'}">한+영</button><button data-show="en" aria-pressed="${st.prefs.show==='en'}">영어만</button><button data-show="kr" aria-pressed="${st.prefs.show==='kr'}">한국어만</button></div>`;
 
 /* ================= tabs ================= */
-const TABS=[['today','오늘'],...BIZ.map(s=>[s.id,s.name]),['altos','알토스 표현'],['log','기록']];
+const TABS=[['today','오늘'],...BIZ.map(s=>[s.id,s.name]),['altos','알토스 표현'],['fav','내 문장'],['search','찾기'],['log','기록']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-t="${k}">${l}</button>`).join('');
 let tab='today';const V={};
 function show(t){tab=t;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
@@ -886,11 +1058,11 @@ const R={};
 /* ---------- 오늘 ---------- */
 function todaySet(){
   /* 비즈니스 문장 중 익히지 않은 것을 날짜로 돌려 8개 + 알토스 핵심 표현 2개 */
-  const biz=BIZ.flatMap(s=>SECITEMS[s.id]).filter(x=>!known(x.id));
   const ex=SECITEMS.altos.filter(x=>x.core&&!known(x.id));
   const day=Math.round(new Date(TODAY+'T00:00:00')/864e5);
   const pick=(a,n,step)=>{if(!a.length)return[];const out=[];const s=(day*step)%a.length;for(let i=0;i<Math.min(n,a.length);i++)out.push(a[(s+i*Math.max(1,Math.floor(a.length/n)))%a.length]);return [...new Set(out)]};
-  return [...pick(biz,8,7),...pick(ex,2,2)];
+  const per={small:2,fix:2};
+  return [...BIZ.flatMap((sec,k)=>pick(SECITEMS[sec.id].filter(x=>!known(x.id)),per[sec.id]||1,7+k)),...pick(ex,1,2)];
 }
 R.today=function(){
   const set=todaySet(), n=st.days[TODAY]||0, goal=30;
@@ -924,7 +1096,7 @@ R.sec=function(id){
     body=flashHtml(id);
   }
   $('#main').innerHTML=`<h2>${esc(sec.name)}<small>${esc(sec.en)}</small></h2><p class="desc">${esc(sec.desc)}</p>
-    <div class="seg">${[['lines','문장'],['script','스크립트'],['test','테스트']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>${body}`;
+    <div class="seg">${[['lines','문장'],...(sec.scripts.length?[['script','스크립트']]:[]),['test','테스트']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>${body}`;
   $$('[data-mode]').forEach(b=>b.onclick=()=>{SV[id]=b.dataset.mode;R.sec(id);applyShow()});
   $$('[data-grp]').forEach(b=>b.onclick=()=>playerOpen(SECITEMS[id].filter(x=>x.g===+b.dataset.grp),sec.groups[+b.dataset.grp].t));
   if(mode==='test')bindFlash(id);
@@ -938,7 +1110,7 @@ function flashHtml(id){
   const pool=flashPool(id); const f=F[id]=F[id]||{i:0,open:false}; const it=pool[f.i%pool.length];
   const left=SECITEMS[id].filter(x=>!known(x.id)).length;
   return `<p class="desc">한국어를 보고 영어로 소리 내어 말한 뒤 정답을 확인합니다. "알았음"을 누르면 익힘으로 표시되고 다음부터 빠집니다.</p>
-   <div class="flash" data-id="${esc(it.id)}"><div class="meta">${left}개 남음</div><div class="q">${esc(it.kr)}</div>
+   <div class="flash" data-id="${esc(it.id)}"><div class="meta">${left}개 남음</div>${it.bad?`<p class="bad" style="justify-content:center"><span>흔한 표현</span>${esc(it.bad)}</p><div class="meta">원어민이라면 어떻게 말할까요? (${esc(it.kr)})</div>`:`<div class="q">${esc(it.kr)}</div>`}
     ${f.open?`<p class="en">${hl(it.en)}</p>${it.tip?`<p class="tip" style="text-align:left">${hl(it.tip)}</p>`:''}
       <div class="row" style="justify-content:center"><button class="ic play" data-play="${esc(it.id)}">${I.play} 듣기</button><button class="ic" data-slow="${esc(it.id)}">${I.slow}느리게</button></div>`
      :`<div><button class="btn k" id="fOpen">영어 보기</button></div>`}</div>
@@ -977,6 +1149,27 @@ R.altos=function(){
   const a=$('#aAll');if(a)a.onclick=()=>playerOpen(V.list,AV.mode==='expr'?'알토스 표현':'다큐 문장');
 };
 
+/* ---------- 내 문장 ---------- */
+R.fav=function(){
+  const list=Object.entries(st.fav).filter(([id])=>ITEMS[id]).sort((a,b)=>b[1]-a[1]).map(([id])=>ITEMS[id]);
+  $('#main').innerHTML=`<h2>내 문장<small>My phrases</small></h2><p class="desc">카드의 ♡를 누르면 여기에 모입니다. 다음 미팅 전에 꼭 쓸 문장만 담아 두고 반복해서 들으세요.</p>
+   ${list.length?showBar()+`<div class="gh"><h3>${list.length}개<small>Saved</small></h3><button class="btn sm" id="favAll">${I.play} 따라하기</button></div>`+list.map(card).join('')
+   :'<div class="card"><p class="kr" style="margin:0">아직 담은 문장이 없습니다. 아무 섹션에서나 카드의 ♡를 눌러 보세요.</p></div>'}`;
+  const a=$('#favAll');if(a)a.onclick=()=>playerOpen(list,'내 문장');
+};
+/* ---------- 찾기 ---------- */
+let SQ='';
+R.search=function(){
+  $('#main').innerHTML=`<h2>찾기<small>Search</small></h2><p class="desc">한국어나 영어로 찾습니다. 예: 미루다, budget, 감사</p>
+   <input id="sq" type="search" placeholder="찾을 말" value="${esc(SQ)}" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px" autocomplete="off">
+   <div id="sres"></div>`;
+  const run=()=>{SQ=$('#sq').value.trim();const q=SQ.toLowerCase();
+    if(q.length<2){$('#sres').innerHTML='<p class="muted small">두 글자 이상 입력하세요.</p>';return}
+    const seen=new Set();const res=Object.values(ITEMS).filter(x=>{const k=plain(x.en);if(seen.has(k))return false;const hit=(plain(x.en)+' '+x.kr+' '+(x.tip||'')+' '+(x.bad||'')).toLowerCase().includes(q);if(hit)seen.add(k);return hit}).slice(0,60);
+    $('#sres').innerHTML=res.length?`<div class="gh"><h3>${res.length}개<small>results</small></h3><button class="btn sm" id="sAll">${I.play} 따라하기</button></div>`+res.map(card).join(''):'<p class="muted">찾는 문장이 없습니다.</p>';
+    const a=$('#sAll');if(a)a.onclick=()=>playerOpen(res,'찾기: '+SQ);applyShow()};
+  let t;$('#sq').oninput=()=>{clearTimeout(t);t=setTimeout(run,200)};run();if(!SQ)$('#sq').focus();
+};
 /* ---------- 기록 ---------- */
 R.log=function(){
   const total=Object.values(st.reps).reduce((a,b)=>a+b,0);
@@ -1035,7 +1228,7 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-const BUILD='2026-12-16 자연 음성';
+const BUILD='2026-12-16 스몰토크·원어민 표현';
 /* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;

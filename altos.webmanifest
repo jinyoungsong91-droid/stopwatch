@@ -1,0 +1,16 @@
+{
+  "name": "알토스 다큐 영어 14일",
+  "short_name": "알토스 영어",
+  "description": "핵심 문장 40, 표현 115, 패턴 저널, 1분 모놀로그",
+  "id": "./altos.html",
+  "start_url": "./altos.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "ko",
+  "icons": [
+    {"src": "altos-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "altos-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

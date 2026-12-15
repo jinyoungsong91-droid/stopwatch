@@ -10,6 +10,14 @@
 <meta property="og:description" content="The Infinite Game, 시간과 복리. 따라 말하기, 회상 테스트, 표현 카드, 패턴 저널, 1분 모놀로그.">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FFFFFF">
+<meta property="og:url" content="https://jinyoungsong91-droid.github.io/stopwatch/altos.html">
+<link rel="manifest" href="altos.webmanifest">
+<link rel="icon" type="image/png" href="altos-icon-192.png">
+<link rel="apple-touch-icon" href="altos-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="알토스 영어">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>알토스 다큐 영어 14일</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -897,6 +905,9 @@ let resetArm=false;
 $('#resetBtn').onclick=e=>{const b=e.currentTarget;if(!resetArm){resetArm=true;b.textContent='정말 지울까요? 한 번 더';setTimeout(()=>{resetArm=false;b.textContent='전체 초기화'},3000);return}
   localStorage.removeItem(KEY);location.reload()};
 
+/* 홈 화면 앱: 오프라인 캐시 */
+if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))
+  navigator.serviceWorker.register('altos-sw.js',{scope:'./altos'}).catch(()=>{});
 /* init */
 const h=location.hash.slice(1);
 showTab(RENDER[h]?h:'today');

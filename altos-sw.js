@@ -1,5 +1,6 @@
 /* 알토스 영어 페이지 오프라인 캐시 — 항상 네트워크 먼저, 끊겼을 때만 캐시 */
-const CACHE = 'altos-v4';
+const CACHE = 'altos-v5';
+const AUDIO = 'altosaudio-1'; /* 음성 파일은 내용이 바뀌면 이름이 바뀌므로 따로 오래 보관 */
 const PRE = ['altos.html', 'altos.webmanifest', 'altos-icon-192.png'];
 
 self.addEventListener('install', e => {
@@ -26,6 +27,16 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/altos-audio/')) {
+    e.respondWith(caches.open(AUDIO).then(async c => {
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r.ok && r.status === 200) c.put(req, r.clone());
+      return r;
+    }));
+    return;
+  }
   /* 네트워크 먼저. 단, 신호가 약해 4초 넘게 걸리면 저장본을 먼저 보여 줍니다 */
   e.respondWith(new Promise(resolve => {
     let done = false;

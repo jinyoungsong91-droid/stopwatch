@@ -697,6 +697,7 @@ const KEY='altos-biz-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 let st=Object.assign({reps:{},known:{},days:{},prefs:{}},load()||{});
 st.prefs=Object.assign({show:'both',rate:0.95,gap:'mid',rep:1,mode:'shadow',voice:''},st.prefs||{});
+if(st.prefs.natural===undefined){st.prefs.natural=true;st.prefs.rate=1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function addRep(id){st.reps[id]=(st.reps[id]||0)+1;st.days[TODAY]=(st.days[TODAY]||0)+1;save();head()}
 function streak(){let n=0,d=TODAY;if(!st.days[d])d=addDays(d,-1);while(st.days[d]){n++;d=addDays(d,-1)}return n}
@@ -728,22 +729,52 @@ function pickVoice(){
   return VOICES.slice().sort((a,b)=>rank(b)-rank(a))[0]||null;
 }
 /* 한 문장 읽기: 끝나면 resolve. onend가 안 오는 기기를 위해 예상 시간 뒤에도 넘어간다 */
+
+/* 1순위: 미리 만든 자연스러운 미국 남성 음성(altos-audio/*.mp3). 없거나 실패하면 기기 음성으로 */
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const audioUrl=t=>'altos-audio/'+fnv(plain(t).trim())+'.mp3';
+const AU=new Audio(); AU.preload='auto';
+const BLOB=new Map();
+function getClip(t){const u=audioUrl(t);if(BLOB.has(u))return BLOB.get(u);
+  const p=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b));
+  p.catch(()=>BLOB.delete(u));BLOB.set(u,p);return p}
+const prefetch=t=>{if(st.prefs.natural)getClip(t).catch(()=>{})};
+let unlocked=false;
+document.addEventListener('click',()=>{if(unlocked)return;unlocked=true;try{AU.muted=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const pp=AU.play();if(pp)pp.then(()=>{AU.pause();AU.muted=false},()=>{AU.muted=false})}catch(e){AU.muted=false}},true);
 let speakTok=0;
-function speak(text,rate){
+function playClip(t,r,tok){
+  return getClip(t).then(url=>new Promise(res=>{
+    if(tok!==speakTok){res({ok:false,dur:0});return}
+    AU.muted=false;AU.src=url;AU.playbackRate=r;try{AU.preservesPitch=true;AU.webkitPreservesPitch=true}catch(e){}
+    let done=false;const fin=ok=>{if(done)return;done=true;AU.onended=AU.onerror=AU.onpause=null;res({ok:ok&&tok===speakTok,dur:(AU.duration||0)*1000/r})};
+    AU.onended=()=>fin(true);AU.onerror=()=>fin(false);AU.onpause=()=>{if(!AU.ended)fin(false)};
+    const pp=AU.play();if(pp)pp.catch(()=>res(null));
+  }));
+}
+function ttsSpeak(t,r,tok){
   return new Promise(res=>{
-    if(!TTS){toast('이 브라우저는 읽어 주기를 지원하지 않습니다');res(false);return}
-    const tok=++speakTok; speechSynthesis.cancel();
-    const t=plain(text); const r=rate||st.prefs.rate;
-    const est=(t.split(/\s+/).length/(2.5*r))*1000+1800;
+    if(!TTS){toast('이 브라우저는 읽어 주기를 지원하지 않습니다');res({ok:false,dur:0});return}
+    speechSynthesis.cancel();
+    const est=(t.split(/\s+/).length/(2.5*r))*1000; const t0=Date.now();
     const u=new SpeechSynthesisUtterance(t); const v=pickVoice(); if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
     u.rate=r; let done=false;
-    const fin=ok=>{if(done)return;done=true;clearTimeout(tm);res(tok===speakTok&&ok!==false)};
+    const fin=ok=>{if(done)return;done=true;clearTimeout(tm);res({ok:tok===speakTok&&ok!==false,dur:Math.max(800,Date.now()-t0)})};
     u.onend=()=>fin(true); u.onerror=e=>fin(e&&e.error==='interrupted'?false:true);
-    const tm=setTimeout(()=>fin(true),est+2500);
+    const tm=setTimeout(()=>fin(true),est+4300);
     setTimeout(()=>{if(tok===speakTok)speechSynthesis.speak(u)},60);
   });
 }
-function stopSpeak(){speakTok++;if(TTS)speechSynthesis.cancel()}
+/* 결과: {ok, dur(ms)} */
+async function speak(text,rate){
+  const tok=++speakTok; const t=plain(text).trim(); const r=rate||st.prefs.rate;
+  AU.pause(); if(TTS)speechSynthesis.cancel();
+  if(st.prefs.natural){
+    try{const x=await playClip(t,r,tok);if(x)return x}catch(e){}
+    if(tok!==speakTok)return {ok:false,dur:0};
+  }
+  return ttsSpeak(t,r,tok);
+}
+function stopSpeak(){speakTok++;AU.pause();if(TTS)speechSynthesis.cancel()}
 const estDur=t=>Math.max(1600,(plain(t).split(/\s+/).length/(2.5*st.prefs.rate))*1000);
 
 /* 카드의 단일 듣기 버튼 */
@@ -786,8 +817,10 @@ async function playerGo(){
     const recall=st.prefs.mode==='recall', gap=estDur(it.say||it.en)*GAPS[st.prefs.gap];
     if(recall){setSt('떠올려 말하기','say');if(!await wait(gap,run))return;$('#plEn').innerHTML=hl(it.en);$('#plKr').textContent=it.kr}
     setSt('듣기');$('#plBar').style.transition='none';$('#plBar').style.width='0';
-    const ok=await speak(it.say||it.en); if(!P.on||run!==P.run)return;
-    if(!recall){setSt('따라 말하기','say');if(!await wait(gap,run))return}
+    const nx=P.q[P.i+1]; if(nx)prefetch(nx.say||nx.en);
+    const res=await speak(it.say||it.en); if(!P.on||run!==P.run)return;
+    const g2=res&&res.dur>500?Math.max(1500,res.dur*GAPS[st.prefs.gap]):gap;
+    if(!recall){setSt('따라 말하기','say');if(!await wait(g2,run))return}
     else if(!ok){}
     addRep(it.id); updateRepBadge(it.id);
     P.r++; if(P.r<st.prefs.rep)continue;
@@ -806,7 +839,7 @@ function renderOpts(){
   const o=st.prefs;
   $('#plOpt').innerHTML=[1,2,3].map(n=>`<button data-rep="${n}" class="${o.rep===n?'on':''}">${n}번씩</button>`).join('')+
    [['short','간격 짧게'],['mid','보통'],['long','길게']].map(([k,l])=>`<button data-gap="${k}" class="${o.gap===k?'on':''}">${l}</button>`).join('')+
-   [0.8,0.95,1.1].map(r=>`<button data-rate="${r}" class="${o.rate===r?'on':''}">${r===0.8?'느리게':r===0.95?'보통 속도':'빠르게'}</button>`).join('');
+   [0.8,1,1.15].map(r=>`<button data-rate="${r}" class="${o.rate===r?'on':''}">${r===0.8?'느리게':r===1?'보통 속도':'빠르게'}</button>`).join('');
   $$('#plOpt [data-rep]').forEach(b=>b.onclick=()=>{st.prefs.rep=+b.dataset.rep;save();renderOpts()});
   $$('#plOpt [data-gap]').forEach(b=>b.onclick=()=>{st.prefs.gap=b.dataset.gap;save();renderOpts()});
   $$('#plOpt [data-rate]').forEach(b=>b.onclick=()=>{st.prefs.rate=+b.dataset.rate;save();renderOpts()});
@@ -958,13 +991,19 @@ R.log=function(){
    ${[...BIZ.map(s=>[s.id,s.name]),['altos','알토스 표현']].map(([k,l])=>`<div class="prog"><span>${esc(l)}</span><div class="bar"><i style="width:${pct(k)}%"></i></div><span>${pct(k)}%</span></div>`).join('')}
    ${top.length?`<div class="gh"><h3>가장 많이 연습한 문장<small>Most practiced</small></h3></div>`+top.map(([id,n])=>`<div class="card" style="padding:12px"><p class="en" style="font-size:16.5px">${hl(ITEMS[id].en)}</p><p class="kr small">${n}회</p></div>`).join(''):''}
    <div class="gh"><h3>설정<small>Settings</small></h3></div>
-   <label class="f" for="sVoice">읽어 주는 목소리</label><select id="sVoice"><option value="">자동 선택 (권장)</option>${VOICES.map(v=>`<option ${st.prefs.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
-   <div class="row" style="margin-top:10px"><button class="btn sm" id="sTest">${I.play} 목소리 들어 보기</button></div>
-   <p class="small muted">목소리 목록이 비어 있거나 소리가 안 나면, 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 Google 음성 엔진과 영어 음성 데이터를 설치하세요. 무음 모드와 미디어 볼륨도 확인해 주세요.</p>
+   <label class="f" for="sNat">음성</label><select id="sNat"><option value="1" ${st.prefs.natural?'selected':''}>자연스러운 미국 남성 (권장)</option><option value="0" ${st.prefs.natural?'':'selected'}>휴대폰 기본 음성</option></select>
+   <div class="row" style="margin-top:10px"><button class="btn sm" id="sTest">${I.play} 목소리 들어 보기</button><button class="btn sm" id="sDl">오프라인용 음성 저장</button></div>
+   <p class="small muted" id="sDlMsg">자연스러운 음성은 처음 들을 때 내려받아 저장합니다. 지하철처럼 인터넷이 약한 곳에서 쓰려면 "오프라인용 음성 저장"을 한 번 눌러 두세요(약 8MB).</p>
+   <div id="sDev" ${st.prefs.natural?'hidden':''}><label class="f" for="sVoice">휴대폰 음성 고르기</label><select id="sVoice"><option value="">자동 선택</option>${VOICES.map(v=>`<option ${st.prefs.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
+   <p class="small muted">목소리 목록이 비어 있거나 소리가 안 나면, 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 Google 음성 엔진과 영어 음성 데이터를 설치하세요.</p></div>
    <label class="f" for="sRate">기본 속도</label><select id="sRate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${st.prefs.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
    <div class="row" style="margin-top:22px"><button class="btn sm" id="sExport">기록 내보내기</button><button class="btn sm" id="sReset">기록 초기화</button></div>
    <p class="small muted">기록은 이 휴대폰 안에만 저장됩니다. 비용이 들지 않고, 인터넷이 끊겨도 열립니다.</p>`;
   $('#sVoice').onchange=e=>{st.prefs.voice=e.target.value;save()};
+  $('#sNat').onchange=e=>{st.prefs.natural=e.target.value==='1';save();$('#sDev').hidden=st.prefs.natural};
+  $('#sDl').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const all=[...new Set(Object.values(ITEMS).map(x=>audioUrl(x.say||x.en)))];let n=0,f=0;
+    for(let i=0;i<all.length;i+=6){await Promise.all(all.slice(i,i+6).map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;n++}).catch(()=>f++)));$('#sDlMsg').textContent=`저장 중 ${n+f}/${all.length}`}
+    $('#sDlMsg').textContent=f?`${n}개 저장, ${f}개 실패. 인터넷이 될 때 다시 눌러 주세요.`:`${n}개 모두 저장했습니다. 이제 인터넷 없이도 자연스러운 음성으로 들립니다.`;b.disabled=false};
   $('#sRate').onchange=e=>{st.prefs.rate=+e.target.value;save()};
   $('#sTest').onclick=e=>{speak("Thanks for making the time today. Let me quickly recap what we discussed.")};
   $('#sExport').onclick=()=>{const b=new Blob([JSON.stringify(st,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`altos-biz-${TODAY}.json`;a.click()};

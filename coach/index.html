@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altos Speaking Coach</title>
+<meta name="claude:search" content="비즈니스 영어 스피킹 코치. 질문에 영어로 말하거나 쓰면 Claude가 고쳐 주고, 임원 수준으로 바꿔 말한 버전과 세 단계 표현을 보여 주며, 다시 말해 보게 합니다. 롤플레이, 바꿔 말하기, 개인 표현함 복습이 있습니다. 흰 바탕에 검정 글씨와 주황빛 빨강 포인트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ede9);--ink2:light-dark(#4b4b4b,#c9bfb9);--ink3:light-dark(#8a8a8a,#8f847e);
+ --line:light-dark(#e6e6e6,#2b2320);--tint:light-dark(#f5f4f2,#1c1613);--acc:light-dark(#ff4a1c,#ff6a43);--accbg:light-dark(#fff0eb,#2a1610);
+ --ok:light-dark(#1f7a55,#5fd19f);--okbg:light-dark(#eaf6f0,#12261d);--warn:light-dark(#9a6200,#e2b04f);--warnbg:light-dark(#fdf5e4,#2a2010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 96px}
+header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(34px,7vw,52px)/1.02 "Sofia Sans Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.hstat{display:flex;gap:16px;font-size:13px;color:var(--ink2)}
+.hstat b{display:block;font:800 24px/1 "Sofia Sans Condensed",sans-serif;color:var(--ink)}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);margin:12px 0 0}
+nav div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;appearance:none;border:0;background:none;padding:12px 12px 10px;font-weight:600;color:var(--ink3);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+section{padding-top:20px}
+h2{font:800 28px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 6px}
+h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
+.muted{color:var(--ink3)}.small{font-size:13px}
+.q{font:700 clamp(24px,4.6vw,32px)/1.2 "Sofia Sans Condensed",sans-serif;margin:6px 0 4px}
+.qkr{color:var(--ink2);font-size:14.5px;margin:0}
+.stage{background:var(--ink);color:var(--bg);margin:0 -18px;padding:22px 18px 20px}
+.stage .qkr,.stage .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.stage .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:4px;padding:2px 8px}
+.stage .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stage .btn{border-color:color-mix(in srgb,var(--bg) 35%,var(--ink));color:var(--bg);background:transparent}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink3)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans{margin-top:16px}
+textarea,input[type=text],select{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical;font-size:17px;line-height:1.55}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ink)}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.mic.live{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.mic.live{animation:none;outline:3px solid var(--acc)}}
+.hint{font-size:13px;color:var(--ink2);background:var(--tint);border-radius:8px;padding:9px 12px;margin-top:8px}
+.meta{font-size:13px;color:var(--ink3);margin-top:6px}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.card.hl{border-color:var(--acc)}
+.lbl{font-size:12px;font-weight:700;color:var(--ink3);margin:14px 0 4px}
+.lbl:first-child{margin-top:0}
+.verdict{font-size:17px;font-weight:600;margin:0}
+.lvl{display:inline-block;font:800 18px/1 "Sofia Sans Condensed",sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:5px 9px;margin-right:8px;vertical-align:2px}
+.en{font-size:17.5px;line-height:1.6}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say p{flex:1;margin:0}
+.play{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
+.play svg{width:13px;height:13px}
+.play.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chg{list-style:none;margin:0;padding:0}
+.chg li{padding:10px 0;border-top:1px solid var(--line)}
+.chg li:first-child{border-top:0}
+.chg .f{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--acc)}
+.chg .t{color:var(--ink);font-weight:600}
+.chg .w{font-size:13px;color:var(--ink2);display:block}
+.chg .ty{font-size:11px;font-weight:700;color:var(--acc);margin-left:6px}
+.ladder{display:grid;gap:8px}
+.ladder div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.ladder div:first-child{border-top:0}
+.ladder b{font-size:13px;color:var(--ink2)}
+.ladder div:last-child b{color:var(--acc)}
+.ph{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.ph:first-child{border-top:0}
+.ph input{margin-top:6px;width:20px;height:20px;accent-color:var(--acc);flex:none}
+.ph .x{flex:1}
+.ph .x b{font-size:16.5px}
+.ph .x span{display:block;font-size:13.5px;color:var(--ink2)}
+.blur{filter:blur(6px);cursor:pointer;user-select:none}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.score .n{font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.score .n.up{color:var(--ok)}
+.bar{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.scgrid{display:grid;gap:8px;margin-top:12px}.scrow{display:flex;align-items:center;gap:12px}.scrow b{width:84px;flex:none;font-size:13px;color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.opt{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.opt:first-child{border-top:0}
+.opt b{font-size:13px;color:var(--ink2)}
+.opt .n{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.bad{color:var(--ink3);text-decoration:line-through}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:16.5px;line-height:1.5}
+.msg.them{background:var(--tint);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.fix{align-self:flex-end;max-width:88%;font-size:14px;background:var(--okbg);border-radius:10px;padding:8px 12px}
+.fix b{color:var(--ok);font-size:12px;display:block}
+.who{font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.revcard{text-align:center;padding:26px 18px}
+.revcard .kr{font-size:20px;font-weight:700}
+.revcard .cz{font-size:17px;color:var(--ink2);margin-top:8px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rate .btn{justify-content:center;flex-direction:column;gap:0;line-height:1.25}
+.rate small{font-weight:500;font-size:11.5px;color:var(--ink3)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.list li .x{flex:1}
+.del{appearance:none;border:0;background:none;color:var(--ink3);cursor:pointer;font-size:13px;min-height:36px;padding:0 8px;border-radius:6px}
+.del.arm{background:var(--accbg);color:var(--acc);font-weight:700}
+.story{font-size:17.5px;line-height:1.8}
+.story b{font-weight:600;box-shadow:inset 0 -.45em 0 var(--accbg)}
+.err{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.loading{display:flex;gap:10px;align-items:center;color:var(--ink2);margin-top:14px;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:pulse 1s infinite}
+.steps{display:flex;gap:4px;margin:16px 0 0;font-size:12.5px;color:var(--ink3);flex-wrap:wrap;align-items:center}
+.steps span{padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+.steps span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.set{display:grid;gap:14px}
+.set label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.ladder div,.opt{grid-template-columns:minmax(0,1fr) auto}.ladder b,.opt b{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Altos <span>Speaking</span> Coach</h1>
+  <div class="hstat"><div><b id="hsStreak">0</b>연속 일</div><div><b id="hsToday">0</b>오늘 말하기</div><div><b id="hsDue">0</b>복습할 표현</div></div>
+</header>
+<nav aria-label="메뉴"><div role="tablist">
+  <button role="tab" data-t="today">오늘의 코칭</button>
+  <button role="tab" data-t="para">바꿔 말하기</button>
+  <button role="tab" data-t="role">롤플레이</button>
+  <button role="tab" data-t="bank">표현함</button>
+  <button role="tab" data-t="story">스토리</button>
+  <button role="tab" data-t="set">설정</button>
+</div></nav>
+<main id="main"><p class="muted" style="padding-top:24px">불러오는 중…</p></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const UNITS = [
+ {n:1, title:'The Long Road to Trust', kr:'신뢰까지 가는 먼 길',
+  story:`Warren Buffett once said that people [[don't want to get rich slow]]. The early days of Altos Ventures show what that really means. The firm started with three people sharing [[a single phone line]] to get online. Anthony Lee joined right before the dot-com bubble burst in 2000, and for the next five years he didn't make a single new investment. Instead, the team fought to keep the firm and its portfolio alive. Raising money was brutal. [[It's really hard to raise money with no track record, but it's even harder with a bad one]]—and that's what they had. Investors [[turned them down]] again and again. So the partners [[took turns getting punched]]: when one of them got tired, the other went out to fight. What kept them going was simple. They showed up every day and kept their promises. [[Over the course of]] twenty years, that persistence became a partnership, and a belief that still guides every decision: in the end, investing is [[always about the people]].`,
+  abt:['Altos started tiny—three people sharing one phone line—and Anthony joined just before the dot-com crash.',
+       'For five years they made zero new investments, and raising money with a bad track record meant constant rejection.',
+       'They took turns getting punched, showed up every day, kept their promises, and built a twenty-year partnership.'],
+  lesson:'Investing is always about the people. Trust compounds the same way money does.',
+  kw:['one phone line','dot-com crash','five years, no investments','bad track record','took turns getting punched','always about the people'],
+  qs:['Why was raising money so hard for Altos in the early days?','What does "we took turns getting punched" mean here?'],
+  tr:[
+   {q:'Tell a story about a client who turned you down before they finally said yes. What changed?',kr:'거절했던 고객사가 결국 계약한 이야기. 무엇이 달라졌나?',fw:'abt',
+    ch:['turn someone down','track record','take turns','always about the people'],st:["It's really hard to [A], but it's even harder to [B].","What changed everything was simple: we kept showing up."]},
+   {q:'What has your team kept doing every day, even when the results weren\'t showing yet?',kr:'결과가 안 보일 때도 팀이 매일 계속한 것',fw:'prep',
+    ch:['one step at a time','make progress','stay in the game','circle of competence'],st:["Over the course of [period], I've come to realize that [insight].","One step at a time, we [action]."]}
+  ]},
+ {n:2, title:'The Curve That Looked Flat', kr:'평평해 보였던 곡선',
+  story:`In 2008, Altos invested $1.5 million in a seven-person team building a platform called Roblox. On a chart, the numbers [[looked flat]]. But Anthony Lee saw something others missed: the business had been compounding at 7% every week, [[52 weeks in a row]]. That's the thing about [[exponential curves]]: they look flat in the early days and vertical much later. The road wasn't smooth. Roblox faced pressure on short-term results and criticism from the market, especially as it built a virtual economy where creators could earn money and [[cash it out]]. Founder David Baszucki was [[stubborn]], in the best way. He kept [[taking short-term pain for the right long-term decision]], over and over again. Eventually, Roblox opened up a whole new category: human co-experience. For Altos, the lesson was clear. [[The most fun is when we can have conviction when other people can't see something]].`,
+  abt:['In 2008 Altos put $1.5 million into a seven-person team called Roblox, and on a chart its numbers looked flat.',
+       'Underneath, it was growing 7% a week for 52 weeks in a row, but building the creator economy meant short-term pain and market criticism.',
+       'A stubborn founder kept making the right long-term calls, and Roblox created a new category: human co-experience.'],
+  lesson:'Exponential curves look flat early. Conviction means seeing the curve before everyone else does.',
+  kw:['$1.5 million, seven people','looked flat','7% a week, 52 weeks','short-term pain','stubborn founder','human co-experience'],
+  qs:['Why did Roblox look flat at first, and what did Anthony see?','What kind of founder does Altos want, and why?'],
+  tr:[
+   {q:'Describe an account, project or teammate that looked flat early on but was actually compounding.',kr:'초반엔 평평해 보였지만 사실 쌓이고 있던 고객사·프로젝트·팀원',fw:'scr',
+    ch:['exponential curve','look flat','in a row','have conviction'],st:["All exponential curves look flat in the early days.","What nobody saw at the time was [hidden signal]."]},
+   {q:'Tell about a time you took short-term pain for the right long-term decision.',kr:'장기적으로 옳은 결정을 위해 단기 손해를 감수한 경험',fw:'abt',
+    ch:['short-term pain','long-term decision','over and over again','vigorous discussion'],st:["We'd rather [A] than [B].","Looking back, taking that short-term pain was the right call because [reason]."]}
+  ]},
+ {n:3, title:'Rather Die Than Sign', kr:'차라리 죽겠다는 거절',
+  story:`Before Toss, SG Lee was on track to become a dentist. He was [[at the juncture of]] choosing that path or something else, and when he saw the iPhone, he just wanted to [[join the rally]]. Over four and a half years, he failed eight times. His ninth attempt was Toss. Then, about a month before the company ran out of cash, a Hong Kong private equity firm offered funding, but on terms that would have limited Toss's future. Lee's answer was blunt: he would rather die than accept them. Instead, he worked with Altos to [[figure out]] an alternative. Han Kim's view of capital explains why that mattered. [[Capital is like water and companies are like plants]]. Too little and they die; [[too much capital too quickly]] can kill them just as fast. [[Capital efficiency means that you can control your own destiny]], including the freedom to say no to [[bad terms]].`,
+  abt:['SG Lee walked away from dentistry, failed eight times in four and a half years, and launched Toss on his ninth try.',
+       'About a month before running out of cash, a Hong Kong PE firm offered money on terms that would cap Toss\'s future.',
+       'He said he would rather die, found an alternative with Altos, and kept control of the company\'s destiny.'],
+  lesson:'Capital is like water. Capital efficiency is what lets you say no to bad terms.',
+  kw:['dentist or something else','failed eight times','ninth attempt','a month of cash left','bad terms','control your own destiny'],
+  qs:['Why did SG Lee reject the Hong Kong PE offer?','Explain the water-and-plants metaphor in your own words.'],
+  tr:[
+   {q:'Tell about a deal, discount or request you said no to in order to protect long-term value.',kr:'장기 가치를 지키려고 거절한 딜·할인·요청',fw:'abt',
+    ch:['imprint bad terms','control your own destiny','figure out how to','worth pursuing'],st:["[A] means that you can [B].","Saying no wasn't easy, but it was worth it because [reason]."]},
+   {q:'Explain to a junior colleague why "more budget, faster" can hurt a project. Use a metaphor.',kr:'"예산 더, 더 빨리"가 왜 독이 될 수 있는지 비유로 설명',fw:'prep',
+    ch:['like water','too much too quickly','capital efficiency','at the juncture of'],st:["Think of it like [metaphor].","Too much [X] too quickly can kill [Y] just as fast."]}
+  ]},
+ {n:4, title:'Breaking the Rules of Patience', kr:'통념을 깬 인내',
+  story:`As Altos grew, it [[hit the limit]]. Its US funds could put only a small share of their money into overseas companies, raised from 15% to 17%, and Korea was where some of its best founders were. So Altos decided to [[break conventional wisdom]]. It raised its first Korea fund, KOF1, and even formed an SPV dedicated 100% to buying secondary shares: the start of what the team calls Altos 3.0. One of the founders it backed was Bongjin Kim of Woowa Brothers. Kim led from the floor, literally. He would roll his desk on wheels next to whichever team had a problem and sit with them. That style [[moved people]]. Altos's philosophy matched it. When founders are [[going through the tough patches]], that is exactly when partners should spend more time with them, [[like a marriage]]. Patience itself became the edge. [[There aren't that many arbitrages left in the market]], but time is one of them.`,
+  abt:['Altos wanted to back more Korean founders, like Bongjin Kim of Woowa Brothers.',
+       'Its US funds hit the limit for overseas investment: just 15%, later 17%.',
+       'It broke conventional wisdom with a first Korea fund and a 100% secondary SPV, and stayed by founders through tough patches.'],
+  lesson:'Patience is one of the last arbitrages left in the market: time arbitrage.',
+  kw:['hit the limit','15% to 17%','first Korea fund, KOF1','secondary SPV','desk on wheels','tough patches'],
+  qs:['What problem pushed Altos to create a Korea fund?','How did Bongjin Kim lead his team, and why did it work?'],
+  tr:[
+   {q:'Tell about a client you supported through a tough patch: a budget cut, low engagement or a reorg.',kr:'예산 삭감, 참여 저조, 조직 개편 같은 힘든 시기에 곁을 지킨 고객사',fw:'star',
+    ch:['go through tough patches','like a marriage','not always rosy and up and to the right','get reconnected'],st:["That's actually when the client needed us the most.","It's not always rosy and up and to the right, but [point]."]},
+   {q:'Describe a piece of "conventional wisdom" in your industry that you broke. What happened?',kr:'업계 통념을 깬 경험과 결과',fw:'scr',
+    ch:['break conventional wisdom','hit the limit','a foreign concept','time arbitrage'],st:["Back then, [X] was a very foreign concept.","So we decided to break conventional wisdom: [action]."]}
+  ]},
+ {n:5, title:'Fast, Patient, and 100%', kr:'빠르게, 끈기 있게, 100%까지',
+  story:`Two companies show what patience looks like in the AI era. AfterQuery, a startup that builds data for AI models, became the fastest company in Altos's history to reach $100 million in revenue and unicorn status. Its lesson: [[patience doesn't necessarily mean that you move slowly]]. You can move fast and be aggressive while still thinking long term, as long as you build from [[first principles]] instead of [[sprinkling AI]] on top of an old product. In Stockholm, five first-time founders built Quartr. They took something incredibly [[dry]], quarterly earnings calls, and turned them into art posters. The posters got so good that Palantir [[reached out]], and posters signed by its CEO were auctioned for charity. Nobody planned that. It happened because the team kept [[going from 95 to 99 or 100%]]. Quality, as Altos puts it, gives you [[positive optionality]]. You just don't know when, or how big.`,
+  abt:['AfterQuery became Altos\'s fastest company to $100 million in revenue, and five first-time founders in Stockholm built Quartr.',
+       'In the AI rush, speed tempts teams into "AI sprinkling," and earnings calls are about as dry as content gets.',
+       'AfterQuery moved fast from first principles, and Quartr pushed quality from 95% to 100%, until Palantir reached out for a charity auction.'],
+  lesson:'Patience is not slowness. The last 5% of quality buys you positive optionality.',
+  kw:['fastest to $100 million','not slowness','AI sprinkling','first principles','dry earnings calls','95 to 100%'],
+  qs:['Why is "AI sprinkling" a trap?','How did Quartr\'s posters create unexpected upside?'],
+  tr:[
+   {q:'How is your team using AI for real, not just sprinkling it on top? Give one concrete example.',kr:'우리 팀이 AI(Claude)를 겉치레가 아니라 진짜로 쓰는 사례 하나',fw:'prep',
+    ch:['AI sprinkling','first principles','additive to customers','bolt onto'],st:["I don't think [A] necessarily means [B].","Instead of bolting AI onto [old process], we [what you did]."]},
+   {q:'Tell about a last-5% detail that made a client say "wow," or renew.',kr:'고객이 감탄하거나 재계약하게 만든 마지막 5%의 디테일',fw:'abt',
+    ch:['going from 95 to 99','positive optionality','maniacally focused','linear vs. exponential outcome'],st:["Going from 95 to 100% gave us [result].","We didn't know when it would pay off, or how big."]}
+  ]},
+ {n:6, title:'Long-Term Greedy', kr:'장기적 탐욕',
+  story:`A single penny, doubled every day for 50 days, becomes $5.6 trillion. The math only works if you survive long enough, so Altos looks for founders built to last. Some are "hedgehogs." [[Even if their company, God forbid, went belly up tomorrow]], they would [[get back on their feet]] and build the exact same company the next day. In the AI era, Altos wants hedgehogs who also move fast: Sonic the Hedgehog. Others prove themselves in a crisis. When COVID hit, the lender Kueski stopped [[originating loans]] and shrank its portfolio by 75% to survive. It was [[a gutsy move]], driven by an [[ethical northstar]], or what Altos calls being [[long-term greedy]]. Behind it all is the legacy of Professor Jack McDonald, who taught that [[growth is just a component of value]]. Altos plays its own game, its own way, but never as the main character. Its role is to stay [[in the background]], [[by the founders' side]].`,
+  abt:['A penny doubled every day for 50 days becomes $5.6 trillion, if you survive long enough for compounding to work.',
+       'When COVID hit, Kueski faced a crisis where chasing growth could have meant tripping over its ethical standards.',
+       'It stopped originating loans and cut its portfolio by 75%, staying long-term greedy, just as Professor McDonald taught that growth is only one part of value.'],
+  lesson:'Be a hedgehog who moves fast. And as a partner, stay in the background, by the founders\' side.',
+  kw:['one penny, 50 days','hedgehog','Sonic','cut by 75%','long-term greedy','component of value'],
+  qs:['What is a "hedgehog" founder, and why add "Sonic"?','Why was cutting the portfolio by 75% a gutsy move?'],
+  tr:[
+   {q:'Tell about a time you chose a customer\'s long-term interest over short-term revenue.',kr:'단기 매출보다 고객의 장기 이익을 택한 경험',fw:'abt',
+    ch:['long-term greedy','be shy on','ethical northstar','in service of'],st:["We have a saying: long-term greedy.","We were okay being a bit shy on [short-term metric] because [reason]."]},
+   {q:'As a leader, what does "staying in the background" look like on your team?',kr:'리더로서 "무대 뒤에 있기"가 우리 팀에서 어떤 모습인지',fw:'prep',
+    ch:['in the background','be by their side','do one\'s part','stick with someone'],st:["We were never the main character.","My favorite part is that I get to [action] and be by their side."]}
+  ]},
+ {n:7, title:'My Infinite Game', kr:'캡스톤: 나의 무한 게임', capstone:true,
+  tr:[
+   {q:'Team kickoff: "This year, we play the infinite game with our enterprise clients." Use one Altos story as an analogy. (3 minutes)',kr:'팀 킥오프 연설 3분. 알토스 사례 하나를 비유로 넣기',fw:'hsla',
+    ch:['play our own game','stay in the game','time arbitrage','long-term greedy','compounding'],st:["Let me start with a number: one penny, doubled every day for 50 days...","So here's my ask: [what you want the team to do]."],target:180},
+   {q:'Elevator pitch to a CHRO: why long-term English training beats one-off workshops. (60 seconds)',kr:'CHRO 대상 60초 엘리베이터 피치: 일회성 교육보다 장기 교육이 나은 이유',fw:'hsla',
+    ch:['compounding','exponential curve','additive to','sticky and durable'],st:["All exponential curves look flat in the early days.","If you remember one thing, remember this: [key message]."],target:60}
+  ]}
+];
+
+const SCEN = [
+ {id:'chro',who:'the CHRO of a large Korean conglomerate, busy, skeptical of training ROI',t:'CHRO 엘리베이터 피치',a:'고객사 CHRO, 엘리베이터 안 60초',g:'장기 영어 교육에 예산을 써야 하는 이유 하나를 남긴다',sec:60,fw:'hsla',
+  q:'You meet a CHRO in the elevator. In 60 seconds, explain why long-term English training creates more value than one-off workshops.',ch:['compounding','exponential curve','sticky and durable','additive to']},
+ {id:'qbr',who:'the HR director of a client company at a quarterly business review',t:'분기 리뷰(QBR) 오프닝',a:'고객사 인사팀장과 실무자, 회의 첫 90초',g:'숫자 하나와 학습자 이야기 하나로 분위기를 연다',sec:90,fw:'abt',
+  q:'Open a quarterly business review with one number and one learner story. Set up the rest of the meeting.',ch:['to put that in perspective','track record','make progress','takeaway']},
+ {id:'disc',who:'a tough procurement manager at a client company who wants an extra 15% discount',t:'재계약 할인 요청 응대',a:'구매팀 담당자, 15% 추가 할인 요청',g:'관계를 지키면서 조건을 지킨다',sec:90,fw:'prep',
+  q:'The client\'s procurement team asks for an extra 15% discount at renewal. Respond in a way that protects both the relationship and the value.',ch:['long-term greedy','be shy on','imprint bad terms','figure out how to']},
+ {id:'kick',who:'a team member at the kickoff who asks a sharp question after the speech',t:'팀 킥오프 연설',a:'우리 팀 전체, 연초 킥오프',g:'올해 왜 길게 보는지를 이야기로 납득시킨다',sec:120,fw:'hsla',
+  q:'Give a kickoff speech to your team: why this year we will play the infinite game with our clients.',ch:['play our own game','stay in the game','time arbitrage','one step at a time']},
+ {id:'bad',who:"the CEO of the learner's company, direct and time-pressed",t:'대표에게 나쁜 소식 보고',a:'대표, 복도에서 1분',g:'숨기지 않고, 원인과 대책까지 1분 안에',sec:60,fw:'scr',
+  q:'A key enterprise client is likely to cut its budget by half next year. Brief your CEO in 60 seconds.',ch:['going through a tough patch','brace for impact','pull back','fill that gap']},
+ {id:'fail',who:'an interviewer at a global company',t:'면접: 실패 경험',a:'글로벌 회사 면접관',g:'실패를 배움과 숫자로 마무리한다',sec:90,fw:'star',
+  q:'Interview question: "Tell me about a time you failed. What did you learn?"',ch:['frankly speaking','beat oneself up','get back on our feet','I\'ve come to realize']},
+ {id:'flat',who:"the learner's CFO, numbers-driven and doubtful",t:'임원 보고: 평평해 보이는 계정',a:'경영진 주간 회의',g:'지금 숫자는 작아도 키워야 하는 계정임을 설득한다',sec:90,fw:'scr',
+  q:'Convince leadership to keep investing in an account whose numbers look flat today but are quietly compounding.',ch:['look flat','exponential curve','in a row','have conviction']},
+ {id:'net',who:'an HR leader from a global company met at a conference',t:'컨퍼런스 네트워킹 자기소개',a:'해외 HR 컨퍼런스, 처음 만난 사람',g:'내가 하는 일을 기억에 남는 한 장면으로',sec:60,fw:'hsla',
+  q:'Introduce yourself and what your team does to someone you just met at a global HR conference.',ch:['in the business of','human capital','by their side','what we do is']}
+];
+
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const TODAY=ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const dayNo=s=>Math.round(new Date(s+'T00:00:00')/864e5);
+const words=t=>(String(t).trim().match(/[A-Za-z0-9'’%$-]+/g)||[]).length;
+const hasHangul=t=>/[가-힣]/.test(t);
+const plain=t=>t.replace(/\[\[|\]\]/g,'');
+const storyHtml=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<b>$1</b>');
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
+const PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const STOP='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>';
+const playBtn=(t,l='듣기')=>`<button class="play" data-say="${esc(t)}" aria-label="${l}">${PLAY}</button>`;
+
+/* ================= capabilities ================= */
+let SAMPLE=null, TTS=null, DICT=null, DB=null, UID=null;
+const capsReady=(async()=>{
+  const C=window.claude; if(!C||!C.use)return;
+  const [s,t,d,db,u]=await Promise.all(['sample','tts','dictation','db','user'].map(n=>C.use(n).catch(()=>null)));
+  SAMPLE=s;TTS=t;DICT=d;
+  if(db&&u){try{UID=await u.id()}catch(e){} if(UID)DB=db;}
+  if(TTS){try{TTS.onState(({state})=>{if(state!=='speaking')resetPlay()})}catch(e){}}
+  if(DICT){try{
+    DICT.onPartial(({text})=>{if(dTarget){dTarget.value=(dBase+' '+text).trim();dTarget.dispatchEvent(new Event('input'))}});
+    DICT.onFinal(({text})=>{if(dTarget){dBase=(dBase+' '+text).trim();dTarget.value=dBase;dTarget.dispatchEvent(new Event('input'))}});
+    DICT.onState(({state,reason})=>{const live=state==='listening';$$('.mic').forEach(m=>m.classList.toggle('live',live&&m===dBtn));if(!live){if(dBtn)dBtn.setAttribute('aria-label','말하기 시작');dBtn=null}});
+  }catch(e){DICT=null}}
+})();
+
+/* ================= storage (db per person, localStorage fallback) ================= */
+const LS='altos-coach-v1';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){return {}}}
+function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const Store={
+  phrases:[], attempts:[], prefs:{}, ready:false, cloud:false,
+  col(){return DB.collection('data/users/'+UID)},
+  atcol(){return DB.doc('data/users/'+UID+'/profile').collection('attempts')},
+  async load(){
+    await capsReady;
+    if(DB){
+      const timer=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
+      try{
+        const [ps,as,pr]=await Promise.race([Promise.all([this.col().where('type','==','phrase').get(),this.atcol().orderBy('ts','desc').limit(300).get(),DB.doc('data/users/'+UID+'/profile').get()]),timer]);
+        this.phrases=ps.docs.map(d=>({...d.data(),id:d.id}));this.attempts=as.docs.map(d=>({...d.data(),id:d.id}));this.prefs=pr.exists?{...pr.data()}:{};
+        this.cloud=true;this.ready=true;return;
+      }catch(e){this.loadErr=true}
+    }
+    const o=lsGet();this.phrases=o.phrases||[];this.attempts=o.attempts||[];this.prefs=o.prefs||{};this.ready=true;
+  },
+  persistLocal(){if(!this.cloud)lsSet({phrases:this.phrases,attempts:this.attempts.slice(0,300),prefs:this.prefs})},
+  async putPhrase(p){
+    const i=this.phrases.findIndex(x=>x.id===p.id); if(i>=0)this.phrases[i]=p; else this.phrases.unshift(p);
+    if(this.cloud){const {id,...body}=p;try{await this.col().doc(id).set({...body,type:'phrase'})}catch(e){toast('저장하지 못했습니다: '+(e.code||''))}}else this.persistLocal();
+  },
+  async delPhrase(id){this.phrases=this.phrases.filter(x=>x.id!==id);if(this.cloud){try{await this.col().doc(id).delete()}catch(e){}}else this.persistLocal()},
+  async addAttempt(a){
+    a.id=a.id||('a'+Date.now()+Math.random().toString(36).slice(2,6)); this.attempts.unshift(a);
+    if(this.cloud){const {id,...body}=a;try{await this.atcol().doc(id).set(body)}catch(e){}}else this.persistLocal();
+    return a;
+  },
+  async updAttempt(a){if(this.cloud){const {id,...body}=a;try{await this.atcol().doc(id).set(body)}catch(e){}}else this.persistLocal()},
+  async setPrefs(p){this.prefs={...this.prefs,...p};if(this.cloud){try{await DB.doc('data/users/'+UID+'/profile').set(this.prefs)}catch(e){}}else this.persistLocal()}
+};
+const pid=en=>'p-'+en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const GAP=[0,1,2,4,7,14,30];
+function due(){return Store.phrases.filter(p=>(p.due||TODAY)<=TODAY)}
+async function savePhrase(ph,src){
+  const id=pid(ph.en); if(!id||id==='p-')return false;
+  if(Store.phrases.some(x=>x.id===id))return false;
+  await Store.putPhrase({id,en:ph.en,kr:ph.kr||'',ex:ph.ex||'',src:src||'',box:0,due:TODAY,created:Date.now()});
+  return true;
+}
+function streak(){const ds=new Set(Store.attempts.map(a=>a.date));let n=0,d=TODAY;if(!ds.has(d))d=addDays(d,-1);while(ds.has(d)){n++;d=addDays(d,-1)}return n}
+function head(){$('#hsStreak').textContent=streak();$('#hsToday').textContent=Store.attempts.filter(a=>a.date===TODAY).length;$('#hsDue').textContent=due().length}
+
+/* ================= speech out ================= */
+let playing=null;
+function resetPlay(){if(playing){playing.classList.remove('on');playing.innerHTML=PLAY;playing=null}}
+async function speak(text,btn){
+  const same=playing===btn;
+  if(TTS){try{TTS.stop()}catch(e){}} if('speechSynthesis' in window)speechSynthesis.cancel();
+  resetPlay(); if(same)return;
+  if(btn){playing=btn;btn.classList.add('on');btn.innerHTML=STOP}
+  const rate=Store.prefs.rate||1, voice=Store.prefs.voice||undefined;
+  if(TTS){try{await TTS.speak(text.slice(0,2000),{rate,voice,language:'en'})}catch(e){if(e&&e.code==='not_granted')TTS=null;else if(e&&e.code!=='viewer_stopped'&&e.code!=='busy'&&e.code!=='interrupted'){}}resetPlay();return}
+  if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;u.onend=u.onerror=resetPlay;speechSynthesis.speak(u);return}
+  resetPlay();toast('이 화면에서는 읽어 주기를 쓸 수 없습니다');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();speak(b.dataset.say,b)}
+  const bl=e.target.closest('.blur');if(bl)bl.classList.remove('blur')});
+
+/* ================= speech in ================= */
+let dTarget=null,dBase='',dBtn=null;
+function micBtn(id){return `<button class="mic" data-mic="${id}" aria-label="말하기 시작" title="말하기">🎙</button>`}
+function micHint(){return DICT?'🎙를 누르고 영어로 말하세요. 다시 누르면 멈춥니다. 마이크가 안 되면 휴대폰 키보드의 🎤 버튼으로 말해도 똑같이 됩니다.'
+  :'휴대폰 키보드의 🎤(음성 입력) 버튼을 눌러 영어로 말하세요. 키보드 언어를 영어로 두면 더 정확합니다. 사이트 마이크 권한이 필요 없습니다.'}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mic]'); if(!b)return;
+  const ta=document.getElementById(b.dataset.mic);
+  if(!DICT){ta.focus();toast('키보드의 🎤 버튼으로 말하세요');return}
+  if(dBtn===b){DICT.stop().catch(()=>{});return}
+  dTarget=ta;dBase=ta.value.trim();dBtn=b;b.classList.add('live');b.setAttribute('aria-label','멈추기');
+  DICT.start().catch(err=>{b.classList.remove('live');dBtn=null;
+    if(err&&err.code==='not_granted'){DICT=null;toast('마이크가 꺼져 있습니다. 키보드의 🎤 버튼으로 말하세요');}
+    else toast('마이크를 시작하지 못했습니다. 키보드의 🎤 버튼으로 말해 주세요');
+    ta.focus();});
+  if(!ta.dataset.t0)ta.dataset.t0=Date.now();
+});
+function trackTime(ta){ta.addEventListener('input',()=>{if(!ta.dataset.t0)ta.dataset.t0=Date.now();ta.dataset.t1=Date.now()})}
+const elapsed=ta=>ta.dataset.t0?Math.round(((+ta.dataset.t1||Date.now())-+ta.dataset.t0)/1000):0;
+
+/* ================= Claude ================= */
+function role(){return Store.prefs.role||'a Korean team lead who runs B2B sales and customer success at an English-learning company, working with HR and L&D leaders at large enterprise clients'}
+function target(){return Store.prefs.target||'C1 (polished, executive-level)'}
+const COACH=`You are an elite executive communication coach who trains senior Korean professionals to speak business English that is clear, concise, natural and quietly sophisticated: the way a respected global executive talks, never textbook, never flowery, no buzzword soup.`;
+async function ask(prompt,schemaHint,tier){
+  await capsReady;
+  if(!SAMPLE)throw {code:'no_sample'};
+  const full=prompt+'\n\nReturn ONLY valid JSON, no markdown fences, matching this shape:\n'+schemaHint;
+  try{return await SAMPLE.json(full,{modelTier:tier||'default'})}
+  catch(e){
+    if(e&&(e.code==='not_granted'||e.code==='rate_limited'))throw e;
+    const r=await SAMPLE(full,{modelTier:tier||'default'}); const m=r.text.match(/\{[\s\S]*\}/); if(!m)throw {code:'parse'}; return JSON.parse(m[0]);
+  }
+}
+function errBox(e){
+  const msg=e&&e.code==='not_granted'?'Claude 사용을 허용하지 않아 코칭을 받을 수 없습니다. 페이지를 다시 열고 허용을 눌러 주세요.'
+   :e&&e.code==='rate_limited'?'잠시 사용량이 많습니다. 1~2분 뒤에 다시 눌러 주세요.'
+   :e&&e.code==='no_sample'?'이 화면에서는 Claude를 부를 수 없습니다. claude.ai에서 이 페이지를 열어 주세요.'
+   :'코칭을 받지 못했습니다. 다시 눌러 주세요.';
+  return `<div class="err">${esc(msg)}</div>`;
+}
+const loading=t=>`<div class="loading"><span class="dot"></span>${esc(t)}</div>`;
+
+/* ================= prompt pool ================= */
+function pool(){
+  const out=[];
+  UNITS.filter(u=>!u.capstone).forEach(u=>{
+    u.tr.forEach(t=>out.push({q:t.q,kr:t.kr,unit:u.n,kind:'transfer',ctx:`Lesson from the Altos Ventures documentary to borrow: ${u.lesson}`}));
+    u.qs.forEach(q=>out.push({q,kr:'영상 이야기를 내 말로 설명하기',unit:u.n,kind:'story',ctx:'Story the learner just heard: '+plain(u.story)}));
+  });
+  SCEN.forEach(s=>out.push({q:s.q,kr:s.t+' · '+s.a,unit:null,kind:'scenario',ctx:`Audience: ${s.a}. Goal: ${s.g}. Time: about ${s.sec} seconds.`}));
+  UNITS.filter(u=>u.capstone).forEach(u=>u.tr.forEach(t=>out.push({q:t.q,kr:t.kr,unit:7,kind:'capstone',ctx:'Use one story from the Altos Ventures documentary (Roblox, Toss, Woowa Brothers, Quartr, Kueski) as an analogy.'})));
+  return out;
+}
+const POOL=pool();
+function todaysPrompt(offset=0){
+  const start=Store.prefs.start||TODAY; const n=dayNo(TODAY)-dayNo(start);
+  /* 하루 = 이야기 하나의 질문 → 옮기기 → 시나리오 순서로 돌기 */
+  const order=[];UNITS.filter(u=>!u.capstone).forEach((u,i)=>{order.push(POOL.find(p=>p.unit===u.n&&p.kind==='story'));order.push(POOL.filter(p=>p.unit===u.n&&p.kind==='transfer')[0]);order.push(POOL.filter(p=>p.kind==='scenario')[i]);order.push(POOL.filter(p=>p.unit===u.n&&p.kind==='transfer')[1]);});
+  POOL.filter(p=>p.kind==='scenario').slice(6).forEach(p=>order.push(p));POOL.filter(p=>p.kind==='capstone').forEach(p=>order.push(p));
+  return order[((n*1+offset)%order.length+order.length)%order.length];
+}
+
+/* ================= routing ================= */
+let tab='today';
+const R={};
+function show(t){tab=t;$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  if(TTS){try{TTS.stop()}catch(e){}} if('speechSynthesis' in window)speechSynthesis.cancel(); resetPlay();
+  if(dBtn&&DICT)DICT.stop().catch(()=>{});
+  R[t]();head();try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+/* ================= TODAY: speak → coach → retry → keep ================= */
+const T={off:0,custom:null,att:null,res:null,retry:null,stage:'speak'};
+R.today=function(){
+  const p=T.custom||todaysPrompt(T.off); const u=p.unit?UNITS[p.unit-1]:null;
+  const stepNames=['말하기','코칭','다시 말하기','표현 저장'];const si={speak:0,coach:1,retry:2,keep:3}[T.stage];
+  $('#main').innerHTML=`<section>
+    <div class="stage">
+      <span class="tag">${p.kind==='story'?'스토리 설명':p.kind==='scenario'?'실전 시나리오':p.kind==='capstone'?'캡스톤':'내 일로 옮기기'}${u&&!u.capstone?' · Unit '+u.n:''}</span>
+      <p class="q">${esc(p.q)}</p><p class="qkr">${esc(p.kr)}</p>
+      <div class="row">${playBtn(p.q,'질문 듣기').replace('class="play"','class="play" style="background:transparent;color:inherit;border-color:currentColor"')}
+        ${p.kind==='story'&&u?`<button class="btn sm" id="tStory">이야기 먼저 듣기</button>`:''}
+        <button class="btn sm" id="tNext">다른 질문</button><button class="btn sm" id="tOwn">내 질문 쓰기</button></div>
+      <div id="tStoryBox"></div>
+    </div>
+    <div class="steps">${stepNames.map((n,i)=>`<span class="${i===si?'on':i<si?'done':''}">${i+1}. ${n}</span>`).join('→')}</div>
+    <div class="ans"><div class="row" style="align-items:flex-start;flex-wrap:nowrap">${micBtn('tA')}<textarea id="tA" placeholder="영어로 60~90초 분량 말하기. 완벽하지 않아도 됩니다.">${esc(T.att?T.att.a:'')}</textarea></div>
+      <p class="hint">${esc(micHint())}</p>
+      <div class="row" style="margin-top:10px;justify-content:space-between"><span class="meta" id="tMeta"></span><button class="btn p" id="tGo">코치에게 보내기</button></div></div>
+    <div id="tRes"></div></section>`;
+  const ta=$('#tA'); trackTime(ta);
+  const meta=()=>{$('#tMeta').textContent=`${words(ta.value)}단어${elapsed(ta)?` · ${elapsed(ta)}초`:''}`};ta.addEventListener('input',meta);meta();
+  $('#tNext').onclick=()=>{T.off++;T.custom=null;T.att=null;T.res=null;T.retry=null;T.stage='speak';R.today()};
+  $('#tOwn').onclick=()=>{$('#tStoryBox').innerHTML=`<div class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="ownQ" placeholder="예: 다음 주 고객사 미팅에서 우리 프로그램 성과 설명하기" style="background:var(--bg);color:var(--ink)"><button class="btn sm" id="ownGo" style="color:var(--bg)">설정</button></div>`;
+    $('#ownGo').onclick=()=>{const q=$('#ownQ').value.trim();if(!q)return;T.custom={q,kr:'내가 정한 상황',unit:null,kind:'own',ctx:''};T.att=null;T.res=null;T.retry=null;T.stage='speak';R.today()}};
+  const sb=$('#tStory'); if(sb)sb.onclick=()=>{$('#tStoryBox').innerHTML=`<div style="margin-top:14px"><div class="say"><p class="story" style="color:inherit">${storyHtml(u.story)}</p>${playBtn(plain(u.story),'이야기 듣기').replace('class="play"','class="play" style="background:transparent;color:inherit;border-color:currentColor"')}</div></div>`};
+  $('#tGo').onclick=()=>coach(p,ta);
+  if(T.res)renderCoach(p);
+};
+async function coach(p,ta){
+  const a=ta.value.trim(); if(words(a)<5){toast('영어로 몇 문장 말하거나 써 주세요');return}
+  if(hasHangul(a)&&words(a)<10){toast('영어로 말해 주세요. 한국어 문장은 "바꿔 말하기"에서 영어로 바꿀 수 있습니다');return}
+  if(dBtn&&DICT)DICT.stop().catch(()=>{});
+  const box=$('#tRes'); box.innerHTML=loading('코치가 듣고 고치는 중…'); $('#tGo').disabled=true;
+  try{
+    const res=await ask(`${COACH}
+Learner: ${role()}. Native language: Korean. Target: ${target()}.
+They were asked: "${p.q}"
+${p.ctx?'Context: '+p.ctx:''}
+Their spoken answer (speech-to-text, so ignore missing punctuation and obvious transcription glitches):
+"""${a}"""
+
+Coach them. Keep their facts and message. Do not invent new facts, numbers or names. The upgraded version must sound natural when spoken aloud: mostly short sentences, plain strong verbs, one memorable line.`,
+`{"verdict":"Korean, one honest and specific sentence on what works and the one biggest gap",
+"level":"CEFR estimate such as B1, B2, C1",
+"fixed":"their answer with only grammar and wrong-word errors corrected; keep their wording and structure",
+"upgrade":"how a polished global executive would say the same thing out loud; same facts, length within ±25% of theirs",
+"changes":[{"from":"short exact fragment from their answer","to":"better fragment","why":"Korean, under 30 characters","type":"grammar|word|natural|structure|concise"}],
+"ladder":{"plain":"their single key message said simply","professional":"same message, professional register","executive":"same message, crisp and memorable, sophisticated but natural"},
+"phrases":[{"en":"reusable 2-6 word chunk taken from the upgrade","kr":"Korean meaning","ex":"a new short example sentence from the learner's own work context"}],
+"retry":"Korean, one instruction for the second try that names 2 phrases to use"}
+changes: 3 to 5 items, most valuable first. phrases: exactly 3.`);
+    T.att=await Store.addAttempt({ts:Date.now(),date:TODAY,kind:p.kind,q:p.q,a,sec:elapsed(ta),w:words(a),level:res.level||'',upgrade:res.upgrade||''});
+    T.res=res;T.retry=null;T.stage='coach';renderCoach(p);head();
+  }catch(e){box.innerHTML=errBox(e)}finally{const g=$('#tGo');if(g)g.disabled=false}
+}
+function renderCoach(p){
+  const r=T.res; const box=$('#tRes');
+  const L=r.ladder||{};
+  box.innerHTML=`<div class="card hl"><p class="verdict"><span class="lvl">${esc(r.level||'?')}</span>${esc(r.verdict||'')}</p></div>
+    <div class="card"><p class="lbl">고칠 곳</p><ul class="chg">${(r.changes||[]).map(c=>`<li><span class="f">${esc(c.from)}</span> → <span class="t">${esc(c.to)}</span><span class="ty">${esc(c.type||'')}</span><span class="w">${esc(c.why||'')}</span></li>`).join('')}</ul>
+      <p class="lbl">문법만 고친 내 답</p><div class="say"><p class="en">${esc(r.fixed||'')}</p>${playBtn(r.fixed||'')}</div></div>
+    <div class="card"><p class="lbl">임원이라면 이렇게 말합니다</p><div class="say"><p class="en" id="upText">${esc(r.upgrade||'')}</p>${playBtn(r.upgrade||'','개선본 듣기')}</div>
+      <p class="small muted" style="margin:8px 0 0">두 번 듣고 따라 읽은 뒤, 아래에서 가리고 다시 말합니다.</p></div>
+    <div class="card"><p class="lbl">같은 말, 세 단계</p><div class="ladder">
+      ${[['plain','쉽게'],['professional','업무용'],['executive','임원급']].map(([k,l])=>`<div><b>${l}</b><span class="en">${esc(L[k]||'')}</span>${playBtn(L[k]||'')}</div>`).join('')}</div></div>
+    <div class="card" id="retryCard"><p class="lbl">다시 말하기</p><p style="margin:0 0 8px;font-weight:600">${esc(r.retry||'개선본의 표현 두 개를 넣어 다시 말해 보세요.')}</p>
+      <p class="en blur" id="upHide" title="누르면 보입니다">${esc(r.upgrade||'')}</p>
+      <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:10px">${micBtn('tB')}<textarea id="tB" placeholder="보지 않고 다시 말하기">${esc(T.retry?T.retry.a:'')}</textarea></div>
+      <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn k" id="tRe">다시 평가받기</button></div><div id="reRes"></div></div>
+    <div class="card"><p class="lbl">표현함에 담기</p>${(r.phrases||[]).map((ph,i)=>`<label class="ph"><input type="checkbox" data-ph="${i}" checked><span class="x"><b class="en">${esc(ph.en)}</b><span>${esc(ph.kr)} · ${esc(ph.ex)}</span></span>${playBtn(ph.ex||ph.en)}</label>`).join('')}
+      <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn p" id="tKeep">선택한 표현 저장</button></div></div>`;
+  trackTime($('#tB'));
+  $('#tRe').onclick=()=>retry(p);
+  $('#tKeep').onclick=async()=>{let n=0;for(const c of $$('[data-ph]'))if(c.checked){if(await savePhrase(r.phrases[+c.dataset.ph],p.q))n++}
+    T.stage='keep';head();toast(n?`표현 ${n}개를 담았습니다. 표현함에서 복습합니다`:'이미 담긴 표현입니다');$$('.steps span').forEach((s,i)=>s.className=i<3?'done':'on')};
+  if(T.retry&&T.retry.res)renderRetry();
+}
+async function retry(p){
+  const ta=$('#tB'); const a=ta.value.trim(); if(words(a)<5){toast('다시 말해 보세요');return}
+  if(dBtn&&DICT)DICT.stop().catch(()=>{});
+  $('#reRes').innerHTML=loading('두 번째 답을 비교하는 중…');$('#tRe').disabled=true;
+  try{
+    const r=T.res;
+    const res=await ask(`${COACH}
+Learner: ${role()}. Question: "${p.q}"
+First attempt: """${T.att.a}"""
+Model upgrade they studied: """${r.upgrade}"""
+Target phrases: ${(r.phrases||[]).map(x=>x.en).join(' | ')}
+Second attempt, spoken without looking (speech-to-text): """${a}"""
+Judge the second attempt against the first, on clarity, naturalness and sophistication. Reward natural use of target phrases, not copying the model word for word.`,
+`{"score1":"1-10 integer","score2":"1-10 integer","used":["target phrases used naturally"],"praise":"Korean, one line, specific","next":"Korean, one line: the single next thing to work on","fix":{"from":"one fragment from the second attempt","to":"better version"}}`,'quick');
+    T.retry={a,res};T.stage='retry';
+    T.att.retry=a;T.att.s1=+res.score1||0;T.att.s2=+res.score2||0;await Store.updAttempt(T.att);
+    renderRetry();
+  }catch(e){$('#reRes').innerHTML=errBox(e)}finally{const b=$('#tRe');if(b)b.disabled=false}
+}
+function renderRetry(){
+  const x=T.retry.res, s1=+x.score1||0, s2=+x.score2||0;
+  $('#reRes').innerHTML=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <div class="score"><span class="n">${s1}</span><span class="muted">→</span><span class="n ${s2>s1?'up':''}">${s2}</span><div class="bar"><i style="width:${s2*10}%"></i></div></div>
+    <p style="margin:8px 0 0">${esc(x.praise||'')}</p>
+    ${x.used&&x.used.length?`<p class="small" style="margin:4px 0 0;color:var(--ok)">자연스럽게 쓴 표현: ${x.used.map(esc).join(', ')}</p>`:''}
+    ${x.fix&&x.fix.from?`<p class="small" style="margin:8px 0 0"><span class="bad">${esc(x.fix.from)}</span> → <b>${esc(x.fix.to)}</b></p>`:''}
+    <p class="small muted" style="margin:6px 0 0">다음: ${esc(x.next||'')}</p></div>`;
+  $$('.steps span').forEach((s,i)=>s.className=i<2?'done':i===2?'done':'on');
+}
+
+/* ================= PARAPHRASE LAB ================= */
+const SITS=['회의에서 말하기','고객사 미팅','임원 보고','이메일','Slack 메시지','협상','발표'];
+const P={sit:'회의에서 말하기',res:null,inp:''};
+R.para=function(){
+  $('#main').innerHTML=`<section><h2>바꿔 말하기</h2><p class="sub">하고 싶은 말을 한국어나 서툰 영어로 넣으면, 같은 뜻을 네 가지 톤의 자연스러운 영어로 바꿔 줍니다. 마음에 드는 문장은 듣고 따라 말한 뒤 표현함에 담으세요.</p>
+    <div class="chips">${SITS.map(s=>`<button class="chip" data-sit="${esc(s)}" aria-pressed="${P.sit===s}">${esc(s)}</button>`).join('')}</div>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap">${micBtn('pA')}<textarea id="pA" placeholder="예: 이번 분기는 출석률이 좀 떨어졌는데, 원인을 파악해서 다음 달부터 개선안을 적용할 예정입니다.">${esc(P.inp)}</textarea></div>
+    <p class="hint">한국어로 써도 됩니다. 영어로 말한 문장을 넣으면 더 나은 표현으로 바꿔 줍니다.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn p" id="pGo">바꿔 말하기</button></div>
+    <div id="pRes"></div>
+    ${histHtml('para')}</section>`;
+  $$('[data-sit]').forEach(b=>b.onclick=()=>{P.sit=b.dataset.sit;$$('[data-sit]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const ta=$('#pA');ta.oninput=()=>P.inp=ta.value;
+  $('#pGo').onclick=paraphrase;
+  if(P.res)renderPara();
+};
+async function paraphrase(){
+  const a=$('#pA').value.trim(); if(a.length<4){toast('바꿀 말을 넣어 주세요');return}
+  if(dBtn&&DICT)DICT.stop().catch(()=>{});
+  $('#pRes').innerHTML=loading('네 가지 톤으로 바꾸는 중…');$('#pGo').disabled=true;
+  try{
+    const res=await ask(`${COACH}
+Learner: ${role()}. They want to say this at work. Situation: ${P.sit}.
+What they want to say (Korean or rough English):
+"""${a}"""
+Give natural English a respected global executive would actually use in this situation. Keep the meaning and facts; do not add facts.`,
+`{"gist":"Korean, one line: what they mean",
+"options":[{"label":"Plain","en":"...","note":"Korean nuance, under 40 characters"},{"label":"Professional","en":"...","note":"..."},{"label":"Executive","en":"...","note":"..."},{"label":"Diplomatic","en":"softened, relationship-preserving version","note":"..."}],
+"avoid":[{"en":"a phrasing Korean speakers often use here that sounds off","why":"Korean","better":"..."}],
+"phrases":[{"en":"reusable 2-6 word chunk","kr":"Korean meaning","ex":"short example from the learner's work"}]}
+avoid: 0 to 2 items. phrases: 2 or 3.`);
+    P.res={...res,inp:a};await Store.addAttempt({ts:Date.now(),date:TODAY,kind:'para',q:P.sit,a,upgrade:(res.options||[])[2]?.en||''});
+    renderPara();head();
+  }catch(e){$('#pRes').innerHTML=errBox(e)}finally{const b=$('#pGo');if(b)b.disabled=false}
+}
+function renderPara(){
+  const r=P.res;
+  $('#pRes').innerHTML=`<div class="card hl"><p class="lbl">뜻</p><p style="margin:0;font-weight:600">${esc(r.gist||'')}</p></div>
+    <div class="card"><p class="lbl">네 가지 톤</p>${(r.options||[]).map(o=>`<div class="opt"><b>${esc(o.label)}</b><div><span class="en">${esc(o.en)}</span><span class="n">${esc(o.note||'')}</span></div>${playBtn(o.en)}</div>`).join('')}</div>
+    ${r.avoid&&r.avoid.length?`<div class="card"><p class="lbl">피하면 좋은 표현</p>${r.avoid.map(v=>`<p style="margin:6px 0"><span class="bad">${esc(v.en)}</span> → <b>${esc(v.better)}</b><br><span class="small muted">${esc(v.why)}</span></p>`).join('')}</div>`:''}
+    <div class="card"><p class="lbl">표현함에 담기</p>${(r.phrases||[]).map((ph,i)=>`<label class="ph"><input type="checkbox" data-pp="${i}" checked><span class="x"><b class="en">${esc(ph.en)}</b><span>${esc(ph.kr)} · ${esc(ph.ex)}</span></span>${playBtn(ph.ex||ph.en)}</label>`).join('')}
+      <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn p" id="pKeep">선택한 표현 저장</button></div></div>`;
+  $('#pKeep').onclick=async()=>{let n=0;for(const c of $$('[data-pp]'))if(c.checked){if(await savePhrase(r.phrases[+c.dataset.pp],P.sit))n++}head();toast(n?`표현 ${n}개를 담았습니다`:'이미 담긴 표현입니다')};
+}
+function histHtml(kind){
+  const h=Store.attempts.filter(a=>a.kind===kind).slice(0,8); if(!h.length)return '';
+  return `<div class="card"><p class="lbl">최근 기록</p><ul class="list">${h.map(a=>`<li><span class="x"><span class="small muted">${esc(a.date.slice(5))} · ${esc(a.q)}</span><br>${esc(a.a.slice(0,140))}${a.upgrade?`<br><b class="en" style="font-size:15.5px">${esc(a.upgrade)}</b>`:''}</span>${a.upgrade?playBtn(a.upgrade):''}</li>`).join('')}</ul></div>`;
+}
+
+/* ================= ROLEPLAY ================= */
+const RP={sc:null,turns:[],busy:false,debrief:null};
+R.role=function(){
+  if(!RP.sc){
+    $('#main').innerHTML=`<section><h2>롤플레이</h2><p class="sub">Claude가 상대역을 맡아 되묻고 반박합니다. 내가 말할 때마다 더 나은 표현을 바로 보여 주고, 끝나면 총평과 표현을 정리해 줍니다.</p>
+      <ul class="list">${SCEN.map(s=>`<li><span class="x"><b>${esc(s.t)}</b><br><span class="small muted">${esc(s.a)} · ${esc(s.g)}</span></span><button class="btn sm" data-sc="${s.id}">시작</button></li>`).join('')}</ul>${histHtml('role')}</section>`;
+    $$('[data-sc]').forEach(b=>b.onclick=()=>{RP.sc=SCEN.find(x=>x.id===b.dataset.sc);RP.turns=[];RP.debrief=null;R.role();turn()});
+    return;
+  }
+  const s=RP.sc;
+  $('#main').innerHTML=`<section><div class="row" style="justify-content:space-between"><h2>${esc(s.t)}</h2><button class="btn sm" id="rpQuit">목록</button></div>
+    <p class="sub">${esc(s.a)} · 목표: ${esc(s.g)}</p>
+    <div class="chat" id="chat"></div>
+    <div id="rpIn" style="margin-top:14px">
+      <div class="row" style="align-items:flex-start;flex-wrap:nowrap">${micBtn('rA')}<textarea id="rA" placeholder="영어로 답하기" style="min-height:90px"></textarea></div>
+      <p class="hint">${esc(micHint())}</p>
+      <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" id="rpEnd">끝내고 총평 받기</button><button class="btn p" id="rpSend">보내기</button></div></div>
+    <div id="rpDeb"></div></section>`;
+  $('#rpQuit').onclick=()=>{RP.sc=null;R.role()};
+  $('#rpSend').onclick=()=>{const t=$('#rA').value.trim();if(words(t)<2){toast('영어로 답해 주세요');return}if(dBtn&&DICT)DICT.stop().catch(()=>{});RP.turns.push({who:'me',text:t});$('#rA').value='';turn()};
+  $('#rpEnd').onclick=debrief;
+  drawChat(); if(RP.debrief)drawDebrief();
+};
+function drawChat(){
+  const c=$('#chat'); if(!c)return;
+  c.innerHTML=RP.turns.map(t=>t.who==='them'?`<div><div class="who">상대</div><div class="msg them"><span class="en">${esc(t.text)}</span> ${playBtn(t.text)}</div></div>`
+    :`<div class="msg me">${esc(t.text)}</div>${t.better?`<div class="fix"><b>이렇게 말하면 더 좋습니다${t.tip?' · '+esc(t.tip):''}</b><span class="en">${esc(t.better)}</span> ${playBtn(t.better)}</div>`:''}`).join('')+(RP.busy?loading('상대가 답하는 중…'):'');
+  const last=c.lastElementChild; if(last)last.scrollIntoView({block:'nearest'});
+}
+async function turn(){
+  RP.busy=true;drawChat();const s=RP.sc;
+  const convo=RP.turns.map(t=>(t.who==='them'?'COUNTERPART: ':'LEARNER: ')+t.text).join('\n');
+  try{
+    const res=await ask(`Business English roleplay for a Korean professional (${role()}).
+You play: ${s.who}. Scenario: ${s.q}
+Stay in character. Be realistic and a little challenging: ask for specifics, numbers or examples, push back once or twice, but stay fair and human.
+Conversation so far:
+${convo||'(none yet: open the scene with your first line)'}`,
+`{"reply":"your next line in character, natural spoken English, at most 55 words, usually ending with a question or a pushback",
+"better":"${RP.turns.length?"the learner's LAST line rewritten the way a sophisticated, natural executive would say it; same meaning, similar length":''}",
+"tip":"${RP.turns.length?'Korean, under 30 characters: the single most valuable fix':''}"}`,'quick');
+    const last=RP.turns[RP.turns.length-1]; if(last&&last.who==='me'&&res.better){last.better=res.better;last.tip=res.tip||''}
+    RP.turns.push({who:'them',text:res.reply||'...'});
+  }catch(e){const c=$('#chat');RP.busy=false;drawChat();if(c)c.insertAdjacentHTML('beforeend',errBox(e));return}
+  RP.busy=false;drawChat();
+  const lastThem=RP.turns[RP.turns.length-1]; const pb=$$('#chat .play').pop(); if(Store.prefs.autoplay!==false&&pb)speak(lastThem.text,pb);
+}
+async function debrief(){
+  const mine=RP.turns.filter(t=>t.who==='me'); if(!mine.length){toast('먼저 한 번 이상 답해 주세요');return}
+  $('#rpDeb').innerHTML=loading('총평을 쓰는 중…');
+  const convo=RP.turns.map(t=>(t.who==='them'?'COUNTERPART: ':'LEARNER: ')+t.text).join('\n');
+  try{
+    const res=await ask(`${COACH}
+Learner: ${role()}. Roleplay scenario: ${RP.sc.q} (counterpart: ${RP.sc.who}; goal: ${RP.sc.g}).
+Transcript:
+${convo}
+Debrief the learner's performance.`,
+`{"verdict":"Korean, two sentences: did they reach the goal, and the biggest gap",
+"scores":{"clarity":"1-5","structure":"1-5","persuasion":"1-5","naturalness":"1-5"},
+"best":"the learner's strongest line, quoted",
+"fixes":[{"from":"learner fragment","to":"better","why":"Korean, under 30 characters"}],
+"phrases":[{"en":"reusable chunk","kr":"Korean meaning","ex":"short example"}]}
+fixes: 3. phrases: 3.`);
+    RP.debrief=res;
+    await Store.addAttempt({ts:Date.now(),date:TODAY,kind:'role',q:RP.sc.t,a:mine.map(t=>t.text).join(' / '),upgrade:(res.fixes||[])[0]?.to||''});
+    drawDebrief();head();
+  }catch(e){$('#rpDeb').innerHTML=errBox(e)}
+}
+function drawDebrief(){
+  const r=RP.debrief; const sc=r.scores||{};
+  $('#rpIn').hidden=true;
+  $('#rpDeb').innerHTML=`<div class="card hl"><p class="verdict">${esc(r.verdict||'')}</p>
+      <div class="scgrid">${[['clarity','명확성'],['structure','구조'],['persuasion','설득력'],['naturalness','자연스러움']].map(([k,l])=>`<div class="scrow"><b>${l}</b><div class="bar"><i style="width:${(+sc[k]||0)*20}%"></i></div></div>`).join('')}</div>
+      ${r.best?`<p class="small" style="margin:10px 0 0">가장 좋았던 말: <b class="en">${esc(r.best)}</b></p>`:''}</div>
+    <div class="card"><p class="lbl">고칠 곳</p><ul class="chg">${(r.fixes||[]).map(c=>`<li><span class="f">${esc(c.from)}</span> → <span class="t">${esc(c.to)}</span><span class="w">${esc(c.why||'')}</span></li>`).join('')}</ul></div>
+    <div class="card"><p class="lbl">표현함에 담기</p>${(r.phrases||[]).map((ph,i)=>`<label class="ph"><input type="checkbox" data-rp="${i}" checked><span class="x"><b class="en">${esc(ph.en)}</b><span>${esc(ph.kr)} · ${esc(ph.ex)}</span></span>${playBtn(ph.ex||ph.en)}</label>`).join('')}
+      <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" id="rpAgain">같은 상황 다시</button><button class="btn p" id="rpKeep">선택한 표현 저장</button></div></div>`;
+  $('#rpKeep').onclick=async()=>{let n=0;for(const c of $$('[data-rp]'))if(c.checked){if(await savePhrase(r.phrases[+c.dataset.rp],RP.sc.t))n++}head();toast(n?`표현 ${n}개를 담았습니다`:'이미 담긴 표현입니다')};
+  $('#rpAgain').onclick=()=>{RP.turns=[];RP.debrief=null;R.role();turn()};
+}
+
+/* ================= PHRASE BANK (spaced review) ================= */
+const B={mode:'review',i:0,shown:false};
+R.bank=function(){
+  const d=due(); const all=Store.phrases;
+  let body='';
+  if(B.mode==='review'){
+    if(!all.length)body=`<div class="card"><p style="margin:0">아직 담은 표현이 없습니다. 오늘의 코칭, 바꿔 말하기, 롤플레이에서 마음에 드는 표현을 담으면 여기서 복습합니다.</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="seed">영상 핵심 표현 12개로 시작하기</button></div></div>`;
+    else if(!d.length)body=`<div class="card"><p style="margin:0;font-weight:600">오늘 복습할 표현을 다 봤습니다.</p><p class="small muted" style="margin:4px 0 0">다음 복습: ${esc(all.map(p=>p.due).sort()[0]||'')}</p></div>`;
+    else{
+      const p=d[B.i%d.length];
+      const cz=p.ex?p.ex.replace(new RegExp(p.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____'):'';
+      body=`<div class="card revcard"><p class="small muted" style="margin:0 0 8px">${d.length}개 남음 · 뜻을 보고 영어로 소리 내어 말하기</p>
+        <div class="kr">${esc(p.kr||'')}</div>${cz?`<div class="cz en">${esc(cz)}</div>`:''}
+        ${B.shown?`<div style="margin-top:16px"><div class="say" style="justify-content:center"><p class="en" style="flex:none;font-weight:700;font-size:22px">${esc(p.en)}</p>${playBtn(p.ex||p.en)}</div>${p.ex?`<p class="en small muted" style="margin:6px 0 0">${esc(p.ex)}</p>`:''}</div>
+          <div class="rate"><button class="btn" data-rv="0">다시<small>오늘 또</small></button><button class="btn" data-rv="1">애매<small>내일</small></button><button class="btn" data-rv="2">알았음<small>간격 늘리기</small></button></div>`
+        :`<div class="row" style="justify-content:center;margin-top:16px"><button class="btn k" id="rvShow">정답 보기</button></div>`}</div>`;
+    }
+  }else{
+    body=`<div class="card"><ul class="list">${all.map(p=>`<li><span class="x"><b class="en">${esc(p.en)}</b><br><span class="small muted">${esc(p.kr)} · 상자 ${p.box||0} · 다음 ${esc((p.due||'').slice(5))}</span>${p.ex?`<br><span class="small en">${esc(p.ex)}</span>`:''}</span>${playBtn(p.ex||p.en)}<button class="del" data-del="${esc(p.id)}">삭제</button></li>`).join('')||'<li>비어 있습니다.</li>'}</ul></div>`;
+  }
+  $('#main').innerHTML=`<section><h2>표현함</h2><p class="sub">내가 담은 표현만 모아, 잊을 때쯤 다시 보여 줍니다. ${Store.cloud?'계정에 저장되어 다른 기기에서도 이어집니다.':'이 기기 브라우저에 저장됩니다.'}</p>
+    <div class="chips"><button class="chip" data-bm="review" aria-pressed="${B.mode==='review'}">복습 ${d.length}</button><button class="chip" data-bm="list" aria-pressed="${B.mode==='list'}">전체 ${all.length}</button></div>${body}</section>`;
+  $$('[data-bm]').forEach(b=>b.onclick=()=>{B.mode=b.dataset.bm;B.shown=false;R.bank()});
+  const sd=$('#seed'); if(sd)sd.onclick=async()=>{for(const s of SEED)await savePhrase(s,'영상 핵심 표현');head();R.bank()};
+  const sh=$('#rvShow'); if(sh)sh.onclick=()=>{B.shown=true;R.bank()};
+  $$('[data-rv]').forEach(b=>b.onclick=async()=>{const p={...d[B.i%d.length]};const r=+b.dataset.rv;
+    if(r===0)p.box=1;else if(r===1)p.box=Math.max(1,Math.min(p.box||1,2));else p.box=Math.min(6,(p.box||0)+1);
+    p.due=addDays(TODAY,r===0?0:GAP[p.box]);await Store.putPhrase(p);B.shown=false;if(r===0)B.i++;head();R.bank()});
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},2500);return}
+    await Store.delPhrase(b.dataset.del);head();R.bank()});
+};
+const SEED=[
+ {en:'get rich slow',kr:'천천히 부자가 되다',ex:"Most clients don't want to get rich slow, but that's how training pays off."},
+ {en:'a track record',kr:'실적, 이력',ex:"We now have a three-year track record with this client."},
+ {en:'take turns',kr:'번갈아 가며 하다',ex:"Our account managers take turns covering the weekly check-ins."},
+ {en:'look flat in the early days',kr:'초반엔 평평해 보이다',ex:"Engagement can look flat in the early days and then compound."},
+ {en:'take short-term pain',kr:'단기 고통을 감수하다',ex:"We took short-term pain on price to protect the long-term relationship."},
+ {en:'control your own destiny',kr:'스스로 운명을 통제하다',ex:"Owning the client relationship lets us control our own destiny."},
+ {en:'go through a tough patch',kr:'힘든 시기를 겪다',ex:"When the client went through a tough patch, we stayed close."},
+ {en:'break conventional wisdom',kr:'통념을 깨다',ex:"We broke conventional wisdom by offering a longer program."},
+ {en:'positive optionality',kr:'긍정적 선택지',ex:"Getting the details right gives us positive optionality later."},
+ {en:'long-term greedy',kr:'장기적으로 욕심내는',ex:"We're long-term greedy, so we won't oversell this quarter."},
+ {en:'be shy on',kr:'조금 모자라다',ex:"We're a bit shy on attendance this month, and here's our plan."},
+ {en:'in service of',kr:'~을 위해, ~에 기여하는',ex:"Every change we propose is in service of your team's goals."}
+];
+
+/* ================= STORIES ================= */
+const SV={u:1};
+R.story=function(){
+  const u=UNITS[SV.u-1];
+  $('#main').innerHTML=`<section><h2>스토리</h2><p class="sub">알토스 벤처스 다큐 6편을 비즈니스 영어로 다시 쓴 이야기입니다. 듣고 따라 읽은 뒤 "이 이야기로 말하기"를 누르면 오늘의 코칭으로 넘어갑니다.</p>
+    <div class="chips">${UNITS.filter(x=>!x.capstone).map(x=>`<button class="chip" data-u="${x.n}" aria-pressed="${x.n===u.n}">${x.n}. ${esc(x.title)}</button>`).join('')}</div>
+    <div class="card"><div class="say"><div style="flex:1"><h3 style="font-size:18px">${esc(u.title)}</h3><p class="small muted" style="margin:0">${esc(u.kr)}</p></div>${playBtn(plain(u.story),'이야기 듣기')}</div>
+      <p class="story" style="margin:12px 0 0">${storyHtml(u.story)}</p>
+      <p class="lbl">한 줄 교훈</p><div class="say"><p class="en">${esc(u.lesson)}</p>${playBtn(u.lesson)}</div>
+      <div class="row" style="margin-top:14px">${u.qs.map((q,i)=>`<button class="btn sm" data-sq="${i}">질문 ${i+1}로 말하기</button>`).join('')}${u.tr.map((t,i)=>`<button class="btn sm" data-st="${i}">내 일로 옮기기 ${i+1}</button>`).join('')}</div></div></section>`;
+  $$('[data-u]').forEach(b=>b.onclick=()=>{SV.u=+b.dataset.u;R.story()});
+  const go=p=>{T.custom=p;T.att=null;T.res=null;T.retry=null;T.stage='speak';show('today');window.scrollTo(0,0)};
+  $$('[data-sq]').forEach(b=>b.onclick=()=>go({q:u.qs[+b.dataset.sq],kr:'영상 이야기를 내 말로 설명하기',unit:u.n,kind:'story',ctx:'Story the learner just heard: '+plain(u.story)}));
+  $$('[data-st]').forEach(b=>b.onclick=()=>{const t=u.tr[+b.dataset.st];go({q:t.q,kr:t.kr,unit:u.n,kind:'transfer',ctx:'Lesson to borrow: '+u.lesson})});
+};
+
+/* ================= SETTINGS ================= */
+R.set=function(){
+  const p=Store.prefs;
+  $('#main').innerHTML=`<section><h2>설정</h2><div class="set card">
+    <label>나에 대한 설명 (코치가 예문과 피드백에 씁니다)<textarea id="sRole" style="min-height:90px">${esc(role())}</textarea></label>
+    <label>목표 수준<select id="sTgt">${['B2 (clear and confident at work)','C1 (polished, executive-level)','C2 (near-native, board-room level)'].map(x=>`<option ${target()===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+    <label>읽어 주는 목소리<select id="sVoice"><option value="">기본</option>${['buttery','airy','glassy','rounded'].map(v=>`<option ${p.voice===v?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label>읽는 속도<select id="sRate">${[0.8,0.9,1,1.1].map(r=>`<option value="${r}" ${(p.rate||1)==r?'selected':''}>${r}×</option>`).join('')}</select></label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sAuto" ${p.autoplay!==false?'checked':''} style="width:20px;height:20px;accent-color:var(--acc)"> 롤플레이 상대의 말을 자동으로 읽어 주기</label>
+    <div class="row"><button class="btn p" id="sSave">저장</button>${playBtn('This is how I will sound when I read your upgraded answers.','목소리 들어 보기')}</div>
+    <p class="small muted" style="margin:0">기록 저장 위치: ${Store.cloud?'내 계정(다른 기기에서도 이어짐, 다른 사람은 볼 수 없음)':'이 기기 브라우저'}. 코칭할 때 내가 쓴 답이 Claude에 보내집니다.</p>
+    <p class="small muted" style="margin:0">음성 입력: ${DICT?'이 화면에서 🎙 사용 가능':'이 화면에서는 키보드 🎤 사용'} · 읽어 주기: ${TTS?'Claude 목소리':'브라우저 목소리'} · 코칭: ${SAMPLE?'사용 가능':'사용 불가 (claude.ai에서 열어 주세요)'}</p>
+  </div></section>`;
+  $('#sSave').onclick=async()=>{await Store.setPrefs({role:$('#sRole').value.trim(),target:$('#sTgt').value,voice:$('#sVoice').value,rate:+$('#sRate').value,autoplay:$('#sAuto').checked,start:Store.prefs.start||TODAY});toast('저장했습니다')};
+};
+
+/* ================= init ================= */
+(async()=>{
+  await Store.load();
+  if(!Store.prefs.start){Store.prefs.start=TODAY;Store.persistLocal()}
+  const h=location.hash.slice(1); show(R[h]?h:'today');
+  if(Store.loadErr)toast('계정 저장소에 연결하지 못해 이 기기에 임시로 저장합니다');
+})();
+
+</script>
+</body>
+</html>

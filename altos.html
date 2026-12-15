@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="알토스 벤처스 다큐 영어 14일 과정. 핵심 문장 40개, 표현 115개, 비유 10개, 문장 패턴 8개, 1분 모놀로그 5개.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="알토스 다큐 영어 14일">
+<meta property="og:description" content="The Infinite Game, 시간과 복리. 따라 말하기, 회상 테스트, 표현 카드, 패턴 저널, 1분 모놀로그.">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#FFFFFF">
+<title>알토스 다큐 영어 14일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<style>
+:root{
+  --paper:#FFFFFF;--tint:#F7F7F5;--tint-2:#EFEFED;
+  --ink:#191919;--ink-1:#37352F;--ink-2:#5F5E5A;--ink-3:#908F8B;
+  --line:#E9E9E7;--line-2:#D6D5D1;
+  --accent:#AE3B25;--accent-bg:#FBEDE9;
+  --ok:#2F6E57;--ok-bg:#EBF4F0;
+  --mid:#80601F;--mid-bg:#F8F2E4;
+  --blue:#36627E;--blue-bg:#EDF3F7;
+  --miss:#A03B2E;--miss-bg:#FAEFEC;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink-1);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 120px}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.en{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.005em}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+header.top{padding:48px 0 22px}
+.eyebrow{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3)}
+h1{font-weight:900;font-size:clamp(32px,6.4vw,50px);line-height:1.12;color:var(--ink);margin:12px 0 0;letter-spacing:-.035em}
+.lede{margin:14px 0 0;font-size:15.5px;color:var(--ink-2);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.fact b{color:var(--ink);font-weight:700}
+a.fact:hover{background:var(--tint);border-color:var(--line-2)}
+
+nav.tabs{position:sticky;top:0;z-index:40;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:none;appearance:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 14px;
+  font-size:14.5px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--tint)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;font-weight:600;border-color:var(--ink)}
+.tab .cnt{font-size:12px;opacity:.7;margin-left:4px}
+
+section.pane{padding-top:26px}
+h2{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:0}
+.sub{margin:0 0 18px;color:var(--ink-2);font-size:14.5px}
+.muted{color:var(--ink-3)}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px;
+  color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--tint)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.chip .n{opacity:.65;margin-left:4px;font-size:12px}
+
+/* day strip */
+.daystrip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:0 0 18px}
+.dbox{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:6px 0 5px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.2;text-align:center}
+.dbox small{display:block;font-size:10px;font-weight:500;color:var(--ink-3)}
+.dbox.done{background:var(--ok-bg);border-color:#CFE3DA;color:var(--ok)}
+.dbox.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.dbox[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dbox[aria-pressed="true"] small{color:#C9C8C4}
+@media(max-width:560px){.dbox small{display:none}.dbox{font-size:11.5px;padding:7px 0}}
+
+.ephead{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.ephead .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:5px;padding:2px 8px}
+.ephead h2{margin:10px 0 4px}
+.ephead .theme{margin:0;color:var(--ink-1);font-size:15px;font-weight:600}
+.ephead .feat{margin:6px 0 0;color:var(--ink-3);font-size:13.5px}
+.ephead .sum{margin:10px 0 0;color:var(--ink-2);font-size:14.5px}
+
+.tasks{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.task.done{background:var(--tint)}
+.task.done .tt{text-decoration:line-through;color:var(--ink-3)}
+.chk{appearance:none;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);
+  cursor:pointer;color:transparent;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0}
+.chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.task .tb{flex:1;min-width:0}
+.task .tt{font-weight:600;color:var(--ink);font-size:15px}
+.task .td{display:block;font-size:13px;color:var(--ink-3)}
+.go{appearance:none;border:1px solid var(--line-2);background:var(--paper);border-radius:8px;padding:6px 12px;font-size:13.5px;
+  font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none}
+.go:hover{background:var(--tint)}
+
+.btn{appearance:none;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);border-radius:9px;padding:9px 14px;
+  font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--tint)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ink:hover{background:#333}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rate .btn{padding:11px 6px}
+.rate .r0{color:var(--miss);border-color:#EBCFC9}
+.rate .r1{color:var(--mid);border-color:#E9DCBE}
+.rate .r2{color:var(--ok);border-color:#CFE3DA}
+.rate small{display:block;font-weight:500;font-size:11px;opacity:.8}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 18px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat dt{font-size:12px;color:var(--ink-3);font-weight:600}
+.stat dd{margin:2px 0 0;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+
+/* study card */
+.card{border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;background:var(--paper)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-bottom:12px}
+.card .big{font-size:21px;line-height:1.55;color:var(--ink);margin:0}
+.card .kr{font-size:15.5px;color:var(--ink-1);margin:12px 0 0}
+.hints{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.hint{font-size:13px;border-radius:6px;padding:2px 9px;background:var(--blue-bg);color:var(--blue)}
+.hint.en{font-size:14px}
+.note{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--tint);font-size:13.5px;color:var(--ink-2)}
+.cardnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.pos{font-size:13px;color:var(--ink-3)}
+textarea,input[type=text],input[type=date]{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line-2);border-radius:9px;
+  background:var(--paper);color:var(--ink);resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.ansbox{margin-top:16px}
+.ansbox textarea{font-family:"Source Serif 4",Georgia,serif;font-size:17px;min-height:84px}
+.diff{margin:14px 0 0;font-size:19px;line-height:1.65;color:var(--ink)}
+.diff .m{background:var(--miss-bg);color:var(--miss);border-radius:3px;padding:0 2px;text-decoration:underline;text-decoration-style:dotted}
+.score{display:inline-block;font-size:12.5px;font-weight:700;border-radius:5px;padding:2px 8px;margin-top:10px}
+.score.g{background:var(--ok-bg);color:var(--ok)}.score.y{background:var(--mid-bg);color:var(--mid)}.score.r{background:var(--miss-bg);color:var(--miss)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.seg button{appearance:none;border:none;background:var(--paper);padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+
+/* flip card */
+.flip{cursor:pointer;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.flip .front{font-size:24px;color:var(--ink);line-height:1.4;margin:0;text-align:center}
+.flip .back{margin-top:14px;text-align:center}
+.flip .back .k{font-size:17px;font-weight:600;color:var(--ink)}
+.flip .back .ex{font-size:16.5px;color:var(--ink-1);margin:10px 0 0;font-style:italic}
+.tapnote{text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:10px}
+
+/* list rows */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .num-b{flex:none;font-size:12px;font-weight:700;color:var(--ink-3);margin-top:3px}
+.item .q{font-size:17px;color:var(--ink);margin:6px 0 0;line-height:1.55}
+.item .d{font-size:14.5px;color:var(--ink-2);margin:8px 0 0}
+.play{appearance:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);cursor:pointer;
+  display:grid;place-items:center;padding:0;color:var(--ink)}
+.play:hover{background:var(--tint)}
+.play svg{width:14px;height:14px}
+.play.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* pattern */
+.tmpl{font-size:18px;color:var(--ink);margin:4px 0 0;line-height:1.5}
+.tmpl .slot{color:var(--accent);font-weight:600}
+.lbl{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;margin:12px 0 2px}
+.entries{list-style:none;margin:10px 0 0;padding:0}
+.entries li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.entries li .t{flex:1;color:var(--ink)}
+.entries li .dt{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--ink-3)}
+.x{appearance:none;border:none;background:none;color:var(--ink-3);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:6px}
+.x.arm{background:var(--miss-bg);color:var(--miss);font-weight:600}
+
+/* monologue */
+.timer{font-variant-numeric:tabular-nums;font-size:clamp(56px,14vw,88px);font-weight:800;color:var(--ink);letter-spacing:-.04em;
+  text-align:center;line-height:1;margin:6px 0 4px}
+.timer.over{color:var(--accent)}
+.ring{height:6px;border-radius:3px;background:var(--tint-2);overflow:hidden;margin:10px 0 16px}
+.ring i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.kw{font-size:14px;border:1px solid var(--line-2);border-radius:999px;padding:3px 11px;color:var(--ink-1);cursor:pointer;background:var(--paper)}
+.kw.hit{background:var(--ok-bg);border-color:#CFE3DA;color:var(--ok);font-weight:600}
+.script{font-size:17.5px;line-height:1.75;color:var(--ink);margin:14px 0 0;transition:filter .2s}
+.script.blur{filter:blur(6px);user-select:none;cursor:pointer}
+.transcript{margin-top:12px;padding:12px 14px;border-radius:9px;background:var(--tint);font-size:16px;color:var(--ink-1);min-height:48px}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--ink-2)}
+.log li{padding:6px 0;border-top:1px solid var(--line)}
+
+.empty{border:1px dashed var(--line-2);border-radius:12px;padding:28px 20px;text-align:center;color:var(--ink-2);font-size:14.5px}
+.settings{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.settings .rowi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.settings label{font-size:14px;color:var(--ink-2);font-weight:600;min-width:84px}
+.settings input[type=date]{width:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;
+  font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">ALTOS VENTURES DOCUMENTARY · ENGLISH</p>
+  <h1>The Infinite Game,<br>14일 영어 과정</h1>
+  <p class="lede">시간과 복리를 다룬 알토스 벤처스 다큐에서 뽑은 문장으로 하루 20~30분씩 따라 말하고, 떠올리고, 내 문장으로 바꿔 씁니다. 진도와 저널은 이 기기 브라우저에만 저장됩니다.</p>
+  <div class="facts">
+    <a class="fact" href="https://youtu.be/l1_OUVtv7e8" target="_blank" rel="noopener">▶ 원본 영상 <b>YouTube</b></a>
+    <span class="fact">에피소드 <b>6</b></span>
+    <span class="fact">문장 <b>40</b></span>
+    <span class="fact">표현 <b>115</b></span>
+    <span class="fact">패턴 <b>8</b> · 모놀로그 <b>5</b></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="학습 메뉴">
+  <div class="tabrow" role="tablist">
+    <button class="tab" role="tab" data-tab="today">오늘</button>
+    <button class="tab" role="tab" data-tab="sent">문장<span class="cnt">40</span></button>
+    <button class="tab" role="tab" data-tab="expr">표현<span class="cnt">115</span></button>
+    <button class="tab" role="tab" data-tab="meta">비유<span class="cnt">10</span></button>
+    <button class="tab" role="tab" data-tab="pat">패턴 저널<span class="cnt">8</span></button>
+    <button class="tab" role="tab" data-tab="mono">1분 모놀로그<span class="cnt">5</span></button>
+  </div>
+</nav>
+
+<section class="pane" id="p-today"></section>
+<section class="pane" id="p-sent" hidden></section>
+<section class="pane" id="p-expr" hidden></section>
+<section class="pane" id="p-meta" hidden></section>
+<section class="pane" id="p-pat" hidden></section>
+<section class="pane" id="p-mono" hidden></section>
+
+<div class="settings">
+  <h3>설정</h3>
+  <div class="rowi"><label for="startDate">시작일</label><input type="date" id="startDate"><span class="muted" style="font-size:13px">오늘이 며칠차인지 이 날짜로 계산합니다.</span></div>
+  <div class="rowi"><label>듣기 속도</label>
+    <div class="seg" id="rateSeg"><button data-r="0.75">0.75×</button><button data-r="0.9">0.9×</button><button data-r="1">1.0×</button></div>
+    <select id="voiceSel" class="btn sm" style="max-width:220px"></select>
+  </div>
+  <div class="rowi"><label>백업</label>
+    <button class="btn sm" id="expBtn">진도 내보내기</button>
+    <button class="btn sm" id="impBtn">불러오기</button>
+    <button class="btn sm" id="resetBtn" style="color:var(--miss)">전체 초기화</button>
+    <input type="file" id="impFile" accept="application/json" hidden>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const VIDEO = 'https://youtu.be/l1_OUVtv7e8';
+const EPS = [
+ {n:1, days:[1,2], title:'워런 버핏 & 알토스 초창기', theme:"천천히 부자가 되는 역설, 시련을 버티는 끈기, 결국 투자는 '사람'이다.", feat:'워런 버핏, 알토스 창립자(김한·호남·앤서니 리)',
+  sum:'전화선 하나로 3명이 돌아가며 인터넷을 쓰던 초창기. 2000년 닷컴 버블 직전 합류한 앤서니 리는 첫 5년간 단 한 건의 투자도 못 하고 회사와 포트폴리오 생존에 매달렸다. 실적이 없거나 나쁜 상태에서 거절당하면서도 매일 나타나 약속을 지킨 끈기가 결국 20년 파트너십을 만들었다.',
+  s:[1,2,3,4,5,6,21,22,23,24,25], p:[1,2], m:[1]},
+ {n:2, days:[3,4], title:'로블록스 & 지수 곡선', theme:'초기에 평평해 보이는 지수 곡선, 단기 고통을 감수하는 장기적 결단, 무한 게임(The Infinite Game).', feat:'로블록스(David Baszucki), 앤서니 리',
+  sum:"2008년 7명 규모의 팀에 150만 달러 시드 투자. 겉보기엔 평평해 보였지만 52주 연속 매주 7% 복리 성장하던 지수 곡선을 포착했다. 단기 실적 압박과 시장의 비판을 견디며 크리에이터 가상 경제를 구축했고, '인간 공동 경험(Human co-experience)'이라는 새 카테고리를 열었다.",
+  s:[7,8,26,27,28], p:[3], m:[1]},
+ {n:3, days:[5,6], title:'토스 & 자본 효율성', theme:"자본 효율성 = 자신의 운명을 통제하는 힘, 8번의 실패 후 9번째 도전, '다다다' 사명감.", feat:'토스(이승건 대표), 김한 대표',
+  sum:'치과의사의 길을 접고 4년 반 동안 8번 실패 후 9번째로 토스를 창업. 자금 고갈 한 달 전, 회사의 미래를 제약하는 홍콩 PE의 불리한 조건을 "차라리 죽겠다"며 거절하고 알토스와 대안을 찾아냈다. 자본은 물이고 회사는 식물이라 너무 적거나 너무 빨리 부어도 죽는다.',
+  s:[11,12,29,30,31], p:[6], m:[2]},
+ {n:4, days:[7,8], title:'우아한형제들 & 시간의 차익거래', theme:'업계의 통념(Conventional wisdom) 깨기, 시간의 차익거래(Time arbitrage), 위기 때 곁에 남는 파트너.', feat:'우아한형제들(김봉진 대표), Taye 파트너',
+  sum:'미국 펀드의 해외 투자 한도(15%→17%)에 막히자 최초의 한국 펀드(KOF1)와 100% 구주 매입(Secondary) SPV까지 결성하며 알토스 3.0 시대를 열었다. 바퀴 달린 책상을 끌고 문제 있는 부서 옆에 앉던 김봉진 대표의 현장 리더십과, 힘든 시기(tough patches)에 결혼 생활처럼 곁을 지키는 파트너십을 다룬다.',
+  s:[9,10,19,38], p:[5], m:[2]},
+ {n:5, days:[9,10], title:'AI 시대(AfterQuery) & 퀄리티(Quartr)', theme:'인내심은 느림이 아니다(제1원칙 + 속도), AI 겉치레(AI sprinkling) 경계, 마지막 5% 퀄리티가 만드는 옵션성.', feat:'애프터쿼리(Spencer), 쿼터(Oscar), Dylan 파트너',
+  sum:'AI 모델 데이터 스타트업 애프터쿼리는 알토스 최단기 매출 1억 달러·유니콘을 달성했다. 스톡홀름의 초보 창업가 5명이 만든 쿼터는 지루한 실적 발표를 예술 포스터로 만들어 팔란티어 CEO 사인 경매까지 이끌어냈다. 95%를 99~100%로 끌어올리는 집요함이 지수적 행운(옵션성)을 만든다.',
+  s:[13,14,15,32,33,34,35,36], p:[4], m:[3,4]},
+ {n:6, days:[11,12], title:'고슴도치 & 윤리적 북극성 & 스승의 유산', theme:'고슴도치에서 소닉(Sonic)으로, 장기적 탐욕과 윤리적 북극성, 무대 뒤의 조연.', feat:'클러치(Dan Park), 어반 스카이, 쿠에스키, 잭 맥도날드 교수 & 멜로디 맥도날드',
+  sum:"1페니를 50일간 매일 2배로 불리면 5.6조 달러가 된다. 내일 망해도 다음 날 똑같은 회사를 세울 '고슴도치'에 속도를 더한 '소닉' 창업가, 코로나 위기 속 포트폴리오를 75% 줄여 생존한 쿠에스키의 배짱, 그리고 \"성장은 가치의 한 구성 요소일 뿐\"이라는 스승의 철학으로 마무리한다.",
+  s:[16,17,18,20,37,39,40], p:[7,8], m:[5]}
+];
+
+const S = [
+[1,1,'I once asked Warren Buffett, "Why don\'t more people copy your investment strategy? It\'s not that difficult to understand in principle." And Warren Buffett said, "I don\'t know. I think maybe people don\'t want to get rich slow."','예전에 워런 버핏에게 "원칙적으로 이해하기 어렵지도 않은데 왜 더 많은 사람들이 당신의 투자 전략을 따라 하지 않죠?"라고 물었더니, 그가 답했죠. "글쎄요. 아마 사람들은 천천히 부자가 되고 싶지 않은가 봐요."',['in principle','get rich slow'],'in principle(원칙적으로), get rich slow(리듬감을 살린 구어체).'],
+[2,1,"I tap dance to work, and I get down there and I think I'm supposed to lie on my back and paint the ceiling.",'나는 탭댄스를 추며 출근합니다. 사무실에 도착하면 마치 등을 대고 누워 천장화를 그리는 기분이 들죠.',['tap dance to work','paint the ceiling'],'돈 때문이 아니라 일 자체를 예술처럼 사랑하는 경지(for the love of the game).'],
+[3,1,"One step at a time—love what you do, make progress, and you're always expanding your circle of competence.",'한 걸음씩 나아가며 하는 일을 사랑하고, 계속 진전하며, 끊임없이 자신의 능력 범위를 넓혀 가는 것이죠.',['one step at a time','make progress','circle of competence'],'circle of competence = 내가 진짜로 이해하고 잘할 수 있는 능력의 테두리.'],
+[4,1,"Over the course of the 30 years working together with Han and investing in hundreds and hundreds of companies, I've come to more Han's school of investing than my school of investing, which is: it's always about the people.","김한 대표와 30년간 함께 일하며 수백 개의 기업에 투자하는 동안, 나는 결국 언제나 '사람'이 전부라는 김한 대표의 투자 철학에 더 가까워졌습니다.",['over the course of','school of investing','always about the people'],'over the course of ~(~의 기간에 걸쳐), come to ~(점차 ~에 이르다), one\'s school of ~(~식의 철학).'],
+[5,1,"It's really hard to raise money with no track record, but it's even harder to raise money with a bad track record—and that's what we had.",'실적이 전혀 없는 상태에서 투자금을 모으는 것도 정말 어렵지만, 나쁜 실적을 가지고 투자금을 모으는 건 훨씬 더 어렵습니다. 그게 바로 우리 상황이었죠.',['raise money','track record','even harder'],'track record(과거 실적/이력), hard to A, even harder to B 대비 구조.'],
+[6,1,'When one of us got tired, the other person went out to fight, so we took turns getting punched.','우리 중 한 명이 지치면 다른 사람이 나가서 싸웠습니다. 말 그대로 돌아가면서 얻어맞았던 셈이죠.',['take turns','getting punched'],'take turns -ing(번갈아 가며 ~하다), 거절과 시련을 복싱으로 비유.'],
+[7,2,'All exponential curves look really flat in the early days, and then look vertical in the old days.','모든 지수 곡선은 초기에는 정말 평평해 보이다가, 시간이 한참 흐른 뒤에야 수직으로 솟구쳐 보입니다.',['exponential curves','flat','vertical'],'exponential curve(지수 곡선), flat vs vertical의 시각적 대비.'],
+[8,2,"Taking some short-term pain for the right long-term decision has been something that I've seen him do over and over again.",'장기적으로 옳은 결정을 내리기 위해 단기적인 고통을 기꺼이 감수하는 것—그것이 바로 내가 그에게서 수없이 목격해 온 모습입니다.',['short-term pain','long-term decision','over and over again'],'take short-term pain for the right long-term decision, over and over again.'],
+[9,4,"There's not that many arbitrages left in the market, and I thought time was one of those arbitrages.","시장에 남아 있는 차익거래 기회는 이제 많지 않습니다. 하지만 저는 '시간'이야말로 남아 있는 몇 안 되는 차익거래 기회 중 하나라고 생각했습니다.",['arbitrages left','time was one of those'],'time arbitrage = 남들이 조급해할 때 기다려줌으로써 얻는 독보적 우위.'],
+[10,4,'Not everybody has the luxury to be patient, nor do they have the mentality to be patient.','모든 사람이 인내할 수 있는 여유를 가진 것도 아니고, 인내할 수 있는 정신력을 가진 것도 아닙니다.',['have the luxury to','nor do they','mentality'],'have the luxury to V(~할 여유가 있다), nor do they ~ 부정어 도치 구문.'],
+[11,3,"Capital is like water and companies are like plants. When you don't water the plants, they die, but when you water it too fast, too much capital too quickly can also kill it as quickly.",'자본은 물이고 회사는 식물과 같습니다. 물을 안 주면 말라 죽지만, 너무 빨리 너무 많은 물을 부어도 똑같이 빠르게 썩어 죽습니다.',['like water','like plants','too much capital too quickly'],'자본 효율성을 식물과 물에 비유한 직관적 설명.'],
+[12,3,'Capital efficiency means that you can control your own destiny.','자본 효율성이란 곧 스스로의 운명을 통제할 수 있다는 뜻입니다.',['capital efficiency','control your own destiny'],"control one's own destiny(자신의 운명을 스스로 통제하다)."],
+[13,5,"We'd rather a company be growing 50% for 20 years than 300% for 2 years and then crash.",'우리는 회사가 2년 동안 300%씩 폭풍 성장하다가 추락하는 것보다, 20년 동안 매년 50%씩 꾸준히 성장하는 편을 택하겠습니다.',["We'd rather",'growing 50%','crash'],'would rather A than B로 투자 기준을 선명하게 대비.'],
+[14,5,"I don't think that patience necessarily means that you move slowly. I think you can just as much move really fast and be really aggressive while still being patient.",'인내심이 반드시 느리게 움직인다는 뜻은 아니라고 봅니다. 인내심을 유지하면서도 얼마든지 매우 빠르고 공격적으로 움직일 수 있습니다.',['necessarily means','just as much','aggressive'],'not necessarily(반드시 ~인 것은 아니다), just as much(똑같이 그만큼).'],
+[15,5,"Quality is anything that gives you a potential positive optionality in the future. Going from 95 to 99 or 100% in how good it is done gives you an optionality that something positive will happen in the future—you just don't know when or how big.",'퀄리티란 미래에 긍정적인 선택지(가능성)를 열어주는 모든 것입니다. 완성도를 95%에서 99%나 100%로 끌어올리는 행위는, 언제 얼마나 크게 터질지는 몰라도 미래에 분명 긍정적인 일이 일어날 수 있는 옵션을 쥐여줍니다.',['positive optionality','going from 95 to 99'],'positive optionality(긍정적 옵션성), 마지막 5% 디테일의 지수적 가치.'],
+[16,6,'Even if this company, God forbid, went belly up tomorrow, Jared and I would get back on our feet and build the exact same company the very next day.','설령 이 회사가—그럴 일은 없겠지만—내일 당장 망해 버린다 해도, 제러드와 저는 다시 툴툴 털고 일어나 바로 그다음 날 똑같은 회사를 다시 세울 겁니다.',['God forbid','went belly up','get back on our feet'],"God forbid(설마 그럴 리 없겠지만), go belly up(완전히 망하다), get back on one's feet(재기하다)."],
+[17,6,'We have a saying internally: "long-term greedy." We\'re not a nonprofit. What was really important for us was to back a founder who had an ethical northstar that was very, very solid.',"우리 내부에는 '장기적 탐욕'이라는 말이 있습니다. 우리는 비영리 단체가 아니니까요. 우리에게 정말 중요했던 건 매우 확고한 '윤리적 북극성'을 가진 창업가를 지원하는 것이었습니다.",['long-term greedy','ethical northstar','solid'],'long-term greedy(장기적 탐욕), ethical northstar(윤리적 북극성).'],
+[18,6,'Growth is just a component of value.','성장은 가치의 한 구성 요소일 뿐이다.',['component of value'],'가치투자와 성장투자의 이분법을 깨는 핵심 명제.'],
+[19,4,"We think we should actually be spending more time supporting the founders who are going through the tough patches—because one, that's just the right thing to do, like a marriage; and two, that's actually when the founders need you the most.",'우리는 오히려 힘든 시기를 겪고 있는 창업가들을 지원하는 데 더 많은 시간을 써야 한다고 생각합니다. 첫째, 결혼 생활처럼 그게 옳은 일이기 때문이고, 둘째, 바로 그때가 창업가들이 우리를 가장 필요로 하는 순간이기 때문입니다.',['going through the tough patches','like a marriage'],'go through tough patches(힘든 시기를 겪다).'],
+[20,6,"Playing our own game and doing it our own way—but we were never the main character. We should always be in the background. So that's our role.",'우리만의 게임을 우리만의 방식으로 해나가는 것—하지만 우리는 결코 주인공이었던 적이 없습니다. 우리는 언제나 무대 뒤에 있어야 합니다. 그것이 우리의 역할입니다.',['playing our own game','main character','in the background'],"play one's own game(자신만의 게임을 하다), in the background(무대 뒤에서)."],
+[21,1,"You live such a dynamic range of emotion. It's a funny business because most of the time we're wrong, most of the time we're disappointed, most of the time these investments don't work out as we expect.",'극도로 역동적인 감정의 진폭을 겪습니다. 참 묘한 업이죠. 대부분 우리가 틀리고, 대부분 실망하며, 대부분 기대한 대로 풀리지 않으니까요.',['dynamic range of emotion','work out as we expect'],'a dynamic range of emotion(극적인 감정의 진폭), work out as we expect.'],
+[22,1,'You can sit there and watch thousands of pitches and finally you get one right there where you want it—something that you understand—and then you swing. So you might not swing for 6 months, you might not swing for 2 years.','타석에 서서 수천 개의 공을 지켜보다가 마침내 내가 원하는 코스에, 내가 이해하는 공이 딱 들어왔을 때 비로소 스윙하는 겁니다. 그래서 6개월, 심지어 2년 동안 한 번도 배트를 안 휘두를 수도 있죠.',['watch thousands of pitches','right there where you want it','swing'],'right there where you want it(딱 내가 원하는 바로 그 자리에).'],
+[23,1,'Certainly boredom is a problem with most professional money managers.',"분명한 건, 대부분의 전문 펀드매니저들에게 '지루함'이 가장 큰 문제라는 점입니다.",['boredom','professional money managers'],'기다림의 지루함을 견디지 못하는 투자 업계의 심리 묘사.'],
+[24,1,"Han's style is: he likes to stay in the game, he likes optionality, and he wants to see what the next card unfolds—and he's willing to pay a big price for that sometimes, because it's very costly to stay in the game.",'김한 대표의 스타일은 끝까지 게임에 남아 있는 것입니다. 옵션성을 좋아하고 다음 카드가 어떻게 펼쳐질지 보고 싶어 하죠. 게임에 남는 건 비용이 매우 많이 들기 때문에, 때로는 그 대가로 큰 비용을 기꺼이 치릅니다.',['stay in the game','what the next card unfolds','willing to pay a big price'],'see what the next card unfolds, be willing to pay a big price.'],
+[25,1,"I've done just about every job there is to do here—from raising money to investing in companies to literally cleaning the bathroom sometimes.",'나는 이곳에서 할 수 있는 거의 모든 일을 다 해봤습니다. 펀드레이징부터 기업 투자, 심지어 가끔은 말 그대로 화장실 청소까지요.',['just about every job there is to do','literally'],'just about every [명사] there is to [동사](존재하는 거의 모든 ~).'],
+[26,2,"He's a very stubborn guy, and we want our founders to be stubborn. We want them to be unreasonable about the future—creating something that doesn't exist now, envisioning something that looks impossible.",'그는 아주 고집 센 사람입니다. 그리고 우리는 창업가들이 고집이 세기를 바랍니다. 미래에 대해 비합리적일 정도로 대담하길 원하죠. 지금 존재하지 않는 것을 만들고, 불가능해 보이는 것을 그려내는 사람들 말입니다.',['stubborn','unreasonable about the future','envisioning'],'be unreasonable about the future(미래에 대해 상식을 벗어날 만큼 대담하다).'],
+[27,2,"The most fun is when we can have conviction when other people can't see something.",'가장 짜릿한 순간은 남들이 보지 못하는 무언가를 우리가 보고 확신을 가질 때입니다.',['have conviction',"can't see something"],'have conviction(깊은 확신을 갖다).'],
+[28,2,"Great founders who are creating something from nothing go through these times when they have to keep building even when everyone around them says that's an impossible idea.",'무에서 유를 창조하는 위대한 창업가들은 주변 모두가 불가능한 아이디어라고 말할 때도 계속 만들어 나가야 하는 시기를 반드시 거칩니다.',['creating something from nothing','go through these times'],'create something from nothing(무에서 유를 창조하다).'],
+[29,3,'I was at the juncture of choosing either to become a dentist or something else. When I saw the iPhone, it was a revolutionary experience to me, so I just wanted to join the rally.','나는 치과의사가 될지 다른 길을 갈지 기로에 서 있었습니다. 아이폰을 봤을 때 정말 혁명적인 경험이었고, 그 거대한 물결에 합류하고 싶었습니다.',['at the juncture of','join the rally'],'at the juncture of ~(~의 중요한 분기점/기로에 서서), join the rally.'],
+[30,3,"Per aspera ad astra—through the hardship to the stars. It's not going to be easy, but it's worth pursuing.",'역경을 헤치고 별을 향해. 쉽지 않겠지만, 추구할 가치가 충분합니다.',['through the hardship','worth pursuing'],'be worth -ing(~할 가치가 있다).'],
+[31,3,"You could even be the great Buddha—you don't need anything, there's no clinging, there's no attachment—but Buddha was never done, because until you end all human suffering, you're not done.",'위대한 부처님조차도 아무것도 필요 없고 집착이나 애착이 없었지만 결코 멈추지 않으셨습니다. 인간의 모든 고통을 끝내기 전까지는 일이 끝난 게 아니니까요.',['clinging','attachment','human suffering'],'개인적 욕심과 사명감의 차이를 설명하는 비유.'],
+[32,5,'This could be the largest, quickest, and most concentrated wealth creation event in history.','AI는 인류 역사상 가장 크고, 가장 빠르며, 가장 집중된 부의 창출 사건이 될 수 있습니다.',['concentrated wealth creation event'],'3단 최상급 강조 구조(largest, quickest, most concentrated).'],
+[33,5,"In those 3 to 4 months we feel like we got 2 or 3 years' worth of learning.",'그 3~4개월 동안 우리는 마치 2~3년 치에 해당하는 배움을 얻은 기분이었습니다.',["years' worth of learning"],"[기간]'s worth of [명사](~치 분량의 ~)."],
+[34,5,"We have to always be wary that we don't get too excited—we stay disciplined on these things.",'우리는 너무 흥분하지 않도록 항상 경계해야 하며, 이런 원칙에 대해 냉정한 규율을 유지해야 합니다.',['be wary that','stay disciplined'],'be wary that ~(~하지 않도록 경계하다), stay disciplined.'],
+[35,5,"As much as AI is winning in the discovery, consumers don't trust the checkout yet within these agents.",'AI가 상품 탐색(발견) 단계에서는 압승을 거두고 있지만, 소비자들은 아직 AI 에이전트 안에서 실제 결제하는 것까지는 신뢰하지 않습니다.',['as much as','winning in the discovery','checkout'],'as much as A, B(비록 A가 ~하더라도, B하다).'],
+[36,5,'If you have an investor that calls you and you see their name on your phone, are you excited to pick up or are you like, "Oh no, not this person again"?','투자자에게 전화가 와서 화면에 그 사람 이름이 떴을 때, 반갑게 받고 싶은가요, 아니면 "아, 또 이 사람이야" 싶은가요?',['excited to pick up','not this person again'],'좋은 파트너십의 기준을 유머러스하게 찌르는 일상 구어체.'],
+[37,6,"I'm never going to let my people or my team go out into a dangerous place if I'm not willing to do so. And that really stuck with me.",'내가 직접 갈 각오가 되어 있지 않은 위험한 곳에 내 팀원들을 절대 보내지 않겠습니다. 그 말이 내 뇌리에 깊이 박혔습니다.',['willing to do so','stuck with me'],'stick with someone(누군가의 기억·마음에 오래 남아 떠나지 않다).'],
+[38,4,'Knowing that theoretically versus when other companies that some of our friends have invested in get bought for a big amount of money in a very short time frame—we sometimes doubted ourselves.','이론적으로 아는 것과, 친구들이 투자한 다른 회사들이 아주 짧은 기간에 거액으로 매각되는 걸 눈앞에서 보는 건 완전히 달랐습니다. 우리도 가끔 스스로를 의심했죠.',['knowing that theoretically versus','short time frame','doubted ourselves'],'knowing that theoretically versus ~(이론과 현실의 간극).'],
+[39,6,"In venture, you're really in the business of two things: one, it's innovation, and two, it's human capital.",'벤처 업계에서 당신은 본질적으로 딱 두 가지 비즈니스를 하는 겁니다. 첫째는 혁신이고, 둘째는 인적 자본(사람)입니다.',['in the business of','human capital'],'be in the business of ~(본질적으로 ~를 다루는 업에 종사하다).'],
+[40,6,'Building is hard—it is an emotion-consuming, time-consuming, energy-consuming job. My favorite part of it is that I get to do it with the founders and be by their side.','회사를 짓는 일은 어렵습니다. 감정을 소모하고, 시간을 소모하고, 에너지를 소모하는 일이죠. 하지만 제가 가장 좋아하는 부분은 창업가들과 함께 그 곁을 지키며 이 일을 할 수 있다는 것입니다.',['emotion-consuming','be by their side'],"X-consuming 3연속 대구법 + be by one's side(곁을 지키다)."]
+].map(a=>({id:a[0],ep:a[1],en:a[2],kr:a[3],hints:a[4],note:a[5]}));
+
+const CATS = ['VC & Business','Idioms & Metaphors','People & Leadership','Phrasal Verbs & Spoken','Advanced Business & Strategy','Native Nuance & Adjectives','Conversational & Transitions'];
+const CAT_KR = ['VC·비즈니스','관용구·비유','사람·리더십','구동사·구어','전략·고급 비즈니스','뉘앙스·형용사','대화 전환'];
+const CAT_START = [1,20,33,45,59,79,99];
+const E_RAW = `increase the odds of success|성공 확률을 높이다|Good preparation dramatically increases the odds of success.
+produce an exit|엑시트(투자금 회수)를 만들어 내다|Very few firms have produced a single exit above $1 billion.
+bootstrapped|외부 투자 없이 자체 자금으로 키운|They stayed bootstrapped for three years before raising a round.
+capital efficiency|자본 효율성|Investors prioritize capital efficiency over hyper-growth.
+follow-on decision|후속 투자 결정|We worked closely with them before making our follow-on decision.
+recapitalize|자본 재구조화(리캡)하다|We recapitalized the entire fund so believers could stay in.
+marked at a healthy multiple|장부상 준수한 배수로 평가된|The fund is currently marked at a healthy multiple.
+take chips off the table|수익 일부를 실현해 안전하게 빼두다|Sometimes investors feel pressured to take chips off the table too early.
+roll with us|(투자금을 빼지 않고) 계속 함께 가다|If you believe in the long-term upside, you should roll with us.
+crossover investment|크로스오버 투자(펀드/단계 경계를 넘는 투자)|The first investment in the new fund was a crossover investment.
+primary capital vs. secondaries|신주 투자금 vs. 구주 매입|Profitable companies rarely need primary capital, so buying secondaries is key.
+break conventional wisdom|업계의 통념을 깨다|We were breaking conventional wisdom from our very first investment.
+moat|해자(독보적 경쟁 우위)|Velocity alone isn't a moat; durable customer context matters more.
+first principles|제1원칙 사고|Great technical founders ask questions from first principles.
+objective function|목적 함수(최우선 최적화 지표)|If your objective function is only this month's revenue, long-term value suffers.
+AI sprinkling|본질 없이 AI 기능만 겉치레로 뿌리는 행태|The AI sprinkling approach failed because users didn't want a bolted-on chatbot.
+northstar metric|북극성 지표(핵심 장기 지표)|Our main northstar metric is valuable interactions per session.
+originate loans|대출을 실행(발급)하다|During COVID, they made the tough call to stop originating loans.
+sticky and durable|고객 이탈률이 낮고 오래 지속되는|People underestimate how sticky and durable deeply integrated workflows are.
+for the love of the game|일 자체를 순수하게 사랑해서|Michael Jordan showed up every year for the love of the game.
+climb the peak|정점에 오르다|Why keep pushing when you've arguably already climbed the peak?
+the one-eyed man in the land of the blind|장님 나라의 애꾸눈(모두가 모를 때 조금 더 아는 리더)|None of us were experts; it was like the one-eyed man in the land of the blind.
+fire in the belly|끓어오르는 열정과 투지(독기)|Coming from a non-traditional path gave me that fire in the belly.
+no-brainer|고민할 필요조차 없는 당연한 선택|Backing a resilient founder we trusted was an absolute no-brainer.
+brace for impact|다가올 충격(위기)에 대비하다|When interest rates spiked, we cut costs early to brace for impact.
+a gutsy move|배짱 있는 과감한 한 수|Shrinking their loan book by 75% was a really gutsy move.
+trip over (ethical standards)|윤리적 기준에 걸려 넘어지다(원칙을 어기다)|When chasing rapid growth, it's easy to trip over your ethical standards.
+be shy on ~|(~가) 다소 부족하다, 기대에 못 미치다|We're okay being a bit shy on short-term profits if it's right for customers.
+beat oneself up|자책하다, 스스로를 몰아세우다|When we were young, we used to beat ourselves up for not scaling faster.
+the exception rather than the rule|일반 법칙이 아닌 예외 사례|Overnight unicorn exits are the exception rather than the rule.
+at all costs|무슨 수를 써서라도|The market shifted overnight to delivering profitability at all costs.
+for the sake of it|별다른 이유 없이 그 자체를 위해서|Building to last doesn't mean moving slowly just for the sake of it.
+gravitate toward ~|자연스럽게 ~에게 끌리다|Long-term founders naturally gravitate toward our philosophy.
+mutual selection process|상호 선택의 과정|Great partnerships are always a mutual selection process.
+optionality|옵션성(미래의 다양한 선택지)|He likes optionality and wants to see what the next card unfolds.
+champion (an idea/deal)|앞장서서 지지하고 밀어붙이다|Roblox was championed by Anthony when everyone else was skeptical.
+be a big skeptic on ~|~에 대해 매우 회의적이다|Honestly, I was the big skeptic on that investment at first.
+lean into ~|주저 없이 적극적으로 뛰어들다|We saw those great companies early, but lacked the courage to lean into them.
+maniacally focused|광적으로(집요하게) 집중하는|Overlooked founders can be maniacally focused on their product.
+external validation|외부의 인정(칭찬/승인)|Without craving external validation, you can make unpopular but right calls.
+take an emotional toll|정서적으로 큰 타격을 주다|Laying off teammates took a huge emotional toll on the leadership.
+resilient / persevere|회복탄력성이 강한 / 역경을 견뎌내다|Mission-driven founders are resilient and persevere through ups and downs.
+key man (risk)|핵심 인물 리스크|From a company standpoint, you're a key man—what if something happens?
+be stuck with someone|~와 떼려야 뗄 수 없이 오래 함께하다|Hey, you know I'm going to be stuck with you for 10 years or more!
+work out (as expected)|(일이 기대대로) 잘 풀리다|Most of the time investments don't work out as we expect.
+turn someone down|거절하다|Some of our best LPs turned us down twice before investing.
+miss out on ~|(좋은 기회를) 놓치다|We were looking for the next company we felt like we missed out on.
+flatten out|(성장 곡선이) 완만해지다, 정체되다|Companies go through S-curves where they grow fast and then flatten out.
+cash out|현금화하다|Game creators could pull in virtual currency and cash it out.
+back away|물러서다, 포기하다|Finding $30 million was tough, but we couldn't back away at that point.
+tap into ~|(잠재력/에너지를) 이끌어내다|We try to tap into the relentless energy of mission-driven founders.
+hop on a plane|망설임 없이 비행기에 오르다|We loved how they thought, so we hopped on a plane to Stockholm.
+pull back|축소하다, 뒤로 물러서다|As capital evaporated in 2022, we had to pull back on expansion.
+creep in|(의심/불안이) 슬며시 스며들다|Whenever self-doubt creeps in, we remind ourselves we're on the right path.
+cling on to ~|끝까지 붙잡고 놓지 않다|"Sonic the Hedgehog" is a new analogy we're starting to cling on to.
+on a go-forward basis|앞으로는, 향후 지속적으로|Hopefully we'll use that framework on a go-forward basis.
+see if it sticks|정착하는지(먹히는지) 지켜보다|We came up with a new nickname—we'll see if it sticks.
+not always rosy and up and to the right|늘 장밋빛이고 승승장구하는 것만은 아닌|Building a company is like a marriage—it's not always rosy and up and to the right.
+destroy value|가치를 파괴하다|Many short-sighted investors inadvertently destroy value.
+figure out how to ~|어떻게 ~할지 방법을 찾아내다|Let's do what's good for the company and figure out how to finance it later.
+take something seriously|~를 진지하게 받아들이다|What was special about them was that they took our wild idea seriously.
+kudos and recognition|찬사와 공로 인정|We have some special kudos and recognition to share at today's meeting.
+crumble|(시장/시스템 등이) 무너지다, 붕괴하다|The month after I joined, the stock market started to crumble.
+right in one's backyard|바로 코앞(우리 앞마당)에서|We looked all over the world and ended up finding them right in our backyard.
+vigorous discussion|치열하고 활발한 토론|We had a really vigorous board discussion before launching the virtual economy.
+make one's quarter|(상장사가) 분기 실적을 맞추다|It's hard to think long-term when you're pressured to make your quarter.
+be punished in the public markets|주식시장에서 주가 하락으로 외면받다|Giving up short-term revenue means you might be punished in the public markets.
+cumbersome experience|번거롭고 성가신 경험|Sending money used to be a super cumbersome experience with too many passwords.
+imprint bad terms|불리한 계약 조건을 밀어 넣다|They were imprinting bad terms that would limit the company's future growth.
+hit the limit|한도에 도달하다|We wanted to invest more, but we had already hit the limit for overseas allocation.
+a foreign concept|완전히 낯선(생소한) 개념|Investing for 10+ years was a very foreign concept in Korea 15 years ago.
+push the frontier|기술/지식의 최전선(한계)을 밀어붙이다|He understands what models need to be trained on to push the frontier.
+additive to customers|고객에게 실질적으로 보탬이 되는|Focus on building AI applications that are genuinely additive to customers.
+first-party content|자사 직접 수집/1차 원본 콘텐츠|We structure and distribute investor relations first-party content.
+an abundance of capital|넘쳐나는 자본|Back in 2021, there was an abundance of cheap capital in the market.
+evaporate|(자본/수요 등이) 증발하다|When interest rates spiked, venture capital started evaporating overnight.
+survivorship rate|생존율|Compared to the industry average, our portfolio has a very high survivorship rate.
+underserved (historically)|(역사적으로 금융 등에서) 소외된|They are building a vital service for people who are historically underserved.
+all-in supporter|100% 전폭적인 지지자|During the tough board debate, Anthony was a 100% all-in supporter.
+weird money-making-only type thing|돈만 밝히는 이상한 변질된 무언가|We worried monetization might turn it into a weird money-making-only type thing.
+in a row|연속으로|They showed 7% compounded weekly growth for 52 weeks in a row.
+frankly speaking|솔직히 말해서|Frankly speaking, I failed eight times in my first four and a half years.
+a bunch of ~|수많은, 한 무더기의|It took a few weeks, a bunch of phone calls, and stressful days to close the deal.
+multiple folds|여러 겹으로 된, 다층적인|The reason why investors lack patience is multiple folds.
+move people|사람들의 마음을 움직이다|The way he managed his team by rolling his desk really moved people.
+lofty environment|(밸류에이션/기대치가) 과열된 환경|We needed an authentic strategy to play this dynamic and lofty environment.
+tactical|전술적인, 실무 실행력이 뛰어난|He is not only deeply technical, he is also very tactical.
+sit back and wait|뒷짐 지고 앉아 기다리다|In the AI era, we can't just sit back and wait for the next board meeting.
+do one's part|자기 몫을 다하다|I tried to do my part by welcoming them with great weather in Stockholm.
+takeaway|핵심 교훈, 얻어갈 점|One really interesting takeaway was that they only asked about the human story.
+dry|(주제/내용이) 딱딱하고 무미건조한|Is there anything more dry in the world than a quarterly earnings call?
+linear vs. exponential outcome|선형적 결과 vs. 지수적(폭발적) 결과|Going from 95% to 100% quality creates an exponential outcome, not a linear one.
+lose out (in a deal)|(경쟁에서 밀려 딜/기회를) 놓치다|We lost out in their Series A, but stayed close and reconnected three years later.
+idiosyncratically|특이하게, 독창적이고 예측 불가능하게|Some of our best unconventional investments happened very idiosyncratically.
+resonate with ~|~의 마음에 깊이 와닿다, 공명하다|The concept of the hedgehog founder really resonated with us.
+stall dramatically|(성장이) 급격히 멈추다(정체되다)|Stopping new loans meant our growth was going to stall dramatically.
+loose about (standards)|(윤리/품질 기준에 대해) 느슨해지다|When chasing fast growth, it's easy to get loose about ethical standards.
+in service of ~|~에 기여하는, ~를 위한|Maintaining high ethical standards is actually in service of long-term profits.
+go back to the basics|기본으로 돌아가다|Let's go back to the basics: what exactly is venture capital?
+look it up in the dictionary|사전에서 찾아보다|Look it up in the dictionary and it sounds pretty simple.
+move up a little bit|(투자 조건/가격 등을) 조금 더 높여 제시하다|He wanted to work with us, though we had to move up a little bit on valuation.
+in the midst of ~|~의 한복판에서|By 1996, the Bay Area was in the midst of a new love affair with the internet.
+give up on ~|~를 포기하다|When revenue slowed down after the crisis, some people started giving up on them.
+go through a lot of explanation|수많은 설명 과정을 거치다|After getting shut down, we had to go through a lot of explanation to regulators.
+pass (on a deal)|(투자/제안을) 거절하고 넘기다|We looked at those companies in Series B and C, and ultimately passed.
+show up onto the scene|업계/무대에 처음 등장하다|When Altos first showed up onto the scene in Korea, people were baffled.
+pivot (to ~)|사업 방향을 (~로) 전환하다|We pivoted from building an analyst agent to capturing frontier training data.
+go about (solving something)|(문제 해결에) 접근하다, 착수하다|Adding a chatbot was not a natural way to go about what they were trying to solve.
+bolt onto ~|(기존 제품에 억지로) 갖다 붙이다|Users hated having a random chatbot bolted onto their daily workflow.
+reach out|먼저 연락을 취하다|Palantir reached out and suggested auctioning signed posters for charity.
+get reconnected|다시 연이 닿다, 재연결되다|We got reconnected three years later when they were going through a tough time.
+fill that gap|그 빈틈(시장 공백)을 메우다|Banks weren't lending to regular consumers, so we stepped in to fill that gap.
+wipe (a business)|(사업을) 완전히 쓸어버리다, 망하게 하다|A 200% jump in default rates could potentially wipe the entire business.
+let go (of employees)|직원을 해고하다(내보내다)|To survive the pandemic, they had to let go of about 33% of the company.
+keep someone's legacy alive|누군가의 유산(정신)을 계속 살려 나가다|After Professor McDonald passed away, they asked how to keep his legacy alive.`;
+const E = E_RAW.trim().split('\n').map((l,i)=>{const [en,kr,ex]=l.split('|');const id=i+1;let c=0;CAT_START.forEach((s,k)=>{if(id>=s)c=k});return {id,en,kr,ex,cat:c};});
+
+const META = [
+ ['야구 타석','Baseball Swing','watch thousands of pitches and finally get one right there where you want it—and then you swing','6개월~2년 동안 배트를 안 휘둘러도 지루함을 견디며 완벽한 기회에만 스윙하는 집중 투자 철학.'],
+ ['포커와 다음 카드','Poker & Next Card','likes optionality and wants to see what the next card unfolds—willing to pay a big price to stay in the game','불확실성 속에서 끝까지 게임에 남아 다음 카드를 확인하려는 김한 대표의 장기 베팅 스타일.'],
+ ['시스티나 천장화','Paint the Ceiling','tap dance to work... lie on my back and paint the ceiling','돈이 필요 없는데도 매일 출근해 걸작을 그리는 듯한 워런 버핏의 순수한 열정.'],
+ ['식물과 물','Plants & Water','capital is like water and companies are like plants—too much capital too quickly can kill it as quickly','부족해도 죽고 너무 빨리 부어도 썩어 죽는 자본 효율성의 본질.'],
+ ['S-커브','S-Curves','grow fast and then flatten out... see these S-curves coming and going','수십 년 단위로 함께해야만 정체기를 다음 도약의 과정으로 볼 수 있다는 통찰.'],
+ ["붓다의 '다다다'","Buddha's Mission",'no clinging, no attachment—but Buddha was never done until you end all human suffering','개인적 탐욕이 아니라 세상의 문제를 끝까지 해결하려는 창업가의 사명감.'],
+ ['결혼 생활','Marriage',"marriages aren't always rosy and up and to the right—when things are tough, you spend time to make it work",'잘나갈 때가 아니라 힘들 때 곁을 지키는 장기 파트너십의 본질.'],
+ ['픽업트럭','Pickup Truck','think of the balloon like a pickup truck—whatever you put in the bed is up to you','성층권 풍선이라는 플랫폼 위에 어떤 페이로드든 얹을 수 있는 확장성 비유.'],
+ ['1페니의 50일 복리','One Penny','double one penny every day for 50 days → $5.6 trillion','직관을 뛰어넘는 시간과 복리의 폭발적 위력.'],
+ ['고슴도치 → 소닉','Sonic the Hedgehog',"hedgehog archetype who moves really fast—we'll see if it sticks",'한 우물만 파는 집요함(고슴도치)에 AI 시대의 압도적 속도를 결합한 새 창업가상.']
+];
+
+const PAT = [
+ {id:1,t:"It's really hard to [A], but it's even harder to [B].",o:"It's really hard to raise money with no track record, but it's even harder to raise money with a bad track record.",x:"It's really hard to build a good habit, but it's even harder to break a bad one."},
+ {id:2,t:"Over the course of [기간], I've come to realize that [깨달음].",o:"Over the course of the 30 years working together, I've come to more Han's school of investing...",x:"Over the course of the last five years, I've come to realize that consistency beats intensity."},
+ {id:3,t:"We'd rather [A] than [B].",o:"We'd rather a company be growing 50% for 20 years than 300% for 2 years and then crash.",x:"I'd rather make slow, steady progress every day than burn out in a month."},
+ {id:4,t:"I don't think [A] necessarily means [B].",o:"I don't think that patience necessarily means that you move slowly.",x:"I don't think being polite necessarily means you have to agree with everything."},
+ {id:5,t:"Not everybody has the luxury to [A], nor do they have the mentality to [A].",o:"Not everybody has the luxury to be patient, nor do they have the mentality to be patient.",x:"Not everybody has the luxury to take a gap year, nor do they have the courage to start over."},
+ {id:6,t:"[A] means that you can [B].",o:"Capital efficiency means that you can control your own destiny.",x:"Financial independence means that you can choose who you work with."},
+ {id:7,t:"Whenever [부정적 감정] creeps in, I have to tell myself [다짐].",o:'Whenever it (doubt) creeps in, we have to say, "No, we\'re on the right path."',x:"Whenever anxiety creeps in, I have to remind myself to focus only on what I can control."},
+ {id:8,t:"What was really important for us was to [핵심 가치], because [이유].",o:"What was really important for us was to back a founder who had an ethical northstar...",x:"What was really important for us was to build a trustworthy product, because trust compounds over time."}
+];
+
+const MONO = [
+ {id:1,kr:'왜 사람들은 워런 버핏을 따라 하지 못할까?',en:'Time Arbitrage',
+  s:'Warren Buffett has been openly sharing his investment philosophy for 60 years, yet very few people actually follow it. When Jeff Bezos asked him why, Buffett simply said, "Maybe people don\'t want to get rich slow." There aren\'t many arbitrages left in the market, and time is one of the rarest ones. Not everybody has the luxury to be patient, nor do they have the mentality to be patient. But if you stay in the game and keep expanding your circle of competence, compounding over decades creates extraordinary results.',
+  k:['get rich slow','time arbitrage','luxury to be patient','stay in the game','circle of competence']},
+ {id:2,kr:'자본 효율성과 자신의 운명',en:'Capital Efficiency',
+  s:"Capital is like water, and companies are like plants. If you don't water them, they die—but too much capital too quickly can kill a company just as fast. That's why capital efficiency matters so much. It means you can control your own destiny. When you aren't desperate for external cash, you don't have to accept bad terms that limit your future. You can take short-term pain to make the right long-term decisions.",
+  k:['capital is like water','capital efficiency','control your own destiny','bad terms','short-term pain']},
+ {id:3,kr:'AI 시대의 인내심과 속도',en:'Patience vs. Velocity',
+  s:"In today's AI environment, everyone tells you that velocity is the only moat. I don't think patience necessarily means moving slowly. You can move incredibly fast and be aggressive in the short term while still thinking in decades. We'd rather build something growing 50% for 20 years than 300% for 2 years and crash. The winners won't be the ones doing \"AI sprinkling\"—they'll be the ones thinking from first principles and building sticky, durable products.",
+  k:['velocity is the only moat','patience necessarily means','AI sprinkling','first principles','sticky and durable']},
+ {id:4,kr:'마지막 5%의 퀄리티가 만드는 기적',en:'Positive Optionality',
+  s:"What is quality, really? Quality is anything that gives you potential positive optionality in the future. Going from 95% to 99% or 100% doesn't just give you a linear improvement—it creates an exponential outcome. You just don't know when something positive will happen or how big it will be. Overlooked founders often have this superpower because they aren't seeking external validation; they're just maniacally focused on making the product great.",
+  k:['positive optionality','linear vs exponential outcome','overlooked founders','external validation','maniacally focused']},
+ {id:5,kr:'장기적 탐욕과 윤리적 북극성',en:'Long-Term Greedy',
+  s:"Building an enduring company is like a marriage—it's not always rosy and up and to the right. When tough patches hit, it's tempting to trip over your ethical standards just to chase short-term growth. That's why having a solid ethical northstar is actually in service of long-term profits. We're okay being a little shy on short-term gains if it means doing the right thing for our customers and staying in the game for the next 10 years.",
+  k:['like a marriage','tough patches','trip over ethical standards','ethical northstar','in service of long-term profits']}
+];
+
+/* 하루 표현 배정: Day 1~12에 10개씩 순서대로 (Day 12는 5개) */
+const exprForDay = d => d>=1&&d<=12 ? E.filter(e=>e.id>(d-1)*10 && e.id<=d*10) : [];
+
+/* ===================== STATE ===================== */
+const KEY='altos-en-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.cards=st.cards||{}; st.done=st.done||{}; st.journal=st.journal||{}; st.mlog=st.mlog||{};
+st.rate=st.rate||0.9;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ymd=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const TODAY=ymd(new Date());
+if(!st.start){st.start=TODAY;save();}
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const curDay=()=>Math.max(1,Math.min(14,dayDiff(st.start,TODAY)+1));
+const epOfDay=d=>EPS.find(e=>e.days.includes(d));
+
+/* Leitner: 0=다시(오늘), 1=애매, 2=알았음 → 상자 1~5, 간격 */
+const GAP=[0,1,2,4,7,14];
+function rate(key,r){
+  const c=st.cards[key]||{b:0};
+  if(r===0)c.b=1; else if(r===1)c.b=Math.max(1,Math.min(c.b||1,2)); else c.b=Math.min(5,(c.b||0)+1);
+  c.due=addDays(TODAY, r===0?0:GAP[c.b]); c.seen=TODAY;
+  st.cards[key]=c; save();
+}
+const isDue=k=>st.cards[k]&&st.cards[k].due<=TODAY;
+const dueKeys=pre=>Object.keys(st.cards).filter(k=>k.startsWith(pre)&&isDue(k));
+const learned=pre=>Object.keys(st.cards).filter(k=>k.startsWith(pre)&&st.cards[k].b>=3).length;
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+const PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const STOP='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>';
+
+/* TTS */
+let voices=[];
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const sel=$('#voiceSel'); sel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join(''):'<option>영어 음성 없음</option>';
+  let idx=voices.findIndex(v=>v.name===st.voice);
+  if(idx<0)idx=Math.max(0,voices.findIndex(v=>/en-US/i.test(v.lang)&&/(Samantha|Google|Natural|Aria|Jenny)/i.test(v.name)));
+  if(idx<0)idx=0; sel.value=idx;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+let speakingBtn=null;
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){toast('이 브라우저는 읽어 주기를 지원하지 않습니다');return}
+  const was=speakingBtn===btn&&speechSynthesis.speaking;
+  speechSynthesis.cancel(); resetBtn();
+  if(was)return;
+  const u=new SpeechSynthesisUtterance(text.replace(/—/g,', ').replace(/→/g,' to '));
+  const v=voices[+$('#voiceSel').value]; if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+  u.rate=st.rate;
+  if(btn){speakingBtn=btn;btn.classList.add('on');btn.innerHTML=STOP}
+  u.onend=u.onerror=resetBtn;
+  speechSynthesis.speak(u);
+}
+function resetBtn(){if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.innerHTML=PLAY;speakingBtn=null}}
+const playBtn=(text,label='듣기')=>`<button class="play" data-say="${esc(text)}" aria-label="${label}">${PLAY}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say,b)}});
+
+/* Speech recognition */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(onText,onEnd){
+  if(!SR){toast('이 브라우저는 음성 인식을 지원하지 않습니다. 타이핑으로 해 주세요');return null}
+  const r=new SR(); r.lang='en-US'; r.interimResults=true; r.continuous=true;
+  let finalT='';
+  r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)finalT+=t+' ';else interim+=t}onText((finalT+interim).trim())};
+  r.onend=()=>onEnd&&onEnd(finalT.trim()); r.onerror=()=>{};
+  try{r.start()}catch(e){return null}
+  return r;
+}
+
+/* word compare */
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[—–-]/g,' ').replace(/[^a-z0-9%' ]+/g,' ').split(/\s+/).filter(Boolean);
+function compare(target,answer){
+  const got=norm(answer); const pool={}; got.forEach(w=>pool[w]=(pool[w]||0)+1);
+  let hit=0,tot=0;
+  const html=target.split(/(\s+)/).map(tok=>{
+    if(/^\s+$/.test(tok))return tok;
+    const ws=norm(tok); if(!ws.length)return esc(tok);
+    tot++; const ok=ws.every(w=>pool[w]>0); if(ok){ws.forEach(w=>pool[w]--);hit++;return esc(tok)}
+    return `<span class="m">${esc(tok)}</span>`;
+  }).join('');
+  return {html,pct:tot?Math.round(hit/tot*100):0};
+}
+const scoreCls=p=>p>=85?'g':p>=60?'y':'r';
+
+/* ===================== TABS ===================== */
+let tab='today';
+function showTab(t,opts){
+  tab=t; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);
+  if('speechSynthesis' in window)speechSynthesis.cancel(); resetBtn();
+  if(opts)Object.assign(view[t]||{},opts);
+  RENDER[t]();
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
+const view={today:{day:null},sent:{filter:'today',mode:'shadow',i:0,revealed:false,ans:''},expr:{filter:'today',dir:'en',i:0,flipped:false},pat:{},mono:{id:null}};
+
+/* ===================== TODAY ===================== */
+function dayPlan(d){
+  const ep=epOfDay(d);
+  if(ep){
+    const first=d===ep.days[0];
+    const ex=exprForDay(d);
+    return first?[
+      {id:'video',t:'영상에서 Ep '+ep.n+' 구간 보기',d:'자막 켜고 한 번, 끄고 한 번',href:VIDEO},
+      {id:'shadow',t:`핵심 문장 ${ep.s.length}개 따라 말하기`,d:'듣기 → 멈추고 따라 말하기, 문장마다 3번',go:['sent',{filter:'ep'+ep.n,mode:'shadow',i:0}]},
+      {id:'expr',t:`오늘의 표현 ${ex.length}개 카드`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,go:['expr',{filter:'today',i:0,flipped:false}]},
+      {id:'meta',t:'비유 읽고 소리 내어 말하기',d:'비유 탭에서 이번 에피소드와 맞는 것',go:['meta']}
+    ]:[
+      {id:'recall',t:`핵심 문장 ${ep.s.length}개 회상 테스트`,d:'한국어와 힌트만 보고 영어로 말하거나 쓰기',go:['sent',{filter:'ep'+ep.n,mode:'recall',i:0}]},
+      {id:'pat',t:`패턴 ${ep.p.map(x=>'#'+x).join(', ')}로 내 문장 3개 쓰기`,d:'내 일, 우리 팀, 고객사 상황으로',go:['pat']},
+      {id:'mono',t:`1분 모놀로그 ${ep.m.map(x=>'#'+x).join(', ')}`,d:'스크립트 가리고 키워드만 보고 60초',go:['mono',{id:ep.m[ep.m.length-1]}]},
+      {id:'expr',t:`오늘의 표현 ${ex.length}개 카드`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,go:['expr',{filter:'today',i:0,flipped:false}]}
+    ];
+  }
+  if(d===13)return [
+    {id:'due',t:'복습 대상 카드 모두 비우기',d:'문장과 표현에서 오늘 다시 볼 카드',go:['sent',{filter:'due',mode:'recall',i:0}]},
+    {id:'recall',t:'40문장 전체 회상 테스트',d:'점수 60% 아래인 문장은 "다시"로',go:['sent',{filter:'all',mode:'recall',i:0}]},
+    {id:'expr',t:'표현 115개 영→한 훑기',d:'모르는 것만 "다시"',go:['expr',{filter:'all',dir:'en',i:0,flipped:false}]}
+  ];
+  return [
+    {id:'mono',t:'1분 모놀로그 5개 모두',d:'각 60초, 키워드 5개 중 4개 이상',go:['mono',{id:1}]},
+    {id:'pat',t:'패턴 8개로 내 문장 하나씩',d:'완주 기록으로 남습니다',go:['pat']},
+    {id:'expr',t:'표현 한→영 회상',d:'한국어 뜻을 보고 영어 표현 떠올리기',go:['expr',{filter:'all',dir:'kr',i:0,flipped:false}]}
+  ];
+}
+const RENDER={};
+RENDER.today=function(){
+  const cd=curDay(); const d=view.today.day||cd; const ep=epOfDay(d);
+  const done=st.done[d]||[]; const plan=dayPlan(d);
+  const strip=Array.from({length:14},(_,i)=>{const n=i+1;const p=dayPlan(n);const full=(st.done[n]||[]).length>=p.length;
+    const e=epOfDay(n);return `<button class="dbox ${full?'done':''} ${n===cd?'today':''}" data-day="${n}" aria-pressed="${n===d}">${n}<small>${e?'Ep'+e.n:'복습'}</small></button>`}).join('');
+  const dueS=dueKeys('s').length, dueE=dueKeys('e').length;
+  const head = ep ? `<div class="ephead"><span class="tag">DAY ${d} · EP ${ep.n} · ${d===ep.days[0]?'입력':'출력'}</span><h2>${esc(ep.title)}</h2>
+      <p class="theme">${esc(ep.theme)}</p><p class="feat">${esc(ep.feat)}</p><p class="sum">${esc(ep.sum)}</p></div>`
+    : `<div class="ephead"><span class="tag">DAY ${d} · ${d===13?'전체 복습':'완주'}</span><h2>${d===13?'40문장과 115표현 다시 보기':'모놀로그 5개로 마무리'}</h2>
+      <p class="theme">${d===13?'틀린 카드만 다시 돌리는 날입니다.':'14일 동안 쌓은 문장을 내 말로 1분씩 꺼내는 날입니다.'}</p></div>`;
+  $('#p-today').innerHTML=`
+    <p class="sub">${cd>=14&&dayDiff(st.start,TODAY)>=14?'14일 과정이 끝났습니다. 복습 카드는 계속 쌓입니다.':`오늘은 <b>Day ${cd}</b>입니다. 다른 날을 눌러 미리 보거나 밀린 날을 할 수 있습니다.`}</p>
+    <div class="daystrip">${strip}</div>
+    <dl class="stats">
+      <div class="stat"><dt>문장 익힘</dt><dd class="num">${learned('s')}<span class="muted" style="font-size:13px"> / 40</span></dd></div>
+      <div class="stat"><dt>표현 익힘</dt><dd class="num">${learned('e')}<span class="muted" style="font-size:13px"> / 115</span></dd></div>
+      <div class="stat"><dt>오늘 복습</dt><dd class="num">${dueS+dueE}<span class="muted" style="font-size:13px"> 장</span></dd></div>
+      <div class="stat"><dt>저널</dt><dd class="num">${Object.values(st.journal).reduce((a,b)=>a+b.length,0)}<span class="muted" style="font-size:13px"> 문장</span></dd></div>
+    </dl>
+    ${head}
+    <ul class="tasks">${plan.map(t=>{const on=done.includes(t.id);return `<li class="task ${on?'done':''}">
+      <button class="chk" data-task="${t.id}" aria-pressed="${on}" aria-label="완료 표시">✓</button>
+      <div class="tb"><span class="tt">${esc(t.t)}</span><span class="td">${esc(t.d)}</span></div>
+      ${t.href?`<a class="go" href="${t.href}" target="_blank" rel="noopener">열기</a>`:`<button class="go" data-go="${t.id}">시작</button>`}</li>`}).join('')}</ul>
+    ${(dueS+dueE)?`<div class="btnrow">${dueS?`<button class="btn" id="goDueS">문장 복습 ${dueS}장</button>`:''}${dueE?`<button class="btn" id="goDueE">표현 복습 ${dueE}장</button>`:''}</div>`:''}
+    <p class="muted" style="font-size:13px;margin-top:16px">짝수 날은 홀수 날 넣은 문장을 꺼내는 날입니다. 표현은 Day 1~12에 하루 10개씩 순서대로 나눴습니다.</p>`;
+  document.querySelectorAll('.dbox').forEach(b=>b.onclick=()=>{view.today.day=+b.dataset.day;RENDER.today()});
+  document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const id=b.dataset.task;const a=st.done[d]||[];
+    st.done[d]=a.includes(id)?a.filter(x=>x!==id):a.concat(id);save();RENDER.today();
+    if(st.done[d].length===plan.length)toast(`Day ${d} 완료`)});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=plan.find(x=>x.id===b.dataset.go);
+    view.sent.dayCtx=d; view.expr.dayCtx=d; showTab(t.go[0],t.go[1]); window.scrollTo({top:$('nav.tabs').offsetTop})});
+  const gs=$('#goDueS'); if(gs)gs.onclick=()=>showTab('sent',{filter:'due',mode:'recall',i:0});
+  const ge=$('#goDueE'); if(ge)ge.onclick=()=>showTab('expr',{filter:'due',i:0,flipped:false});
+};
+
+/* ===================== SENTENCES ===================== */
+function sentList(){
+  const f=view.sent.filter;
+  if(f==='all')return S;
+  if(f==='due')return S.filter(s=>isDue('s'+s.id));
+  if(f==='today'){const ep=epOfDay(view.sent.dayCtx||curDay());return ep?ep.s.map(id=>S[id-1]):S;}
+  const n=+f.slice(2); return EPS[n-1].s.map(id=>S[id-1]);
+}
+let rec=null;
+RENDER.sent=function(){
+  const v=view.sent; const list=sentList(); if(v.i>=list.length)v.i=0;
+  const fchips=[['today','오늘'],['due','복습 '+dueKeys('s').length],['all','전체 40']].concat(EPS.map(e=>['ep'+e.n,'Ep'+e.n+'<span class="n">'+e.s.length+'</span>']));
+  let body;
+  if(!list.length){body=`<div class="empty">${v.filter==='due'?'오늘 복습할 문장이 없습니다.':'문장이 없습니다.'}</div>`}
+  else{
+    const s=list[v.i]; const c=st.cards['s'+s.id];
+    const box=c?`상자 ${c.b} · 다음 ${c.due<=TODAY?'오늘':c.due.slice(5).replace('-','/')}`:'처음';
+    if(v.mode==='shadow'){
+      body=`<div class="card">
+        <div class="meta"><span>#${s.id} · Ep ${s.ep}</span><span>${box}</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><p class="big en" style="flex:1">${esc(s.en)}</p>${playBtn(s.en)}</div>
+        <p class="kr">${esc(s.kr)}</p>
+        <div class="hints">${s.hints.map(h=>`<span class="hint en">${esc(h)}</span>`).join('')}</div>
+        <p class="note">${esc(s.note)}</p>
+        <div class="btnrow" style="margin-top:14px"><button class="btn sm" id="shadowRec">${SR?'🎙 따라 말하고 확인':'🎙 음성 인식 미지원'}</button></div>
+        <div id="shadowOut"></div>
+      </div>`;
+    }else{
+      body=`<div class="card">
+        <div class="meta"><span>#${s.id} · Ep ${s.ep}</span><span>${box}</span></div>
+        <p class="big" style="font-size:18px">${esc(s.kr)}</p>
+        <div class="hints">${s.hints.map(h=>`<span class="hint en">${esc(h)}</span>`).join('')}</div>
+        <div class="ansbox"><textarea id="ans" placeholder="영어로 써 보거나, 🎙로 말해 보세요" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(v.ans||'')}</textarea>
+          <div class="btnrow" style="margin-top:8px"><button class="btn ink" id="reveal">${v.revealed?'다시 비교':'정답 보기'}</button>${SR?`<button class="btn" id="recBtn">🎙 말하기</button>`:''}</div></div>
+        ${v.revealed?(()=>{const r=v.ans.trim()?compare(s.en,v.ans):null;return `
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+            <p class="diff en" style="flex:1;margin:0">${r?r.html:esc(s.en)}</p>${playBtn(s.en)}</div>
+          ${r?`<span class="score ${scoreCls(r.pct)}">단어 일치 ${r.pct}%</span> <span class="muted" style="font-size:12.5px">밑줄은 빠졌거나 다른 단어</span>`:''}
+          <p class="note">${esc(s.note)}</p>
+          <div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`})():''}
+      </div>`;
+    }
+  }
+  $('#p-sent').innerHTML=`<h2>핵심 문장 40</h2><p class="sub">따라 말하기로 소리와 리듬을 넣고, 회상으로 한국어만 보고 꺼냅니다.</p>
+    <div class="toolbar"><div class="seg" id="modeSeg"><button data-m="shadow" aria-pressed="${v.mode==='shadow'}">따라 말하기</button><button data-m="recall" aria-pressed="${v.mode==='recall'}">회상 테스트</button></div></div>
+    <div class="chips">${fchips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${v.filter===k}">${l}</button>`).join('')}</div>
+    ${body}
+    ${list.length?`<div class="cardnav"><button class="btn" id="prev" ${v.i===0?'disabled':''}>← 이전</button><span class="pos num">${v.i+1} / ${list.length}</span><button class="btn" id="next">${v.i===list.length-1?'처음으로':'다음 →'}</button></div>`:''}`;
+  const go=i=>{if(rec){rec.stop();rec=null}v.i=i;v.revealed=false;v.ans='';RENDER.sent()};
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{v.mode=b.dataset.m;go(v.i)});
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
+  if(!list.length)return;
+  $('#prev').onclick=()=>go(Math.max(0,v.i-1));
+  $('#next').onclick=()=>go(v.i===list.length-1?0:v.i+1);
+  const s=list[v.i];
+  if(v.mode==='shadow'){
+    const b=$('#shadowRec'); if(b&&SR)b.onclick=()=>{
+      if(rec){rec.stop();return}
+      b.textContent='■ 멈추기';
+      const out=$('#shadowOut');
+      rec=listen(t=>{out.innerHTML=`<div class="transcript en">${esc(t)}</div>`},fin=>{rec=null;b.textContent='🎙 따라 말하고 확인';
+        if(fin){const r=compare(s.en,fin);out.innerHTML=`<div class="transcript en">${esc(fin)}</div><p class="diff en" style="font-size:16.5px">${r.html}</p><span class="score ${scoreCls(r.pct)}">단어 일치 ${r.pct}%</span>`}});
+      if(!rec)b.textContent='🎙 따라 말하고 확인';
+    };
+  }else{
+    const ta=$('#ans'); ta.oninput=()=>v.ans=ta.value;
+    ta.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#reveal').click()}};
+    $('#reveal').onclick=()=>{if(rec){rec.stop();rec=null}v.ans=ta.value;v.revealed=true;RENDER.sent()};
+    const rb=$('#recBtn'); if(rb)rb.onclick=()=>{
+      if(rec){rec.stop();return}
+      rb.textContent='■ 멈추기'; const base=ta.value?ta.value+' ':'';
+      rec=listen(t=>{ta.value=base+t;v.ans=ta.value},()=>{rec=null;rb.textContent='🎙 말하기'});
+      if(!rec)rb.textContent='🎙 말하기';
+    };
+    document.querySelectorAll('.rate [data-r]').forEach(b=>b.onclick=()=>{
+      const r=+b.dataset.r; rate('s'+s.id,r);
+      if(v.filter==='due'){const nl=sentList(); if(v.i>=nl.length)v.i=0; v.revealed=false;v.ans='';RENDER.sent();}
+      else go(v.i===list.length-1?0:v.i+1);
+      if(r===0)toast('오늘 다시 나옵니다');
+    });
+  }
+};
+
+/* ===================== EXPRESSIONS ===================== */
+function exprList(){
+  const f=view.expr.filter;
+  if(f==='all')return E;
+  if(f==='due')return E.filter(e=>isDue('e'+e.id));
+  if(f==='today'){const d=view.expr.dayCtx||curDay();const l=exprForDay(d);return l.length?l:E;}
+  return E.filter(e=>e.cat===+f.slice(1));
+}
+RENDER.expr=function(){
+  const v=view.expr; const list=exprList(); if(v.i>=list.length)v.i=0;
+  const d=view.expr.dayCtx||curDay(); const td=exprForDay(d);
+  const chips=[['today',td.length?`Day ${d} (${td.length})`:'오늘'],['due','복습 '+dueKeys('e').length],['all','전체 115']].concat(CAT_KR.map((k,i)=>['c'+i,k]));
+  let body;
+  if(!list.length)body=`<div class="empty">${v.filter==='due'?'오늘 복습할 표현이 없습니다.':'표현이 없습니다.'}</div>`;
+  else{
+    const e=list[v.i]; const c=st.cards['e'+e.id];
+    const front=v.dir==='en'?`<p class="front en">${esc(e.en)}</p>`:`<p class="front">${esc(e.kr)}</p>`;
+    const back=v.dir==='en'?`<div class="k">${esc(e.kr)}</div>`:`<div class="k en" style="font-size:21px">${esc(e.en)}</div>`;
+    body=`<div class="card">
+      <div class="meta"><span>#${e.id} · ${CAT_KR[e.cat]}</span><span>${c?`상자 ${c.b}`:'처음'}</span></div>
+      <div class="flip" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기">${front}
+        ${v.flipped?`<div class="back">${back}<p class="ex en">${esc(e.ex)}</p><div style="display:flex;justify-content:center;gap:8px;margin-top:10px">${playBtn(e.ex,'예문 듣기')}</div></div>`:`<p class="tapnote">눌러서 뒤집기 · 스페이스</p>`}
+      </div>
+      ${v.flipped?`<div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`:''}
+    </div>`;
+  }
+  $('#p-expr').innerHTML=`<h2>표현 115</h2><p class="sub">앞면을 보고 뜻과 쓰임을 먼저 말해 본 뒤 뒤집습니다. 예문은 들으며 따라 읽으세요.</p>
+    <div class="toolbar"><div class="seg" id="dirSeg"><button data-d="en" aria-pressed="${v.dir==='en'}">영 → 한</button><button data-d="kr" aria-pressed="${v.dir==='kr'}">한 → 영</button></div></div>
+    <div class="chips">${chips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${v.filter===k}">${l}</button>`).join('')}</div>
+    ${body}
+    ${list.length?`<div class="cardnav"><button class="btn" id="eprev" ${v.i===0?'disabled':''}>← 이전</button><span class="pos num">${v.i+1} / ${list.length}</span><button class="btn" id="enext">${v.i===list.length-1?'처음으로':'다음 →'}</button></div>`:''}`;
+  const go=i=>{v.i=i;v.flipped=false;RENDER.expr()};
+  document.querySelectorAll('#dirSeg button').forEach(b=>b.onclick=()=>{v.dir=b.dataset.d;go(v.i)});
+  document.querySelectorAll('#p-expr [data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
+  if(!list.length)return;
+  $('#eprev').onclick=()=>go(Math.max(0,v.i-1));
+  $('#enext').onclick=()=>go(v.i===list.length-1?0:v.i+1);
+  const fl=$('#flip'); fl.onclick=e=>{if(e.target.closest('[data-say]'))return;v.flipped=!v.flipped;RENDER.expr()};
+  document.querySelectorAll('#p-expr .rate [data-r]').forEach(b=>b.onclick=()=>{
+    const e=list[v.i]; rate('e'+e.id,+b.dataset.r);
+    if(v.filter==='due'){v.flipped=false;RENDER.expr()} else go(v.i===list.length-1?0:v.i+1);
+  });
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('textarea,input,select'))return;
+  if(tab==='expr'&&e.key===' '){const f=$('#flip');if(f){e.preventDefault();f.click()}}
+  if(tab==='expr'&&e.key==='ArrowRight'){const b=$('#enext');b&&b.click()}
+  if(tab==='expr'&&e.key==='ArrowLeft'){const b=$('#eprev');b&&!b.disabled&&b.click()}
+  if(tab==='sent'&&e.key==='ArrowRight'){const b=$('#next');b&&b.click()}
+  if(tab==='sent'&&e.key==='ArrowLeft'){const b=$('#prev');b&&!b.disabled&&b.click()}
+});
+
+/* ===================== METAPHORS ===================== */
+RENDER.meta=function(){
+  $('#p-meta').innerHTML=`<h2>비유 10</h2><p class="sub">영상의 핵심 논리를 붙잡는 비유입니다. 영어 구절을 듣고, 한국어 설명을 보지 않고 무슨 뜻인지 영어로 한 문장 덧붙여 보세요.</p>
+    <div class="list">${META.map((m,i)=>`<div class="item"><div class="row1"><div style="flex:1"><span class="num-b">${i+1} · ${esc(m[1])}</span><h3>${esc(m[0])}</h3></div>${playBtn(m[2])}</div>
+      <p class="q en">${esc(m[2])}</p><p class="d">${esc(m[3])}</p></div>`).join('')}</div>`;
+};
+
+/* ===================== PATTERNS ===================== */
+const tmplHtml=t=>esc(t).replace(/\[([^\]]+)\]/g,'<span class="slot">[$1]</span>');
+RENDER.pat=function(){
+  const d=curDay(); const ep=epOfDay(d); const focus=ep?ep.p:[];
+  $('#p-pat').innerHTML=`<h2>패턴 저널 8</h2><p class="sub">틀을 그대로 두고 대괄호만 내 상황으로 바꿉니다. 회사, 팀, 고객사, 공부 이야기로 쓰면 오래 남습니다.</p>
+    <div class="list">${PAT.map(p=>{const ent=st.journal[p.id]||[];return `<div class="item" id="pat${p.id}" ${focus.includes(p.id)?'style="border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)"':''}>
+      <div class="row1"><span class="num-b">PATTERN ${p.id}${focus.includes(p.id)?' · 오늘':''}</span><span class="muted" style="font-size:12.5px">${ent.length}문장</span></div>
+      <p class="tmpl en">${tmplHtml(p.t)}</p>
+      <p class="lbl">원문</p><div style="display:flex;gap:10px;align-items:flex-start"><p class="en" style="margin:0;flex:1;color:var(--ink-1)">${esc(p.o)}</p>${playBtn(p.o)}</div>
+      <p class="lbl">예시</p><div style="display:flex;gap:10px;align-items:flex-start"><p class="en" style="margin:0;flex:1;color:var(--ink-1)">${esc(p.x)}</p>${playBtn(p.x)}</div>
+      <p class="lbl">내 문장</p>
+      <div style="display:flex;gap:8px"><input type="text" class="en" data-pin="${p.id}" placeholder="${esc(p.t)}" autocapitalize="sentences"><button class="btn ink" data-padd="${p.id}">저장</button></div>
+      ${ent.length?`<ul class="entries">${ent.map((x,j)=>`<li><span class="t en">${esc(x.t)}<span class="dt">${x.d.slice(5).replace('-','/')}</span></span>${playBtn(x.t)}<button class="x" data-pdel="${p.id}:${j}">삭제</button></li>`).join('')}</ul>`:''}
+    </div>`}).join('')}</div>`;
+  const add=id=>{const inp=document.querySelector(`[data-pin="${id}"]`);const t=inp.value.trim();if(!t)return;
+    (st.journal[id]=st.journal[id]||[]).unshift({t,d:TODAY});save();RENDER.pat();
+    const n=document.querySelector(`[data-pin="${id}"]`);n&&n.focus();toast('저장했습니다')};
+  document.querySelectorAll('[data-padd]').forEach(b=>b.onclick=()=>add(b.dataset.padd));
+  document.querySelectorAll('[data-pin]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add(i.dataset.pin)}});
+  document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{
+    if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},2500);return}
+    const [id,j]=b.dataset.pdel.split(':');st.journal[id].splice(+j,1);save();RENDER.pat()});
+};
+
+/* ===================== MONOLOGUE ===================== */
+let tmr=null, tStart=0, monoRec=null, monoText='';
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+RENDER.mono=function(){
+  stopTimer(); if(monoRec){monoRec.stop();monoRec=null}
+  const v=view.mono; if(!v.id){const ep=epOfDay(curDay());v.id=ep?ep.m[0]:1}
+  const m=MONO[v.id-1]; const logs=st.mlog[m.id]||[]; monoText='';
+  $('#p-mono').innerHTML=`<h2>1분 모놀로그 5</h2><p class="sub">스크립트를 두세 번 듣고 따라 읽은 뒤, 가리고 키워드만 보며 60초 동안 말합니다. 똑같이 외울 필요는 없습니다.</p>
+    <div class="chips">${MONO.map(x=>`<button class="chip" data-mid="${x.id}" aria-pressed="${x.id===m.id}">${x.id}. ${esc(x.en)}</button>`).join('')}</div>
+    <div class="card">
+      <div class="meta"><span>MONOLOGUE ${m.id}</span><span>${logs.length?`${logs.length}회 · 최고 키워드 ${Math.max(...logs.map(l=>l.k))}/5`:'아직 기록 없음'}</span></div>
+      <h3 style="font-size:19px">${esc(m.kr)}</h3>
+      <div class="kws" id="kws">${m.k.map((k,i)=>`<button class="kw" data-kw="${i}">${esc(k)}</button>`).join('')}</div>
+      <div class="timer num" id="timer">1:00</div>
+      <div class="ring"><i id="ringbar"></i></div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn ink" id="tStart">60초 시작</button>
+        <button class="btn" id="tStop" disabled>끝내고 기록</button>
+        ${playBtn(m.s,'스크립트 듣기')}
+      </div>
+      <p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 0">${SR?'시작하면 마이크로 받아 적고, 말한 키워드에 초록 불이 들어옵니다. 키워드를 직접 눌러도 됩니다.':'이 브라우저는 음성 인식이 없어서 말한 키워드를 직접 눌러 표시합니다.'}</p>
+      <div class="transcript en" id="mtrans" hidden></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+        <span class="lbl" style="margin:0">스크립트</span><button class="btn sm" id="blurBtn">${v.show?'가리기':'보기'}</button></div>
+      <p class="script en ${v.show?'':'blur'}" id="script">${esc(m.s)}</p>
+      ${logs.length?`<p class="lbl" style="margin-top:16px">기록</p><ul class="log">${logs.slice(0,8).map(l=>`<li class="num">${l.d.slice(5).replace('-','/')} · ${l.sec}초 · 키워드 ${l.k}/5</li>`).join('')}</ul>`:''}
+    </div>`;
+  document.querySelectorAll('[data-mid]').forEach(b=>b.onclick=()=>{v.id=+b.dataset.mid;RENDER.mono()});
+  const scr=$('#script'); const toggle=()=>{v.show=!v.show;scr.classList.toggle('blur',!v.show);$('#blurBtn').textContent=v.show?'가리기':'보기'};
+  $('#blurBtn').onclick=toggle; scr.onclick=()=>{if(!v.show)toggle()};
+  document.querySelectorAll('.kw').forEach(b=>b.onclick=()=>b.classList.toggle('hit'));
+  const tEl=$('#timer'), bar=$('#ringbar'), bS=$('#tStart'), bE=$('#tStop'), tr=$('#mtrans');
+  const markKw=txt=>{const T=' '+norm(txt).join(' ')+' ';m.k.forEach((k,i)=>{const ws=norm(k);
+    const hit=ws.length&&ws.filter(w=>T.includes(' '+w+' ')).length>=Math.ceil(ws.length*0.75);
+    if(hit)document.querySelector(`[data-kw="${i}"]`).classList.add('hit')})};
+  const finish=()=>{
+    stopTimer(); if(monoRec){monoRec.stop();monoRec=null}
+    const sec=Math.min(999,Math.round((Date.now()-tStart)/1000));
+    const k=document.querySelectorAll('.kw.hit').length;
+    (st.mlog[m.id]=st.mlog[m.id]||[]).unshift({d:TODAY,sec,k});save();
+    bS.disabled=false;bS.textContent='다시 시작';bE.disabled=true;
+    if(!tr.hidden&&tr.textContent==='듣는 중…')tr.textContent='(받아 적은 말이 없습니다)';
+    const mt=document.querySelector('#p-mono .card .meta span:last-child');const L=st.mlog[m.id];if(mt)mt.textContent=`${L.length}회 · 최고 키워드 ${Math.max(...L.map(l=>l.k))}/5`;
+    toast(`${sec}초 · 키워드 ${k}/5 기록했습니다`);
+  };
+  bS.onclick=()=>{
+    if('speechSynthesis' in window)speechSynthesis.cancel(); resetBtn();
+    document.querySelectorAll('.kw').forEach(b=>b.classList.remove('hit'));
+    if(v.show)toggle();
+    tStart=Date.now(); bS.disabled=true; bE.disabled=false; tEl.classList.remove('over');
+    tmr=setInterval(()=>{const el=(Date.now()-tStart)/1000; const left=60-el;
+      const a=Math.abs(left); tEl.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0');
+      tEl.classList.toggle('over',left<0); bar.style.width=Math.min(100,el/60*100)+'%'},200);
+    if(SR){tr.hidden=false;tr.textContent='듣는 중…';
+      monoRec=listen(t=>{tr.textContent=t;markKw(t)},()=>{ if(tmr&&monoRec){ /* 브라우저가 중간에 끊으면 다시 */ try{monoRec=listen(t=>{tr.textContent=t;markKw(t)},null)}catch(e){} } });}
+  };
+  bE.onclick=finish;
+};
+
+/* ===================== SETTINGS ===================== */
+const sd=$('#startDate'); sd.value=st.start;
+sd.onchange=()=>{if(sd.value){st.start=sd.value;save();view.today.day=null;RENDER[tab]();toast('시작일을 바꿨습니다')}};
+document.querySelectorAll('#rateSeg button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.r===st.rate);
+  b.onclick=()=>{st.rate=+b.dataset.r;save();document.querySelectorAll('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+$('#voiceSel').onchange=e=>{const v=voices[+e.target.value];if(v){st.voice=v.name;save()}};
+$('#expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));
+  a.download='altos-english-'+TODAY.replace(/-/g,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#impBtn').onclick=()=>$('#impFile').click();
+$('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=='object'||!o.start)throw 0;
+  st=Object.assign({cards:{},done:{},journal:{},mlog:{},rate:0.9},o);save();sd.value=st.start;RENDER[tab]();toast('불러왔습니다')}catch(_){toast('파일 형식이 맞지 않습니다')}})};
+let resetArm=false;
+$('#resetBtn').onclick=e=>{const b=e.currentTarget;if(!resetArm){resetArm=true;b.textContent='정말 지울까요? 한 번 더';setTimeout(()=>{resetArm=false;b.textContent='전체 초기화'},3000);return}
+  localStorage.removeItem(KEY);location.reload()};
+
+/* init */
+const h=location.hash.slice(1);
+showTab(RENDER[h]?h:'today');
+</script>
+</body>
+</html>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="알토스 벤처스 다큐 영어 14일 과정. 핵심 문장 40개, 표현 115개, 비유 10개, 문장 패턴 8개, 1분 모놀로그 5개.">
+<meta name="description" content="알토스 벤처스 다큐로 비즈니스 영어 스토리텔링을 연습하는 14일 과정. 스토리 듣기, 핵심 문장, 리텔링, 내 이야기로 옮기기, 녹음과 피드백.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="알토스 다큐 영어 14일">
-<meta property="og:description" content="The Infinite Game, 시간과 복리. 따라 말하기, 회상 테스트, 표현 카드, 패턴 저널, 1분 모놀로그.">
+<meta property="og:title" content="알토스 다큐 영어: 비즈니스 스토리텔링 14일">
+<meta property="og:description" content="듣고, 따라 말하고, 다시 이야기하고, 내 이야기로 바꿔 말합니다. 녹음, 말하기 지표, Claude 피드백까지.">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:url" content="https://jinyoungsong91-droid.github.io/stopwatch/altos.html">
@@ -218,21 +218,106 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:0;border-
   font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== v2 additions ===== */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 16px}
+.hero .stat dd{font-size:22px}
+.goalbar{height:6px;border-radius:3px;background:var(--tint-2);overflow:hidden;margin-top:6px}
+.goalbar i{display:block;height:100%;background:var(--ok)}
+.task .min{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.task.auto .chk{cursor:default}
+.loop{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;color:var(--ink-3);margin:0 0 14px}
+.loop span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink-2)}
+.loop span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;scroll-margin-top:70px}
+.step>.sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.step>.sh .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.step>.sh .no.done{background:var(--ok)}
+.step>.sh h3{flex:1;font-size:16.5px}
+.step>.sh .kind{font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:5px;padding:2px 8px}
+.kind.in{background:var(--blue-bg);color:var(--blue)}.kind.out{background:var(--accent-bg);color:var(--accent)}
+.story{font-size:18px;line-height:1.85;color:var(--ink);margin:6px 0 0}
+.story b{font-weight:600;background:linear-gradient(transparent 62%,#F6E3B4 62%)}
+.w{border-radius:3px;transition:background .08s}
+.w.on{background:var(--ink);color:#fff}
+.w.past{color:var(--ink-3)}
+.abt{display:grid;gap:8px}
+.abt .ab{border-left:3px solid var(--line-2);padding:4px 0 4px 12px}
+.abt .ab .lb{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.abt .ab p{margin:2px 0 0;font-size:16px;color:var(--ink)}
+.abt .ab:nth-child(1){border-color:var(--blue)}.abt .ab:nth-child(2){border-color:var(--accent)}.abt .ab:nth-child(3){border-color:var(--ok)}.abt .ab:nth-child(4){border-color:var(--mid)}
+.blurable.blur{filter:blur(5px);cursor:pointer;user-select:none}
+.qs{margin:8px 0 0;padding-left:20px;font-size:16px;color:var(--ink)}
+.qs li{margin:4px 0}
+.small{font-size:13px}
+.center{justify-content:center}
+.rec{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+.rec .timer{font-size:clamp(44px,11vw,64px)}
+.rec .tgt{font-size:14px;color:var(--ink-3);font-weight:600;text-align:center}
+.rec .bigbtn{min-width:150px;padding:12px 18px;font-size:15px}
+.rec .bigbtn.live{background:var(--accent);border-color:var(--accent)}
+.rec audio{width:100%;margin-top:10px}
+.rec textarea{font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;min-height:110px;margin-top:4px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin-top:10px}
+.mt{border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.mt dt{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.mt dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink)}
+.mt dd small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px}
+.mt.g{background:var(--ok-bg);border-color:#CFE3DA}.mt.y{background:var(--mid-bg);border-color:#E9DCBE}.mt.r{background:var(--miss-bg);border-color:#EBCFC9}
+.used{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.used b{font-weight:600;color:var(--ok)}
+.outline{display:grid;gap:6px;margin-top:8px}
+.outline label{font-size:12px;font-weight:700;color:var(--ink-3)}
+.outline input{font-size:15px;padding:9px 11px}
+.starters{margin:8px 0 0;padding:0;list-style:none}
+.starters li{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:15.5px;color:var(--ink-1)}
+.brief{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:6px 0 4px}
+.brief dt{color:var(--ink-3);font-weight:600}
+.brief dd{margin:0;color:var(--ink)}
+.micfix{border:1px solid #E9DCBE;background:var(--mid-bg);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:14px;color:#6B4409}
+.micfix b{color:#5A3806}
+.micfix ol{margin:6px 0 0;padding-left:18px}
+.micfix li{margin:3px 0}
+.lib{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lib summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lib summary::-webkit-details-marker{display:none}
+.lib .lt{font-weight:700;color:var(--ink);font-size:15px}
+.lib .lm{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.lib .tx{font-size:16px;color:var(--ink);margin:10px 0 0;white-space:pre-wrap}
+.cal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:0 0 18px}
+.cal div{border:1px solid var(--line);border-radius:7px;padding:5px 0;text-align:center;font-size:11px;color:var(--ink-3);line-height:1.3}
+.cal div b{display:block;font-size:13px;color:var(--ink)}
+.cal div.has{background:var(--ok-bg);border-color:#CFE3DA}
+.cal div.has b{color:var(--ok)}
+.cal div.now{box-shadow:inset 0 0 0 1.5px var(--accent)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}
+.tbl th{font-size:12px;color:var(--ink-3);font-weight:600}
+.tbl td.num{text-align:right}
+.signs{display:grid;gap:10px}
+.sg h3{font-size:14px;margin-bottom:4px}
+.sg ul{list-style:none;margin:0;padding:0}
+.sg li{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line);font-size:15.5px}
+.sg li:first-child{border-top:none}
+.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;margin-top:6px}
+.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbox button{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.star{color:var(--mid);font-weight:700}
+.ejin{display:flex;gap:6px;margin-top:12px}
+.ejin input{font-size:15px;padding:9px 11px;font-family:"Source Serif 4",Georgia,serif}
+.lede2{margin:12px 0 0;font-size:14.5px;color:var(--ink-2);max-width:64ch}
+.step>.sh{appearance:none;width:100%;background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;margin-bottom:0!important}
+.step.open>.sh{margin-bottom:12px!important}
+.step .chev{flex:none;width:22px;text-align:center;font-size:18px;color:var(--ink-3)}
+.step:not(.open)>.sb{display:none}
+.step:not(.open){padding:14px 20px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">ALTOS VENTURES DOCUMENTARY · ENGLISH</p>
-  <h1>The Infinite Game,<br>14일 영어 과정</h1>
-  <p class="lede">시간과 복리를 다룬 알토스 벤처스 다큐에서 뽑은 문장으로 하루 20~30분씩 따라 말하고, 떠올리고, 내 문장으로 바꿔 씁니다. 진도와 저널은 이 기기 브라우저에만 저장됩니다.</p>
-  <div class="facts">
-    <a class="fact" href="https://youtu.be/l1_OUVtv7e8" target="_blank" rel="noopener">▶ 원본 영상 <b>YouTube</b></a>
-    <span class="fact">에피소드 <b>6</b></span>
-    <span class="fact">문장 <b>40</b></span>
-    <span class="fact">표현 <b>115</b></span>
-    <span class="fact">패턴 <b>8</b> · 모놀로그 <b>5</b></span>
-  </div>
+  <p class="eyebrow">ALTOS VENTURES DOCUMENTARY · BUSINESS STORYTELLING</p>
+  <h1>The Infinite Game,<br>영어로 이야기하기</h1>
+  <p class="lede2">듣고, 따라 말하고, 다시 이야기하고, 내 일 이야기로 바꿔 말합니다. 하루 25분, 14일. 녹음과 기록은 이 기기에만 저장됩니다.</p>
   <div class="install" id="install" hidden>
     <img src="altos-icon-192.png" alt="">
     <div class="ib" id="installMsg"></div>
@@ -243,28 +328,36 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:0;border-
 <nav class="tabs" aria-label="학습 메뉴">
   <div class="tabrow" role="tablist">
     <button class="tab" role="tab" data-tab="today">오늘</button>
+    <button class="tab" role="tab" data-tab="lab">스토리 랩</button>
+    <button class="tab" role="tab" data-tab="studio">스튜디오</button>
     <button class="tab" role="tab" data-tab="sent">문장<span class="cnt">40</span></button>
     <button class="tab" role="tab" data-tab="expr">표현<span class="cnt">115</span></button>
-    <button class="tab" role="tab" data-tab="meta">비유<span class="cnt">10</span></button>
-    <button class="tab" role="tab" data-tab="pat">패턴 저널<span class="cnt">8</span></button>
-    <button class="tab" role="tab" data-tab="mono">1분 모놀로그<span class="cnt">5</span></button>
+    <button class="tab" role="tab" data-tab="kit">툴킷</button>
+    <button class="tab" role="tab" data-tab="prog">기록</button>
   </div>
 </nav>
 
 <section class="pane" id="p-today"></section>
+<section class="pane" id="p-lab" hidden></section>
+<section class="pane" id="p-studio" hidden></section>
 <section class="pane" id="p-sent" hidden></section>
 <section class="pane" id="p-expr" hidden></section>
-<section class="pane" id="p-meta" hidden></section>
-<section class="pane" id="p-pat" hidden></section>
-<section class="pane" id="p-mono" hidden></section>
+<section class="pane" id="p-kit" hidden></section>
+<section class="pane" id="p-prog" hidden></section>
 
 <div class="settings">
   <h3>설정</h3>
-  <div class="rowi"><label for="startDate">시작일</label><input type="date" id="startDate"><span class="muted" style="font-size:13px">오늘이 며칠차인지 이 날짜로 계산합니다.</span></div>
+  <div class="rowi"><label for="startDate">시작일</label><input type="date" id="startDate"><span class="muted small">오늘이 며칠차인지 이 날짜로 계산합니다.</span></div>
+  <div class="rowi"><label for="goalMin">하루 목표</label><select id="goalMin" class="btn sm"><option value="3">말하기 3분</option><option value="5">말하기 5분</option><option value="10">말하기 10분</option><option value="15">말하기 15분</option></select></div>
   <div class="rowi"><label>듣기 속도</label>
     <div class="seg" id="rateSeg"><button data-r="0.75">0.75×</button><button data-r="0.9">0.9×</button><button data-r="1">1.0×</button></div>
     <select id="voiceSel" class="btn sm" style="max-width:220px"></select>
   </div>
+  <div class="rowi"><label>녹음</label>
+    <div class="seg" id="recSeg"><button data-v="1">녹음 + 받아쓰기</button><button data-v="0">받아쓰기만</button></div>
+    <span class="muted small">안드로이드에서 받아쓰기가 끊기면 "받아쓰기만"으로 바꾸세요.</span>
+  </div>
+  <div class="rowi"><label>마이크</label><button class="btn sm" id="micTest">마이크 권한 확인</button><span class="muted small" id="micState"></span></div>
   <div class="rowi"><label>백업</label>
     <button class="btn sm" id="expBtn">진도 내보내기</button>
     <button class="btn sm" id="impBtn">불러오기</button>
@@ -507,13 +600,162 @@ const MONO = [
 /* 하루 표현 배정: Day 1~12에 10개씩 순서대로 (Day 12는 5개) */
 const exprForDay = d => d>=1&&d<=12 ? E.filter(e=>e.id>(d-1)*10 && e.id<=d*10) : [];
 
+/* ===================== STORY LAB DATA ===================== */
+/* 영상 요약에 있는 사실만으로 다시 쓴 영어 스토리. 굵게 표시할 덩어리는 [[ ]]로 감쌌습니다. */
+const UNITS = [
+ {n:1, title:'The Long Road to Trust', kr:'신뢰까지 가는 먼 길',
+  story:`Warren Buffett once said that people [[don't want to get rich slow]]. The early days of Altos Ventures show what that really means. The firm started with three people sharing [[a single phone line]] to get online. Anthony Lee joined right before the dot-com bubble burst in 2000, and for the next five years he didn't make a single new investment. Instead, the team fought to keep the firm and its portfolio alive. Raising money was brutal. [[It's really hard to raise money with no track record, but it's even harder with a bad one]]—and that's what they had. Investors [[turned them down]] again and again. So the partners [[took turns getting punched]]: when one of them got tired, the other went out to fight. What kept them going was simple. They showed up every day and kept their promises. [[Over the course of]] twenty years, that persistence became a partnership, and a belief that still guides every decision: in the end, investing is [[always about the people]].`,
+  abt:['Altos started tiny—three people sharing one phone line—and Anthony joined just before the dot-com crash.',
+       'For five years they made zero new investments, and raising money with a bad track record meant constant rejection.',
+       'They took turns getting punched, showed up every day, kept their promises, and built a twenty-year partnership.'],
+  lesson:'Investing is always about the people. Trust compounds the same way money does.',
+  kw:['one phone line','dot-com crash','five years, no investments','bad track record','took turns getting punched','always about the people'],
+  qs:['Why was raising money so hard for Altos in the early days?','What does "we took turns getting punched" mean here?'],
+  tr:[
+   {q:'Tell a story about a client who turned you down before they finally said yes. What changed?',kr:'거절했던 고객사가 결국 계약한 이야기. 무엇이 달라졌나?',fw:'abt',
+    ch:['turn someone down','track record','take turns','always about the people'],st:["It's really hard to [A], but it's even harder to [B].","What changed everything was simple: we kept showing up."]},
+   {q:'What has your team kept doing every day, even when the results weren\'t showing yet?',kr:'결과가 안 보일 때도 팀이 매일 계속한 것',fw:'prep',
+    ch:['one step at a time','make progress','stay in the game','circle of competence'],st:["Over the course of [period], I've come to realize that [insight].","One step at a time, we [action]."]}
+  ]},
+ {n:2, title:'The Curve That Looked Flat', kr:'평평해 보였던 곡선',
+  story:`In 2008, Altos invested $1.5 million in a seven-person team building a platform called Roblox. On a chart, the numbers [[looked flat]]. But Anthony Lee saw something others missed: the business had been compounding at 7% every week, [[52 weeks in a row]]. That's the thing about [[exponential curves]]: they look flat in the early days and vertical much later. The road wasn't smooth. Roblox faced pressure on short-term results and criticism from the market, especially as it built a virtual economy where creators could earn money and [[cash it out]]. Founder David Baszucki was [[stubborn]], in the best way. He kept [[taking short-term pain for the right long-term decision]], over and over again. Eventually, Roblox opened up a whole new category: human co-experience. For Altos, the lesson was clear. [[The most fun is when we can have conviction when other people can't see something]].`,
+  abt:['In 2008 Altos put $1.5 million into a seven-person team called Roblox, and on a chart its numbers looked flat.',
+       'Underneath, it was growing 7% a week for 52 weeks in a row, but building the creator economy meant short-term pain and market criticism.',
+       'A stubborn founder kept making the right long-term calls, and Roblox created a new category: human co-experience.'],
+  lesson:'Exponential curves look flat early. Conviction means seeing the curve before everyone else does.',
+  kw:['$1.5 million, seven people','looked flat','7% a week, 52 weeks','short-term pain','stubborn founder','human co-experience'],
+  qs:['Why did Roblox look flat at first, and what did Anthony see?','What kind of founder does Altos want, and why?'],
+  tr:[
+   {q:'Describe an account, project or teammate that looked flat early on but was actually compounding.',kr:'초반엔 평평해 보였지만 사실 쌓이고 있던 고객사·프로젝트·팀원',fw:'scr',
+    ch:['exponential curve','look flat','in a row','have conviction'],st:["All exponential curves look flat in the early days.","What nobody saw at the time was [hidden signal]."]},
+   {q:'Tell about a time you took short-term pain for the right long-term decision.',kr:'장기적으로 옳은 결정을 위해 단기 손해를 감수한 경험',fw:'abt',
+    ch:['short-term pain','long-term decision','over and over again','vigorous discussion'],st:["We'd rather [A] than [B].","Looking back, taking that short-term pain was the right call because [reason]."]}
+  ]},
+ {n:3, title:'Rather Die Than Sign', kr:'차라리 죽겠다는 거절',
+  story:`Before Toss, SG Lee was on track to become a dentist. He was [[at the juncture of]] choosing that path or something else, and when he saw the iPhone, he just wanted to [[join the rally]]. Over four and a half years, he failed eight times. His ninth attempt was Toss. Then, about a month before the company ran out of cash, a Hong Kong private equity firm offered funding, but on terms that would have limited Toss's future. Lee's answer was blunt: he would rather die than accept them. Instead, he worked with Altos to [[figure out]] an alternative. Han Kim's view of capital explains why that mattered. [[Capital is like water and companies are like plants]]. Too little and they die; [[too much capital too quickly]] can kill them just as fast. [[Capital efficiency means that you can control your own destiny]], including the freedom to say no to [[bad terms]].`,
+  abt:['SG Lee walked away from dentistry, failed eight times in four and a half years, and launched Toss on his ninth try.',
+       'About a month before running out of cash, a Hong Kong PE firm offered money on terms that would cap Toss\'s future.',
+       'He said he would rather die, found an alternative with Altos, and kept control of the company\'s destiny.'],
+  lesson:'Capital is like water. Capital efficiency is what lets you say no to bad terms.',
+  kw:['dentist or something else','failed eight times','ninth attempt','a month of cash left','bad terms','control your own destiny'],
+  qs:['Why did SG Lee reject the Hong Kong PE offer?','Explain the water-and-plants metaphor in your own words.'],
+  tr:[
+   {q:'Tell about a deal, discount or request you said no to in order to protect long-term value.',kr:'장기 가치를 지키려고 거절한 딜·할인·요청',fw:'abt',
+    ch:['imprint bad terms','control your own destiny','figure out how to','worth pursuing'],st:["[A] means that you can [B].","Saying no wasn't easy, but it was worth it because [reason]."]},
+   {q:'Explain to a junior colleague why "more budget, faster" can hurt a project. Use a metaphor.',kr:'"예산 더, 더 빨리"가 왜 독이 될 수 있는지 비유로 설명',fw:'prep',
+    ch:['like water','too much too quickly','capital efficiency','at the juncture of'],st:["Think of it like [metaphor].","Too much [X] too quickly can kill [Y] just as fast."]}
+  ]},
+ {n:4, title:'Breaking the Rules of Patience', kr:'통념을 깬 인내',
+  story:`As Altos grew, it [[hit the limit]]. Its US funds could put only a small share of their money into overseas companies, raised from 15% to 17%, and Korea was where some of its best founders were. So Altos decided to [[break conventional wisdom]]. It raised its first Korea fund, KOF1, and even formed an SPV dedicated 100% to buying secondary shares: the start of what the team calls Altos 3.0. One of the founders it backed was Bongjin Kim of Woowa Brothers. Kim led from the floor, literally. He would roll his desk on wheels next to whichever team had a problem and sit with them. That style [[moved people]]. Altos's philosophy matched it. When founders are [[going through the tough patches]], that is exactly when partners should spend more time with them, [[like a marriage]]. Patience itself became the edge. [[There aren't that many arbitrages left in the market]], but time is one of them.`,
+  abt:['Altos wanted to back more Korean founders, like Bongjin Kim of Woowa Brothers.',
+       'Its US funds hit the limit for overseas investment: just 15%, later 17%.',
+       'It broke conventional wisdom with a first Korea fund and a 100% secondary SPV, and stayed by founders through tough patches.'],
+  lesson:'Patience is one of the last arbitrages left in the market: time arbitrage.',
+  kw:['hit the limit','15% to 17%','first Korea fund, KOF1','secondary SPV','desk on wheels','tough patches'],
+  qs:['What problem pushed Altos to create a Korea fund?','How did Bongjin Kim lead his team, and why did it work?'],
+  tr:[
+   {q:'Tell about a client you supported through a tough patch: a budget cut, low engagement or a reorg.',kr:'예산 삭감, 참여 저조, 조직 개편 같은 힘든 시기에 곁을 지킨 고객사',fw:'star',
+    ch:['go through tough patches','like a marriage','not always rosy and up and to the right','get reconnected'],st:["That's actually when the client needed us the most.","It's not always rosy and up and to the right, but [point]."]},
+   {q:'Describe a piece of "conventional wisdom" in your industry that you broke. What happened?',kr:'업계 통념을 깬 경험과 결과',fw:'scr',
+    ch:['break conventional wisdom','hit the limit','a foreign concept','time arbitrage'],st:["Back then, [X] was a very foreign concept.","So we decided to break conventional wisdom: [action]."]}
+  ]},
+ {n:5, title:'Fast, Patient, and 100%', kr:'빠르게, 끈기 있게, 100%까지',
+  story:`Two companies show what patience looks like in the AI era. AfterQuery, a startup that builds data for AI models, became the fastest company in Altos's history to reach $100 million in revenue and unicorn status. Its lesson: [[patience doesn't necessarily mean that you move slowly]]. You can move fast and be aggressive while still thinking long term, as long as you build from [[first principles]] instead of [[sprinkling AI]] on top of an old product. In Stockholm, five first-time founders built Quartr. They took something incredibly [[dry]], quarterly earnings calls, and turned them into art posters. The posters got so good that Palantir [[reached out]], and posters signed by its CEO were auctioned for charity. Nobody planned that. It happened because the team kept [[going from 95 to 99 or 100%]]. Quality, as Altos puts it, gives you [[positive optionality]]. You just don't know when, or how big.`,
+  abt:['AfterQuery became Altos\'s fastest company to $100 million in revenue, and five first-time founders in Stockholm built Quartr.',
+       'In the AI rush, speed tempts teams into "AI sprinkling," and earnings calls are about as dry as content gets.',
+       'AfterQuery moved fast from first principles, and Quartr pushed quality from 95% to 100%, until Palantir reached out for a charity auction.'],
+  lesson:'Patience is not slowness. The last 5% of quality buys you positive optionality.',
+  kw:['fastest to $100 million','not slowness','AI sprinkling','first principles','dry earnings calls','95 to 100%'],
+  qs:['Why is "AI sprinkling" a trap?','How did Quartr\'s posters create unexpected upside?'],
+  tr:[
+   {q:'How is your team using AI for real, not just sprinkling it on top? Give one concrete example.',kr:'우리 팀이 AI(Claude)를 겉치레가 아니라 진짜로 쓰는 사례 하나',fw:'prep',
+    ch:['AI sprinkling','first principles','additive to customers','bolt onto'],st:["I don't think [A] necessarily means [B].","Instead of bolting AI onto [old process], we [what you did]."]},
+   {q:'Tell about a last-5% detail that made a client say "wow," or renew.',kr:'고객이 감탄하거나 재계약하게 만든 마지막 5%의 디테일',fw:'abt',
+    ch:['going from 95 to 99','positive optionality','maniacally focused','linear vs. exponential outcome'],st:["Going from 95 to 100% gave us [result].","We didn't know when it would pay off, or how big."]}
+  ]},
+ {n:6, title:'Long-Term Greedy', kr:'장기적 탐욕',
+  story:`A single penny, doubled every day for 50 days, becomes $5.6 trillion. The math only works if you survive long enough, so Altos looks for founders built to last. Some are "hedgehogs." [[Even if their company, God forbid, went belly up tomorrow]], they would [[get back on their feet]] and build the exact same company the next day. In the AI era, Altos wants hedgehogs who also move fast: Sonic the Hedgehog. Others prove themselves in a crisis. When COVID hit, the lender Kueski stopped [[originating loans]] and shrank its portfolio by 75% to survive. It was [[a gutsy move]], driven by an [[ethical northstar]], or what Altos calls being [[long-term greedy]]. Behind it all is the legacy of Professor Jack McDonald, who taught that [[growth is just a component of value]]. Altos plays its own game, its own way, but never as the main character. Its role is to stay [[in the background]], [[by the founders' side]].`,
+  abt:['A penny doubled every day for 50 days becomes $5.6 trillion, if you survive long enough for compounding to work.',
+       'When COVID hit, Kueski faced a crisis where chasing growth could have meant tripping over its ethical standards.',
+       'It stopped originating loans and cut its portfolio by 75%, staying long-term greedy, just as Professor McDonald taught that growth is only one part of value.'],
+  lesson:'Be a hedgehog who moves fast. And as a partner, stay in the background, by the founders\' side.',
+  kw:['one penny, 50 days','hedgehog','Sonic','cut by 75%','long-term greedy','component of value'],
+  qs:['What is a "hedgehog" founder, and why add "Sonic"?','Why was cutting the portfolio by 75% a gutsy move?'],
+  tr:[
+   {q:'Tell about a time you chose a customer\'s long-term interest over short-term revenue.',kr:'단기 매출보다 고객의 장기 이익을 택한 경험',fw:'abt',
+    ch:['long-term greedy','be shy on','ethical northstar','in service of'],st:["We have a saying: long-term greedy.","We were okay being a bit shy on [short-term metric] because [reason]."]},
+   {q:'As a leader, what does "staying in the background" look like on your team?',kr:'리더로서 "무대 뒤에 있기"가 우리 팀에서 어떤 모습인지',fw:'prep',
+    ch:['in the background','be by their side','do one\'s part','stick with someone'],st:["We were never the main character.","My favorite part is that I get to [action] and be by their side."]}
+  ]},
+ {n:7, title:'My Infinite Game', kr:'캡스톤: 나의 무한 게임', capstone:true,
+  tr:[
+   {q:'Team kickoff: "This year, we play the infinite game with our enterprise clients." Use one Altos story as an analogy. (3 minutes)',kr:'팀 킥오프 연설 3분. 알토스 사례 하나를 비유로 넣기',fw:'hsla',
+    ch:['play our own game','stay in the game','time arbitrage','long-term greedy','compounding'],st:["Let me start with a number: one penny, doubled every day for 50 days...","So here's my ask: [what you want the team to do]."],target:180},
+   {q:'Elevator pitch to a CHRO: why long-term English training beats one-off workshops. (60 seconds)',kr:'CHRO 대상 60초 엘리베이터 피치: 일회성 교육보다 장기 교육이 나은 이유',fw:'hsla',
+    ch:['compounding','exponential curve','additive to','sticky and durable'],st:["All exponential curves look flat in the early days.","If you remember one thing, remember this: [key message]."],target:60}
+  ]}
+];
+
+const FW = {
+ abt:{name:'ABT',full:'And · But · Therefore',kr:'상황, 갈등, 해결',parts:['And: 상황과 배경','But: 문제와 긴장','Therefore: 행동과 결과'],
+  when:'30초 사례 공유, 미팅 오프닝, Slack 업데이트',tmpl:'[Context] AND [what was happening], BUT [the problem], THEREFORE [what we did and what happened].',
+  ex:'SG Lee had failed eight times AND finally launched Toss, BUT a month before running out of cash the only offer came with terms that would cap the company, THEREFORE he walked away and found an alternative with Altos.'},
+ scr:{name:'SCR',full:'Situation · Complication · Resolution',kr:'상황, 복잡화, 해결안',parts:['Situation: 모두가 아는 현재','Complication: 바뀐 것, 위험','Resolution: 제안과 다음 단계'],
+  when:'임원 보고, 나쁜 소식 전하기, 제안서 첫 문단',tmpl:'Here is where we are. [Situation]. What changed is [Complication]. So I recommend [Resolution].',
+  ex:'Our US funds were growing. What changed is that we hit the 17% limit for overseas investment, and our best founders were in Korea. So I recommend we raise a dedicated Korea fund.'},
+ prep:{name:'PREP',full:'Point · Reason · Example · Point',kr:'결론, 이유, 예시, 결론',parts:['Point: 결론 한 문장','Reason: 이유','Example: 사례 하나','Point: 결론 다시'],
+  when:'회의 중 질문에 답할 때, 의견 말하기',tmpl:'My view is [Point]. The reason is [Reason]. For example, [Example]. That\'s why [Point again].',
+  ex:'My view is that patience doesn\'t mean moving slowly. The reason is that compounding rewards speed and endurance together. For example, AfterQuery hit $100 million faster than any Altos company. That\'s why we can be fast and patient at once.'},
+ star:{name:'STAR',full:'Situation · Task · Action · Result',kr:'상황, 과제, 행동, 결과',parts:['Situation: 언제, 어디서','Task: 내가 맡은 일','Action: 내가 한 행동','Result: 숫자로 된 결과와 배운 점'],
+  when:'면접, 성과 리뷰, 고객 성공 사례',tmpl:'In [Situation], I was responsible for [Task]. I [Action]. As a result, [Result].',
+  ex:'In 2020, COVID hit our lending business. I was responsible for keeping the company alive. We stopped originating loans and cut the portfolio by 75%. As a result, we survived without tripping over our ethical standards.'},
+ hsla:{name:'Hook–Story–Lesson–Ask',full:'Hook · Story · Lesson · Ask',kr:'훅, 이야기, 교훈, 요청',parts:['Hook: 숫자, 질문, 인용','Story: 짧은 사례 하나','Lesson: 그래서 무엇이 중요한가','Ask: 듣는 사람이 할 일'],
+  when:'킥오프, 키노트, 피치, 타운홀',tmpl:'[Hook]. Let me tell you a story. [Story]. Here\'s why that matters for us: [Lesson]. So here\'s my ask: [Ask].',
+  ex:'One penny, doubled daily for 50 days, becomes $5.6 trillion. Let me tell you about Roblox, which looked flat for years. Here\'s why that matters: our enterprise accounts compound the same way. So here\'s my ask: protect the relationships that look flat today.'}
+};
+
+const SIGNS = [
+ ['Hook','시작',["Let me start with a number.","Picture this.","Here's a question I get a lot:","Warren Buffett once said that people don't want to get rich slow. I think he was right."]],
+ ['Setup','배경',["Back in 2008, ...","To give you some context, ...","At the time, nobody believed that ..."]],
+ ['Turn','전환',["But here's the thing.","That's when things got interesting.","What nobody saw at the time was ...","And then everything changed."]],
+ ['Stakes','긴장',["We had about a month of cash left.","If we got this wrong, we would lose the account.","The stakes couldn't have been higher."]],
+ ['Data','숫자',["To put that in perspective, ...","That's 7% a week, 52 weeks in a row.","In other words, ..."]],
+ ['Resolution','해결',["So we decided to ...","What we did instead was ...","In the end, ..."]],
+ ['Lesson','교훈',["The lesson for me was simple.","What this taught us is that ...","Here's why that matters for us."]],
+ ['Close','마무리',["So here's my ask.","If you remember one thing, remember this.","Let's play the long game together."]],
+ ['Q&A','질문 받기',["That's a fair question.","Let me answer that in two parts.","I don't have the number in front of me, but I'll follow up by Friday."]]
+];
+
+const SCEN = [
+ {id:'chro',t:'CHRO 엘리베이터 피치',a:'고객사 CHRO, 엘리베이터 안 60초',g:'장기 영어 교육에 예산을 써야 하는 이유 하나를 남긴다',sec:60,fw:'hsla',
+  q:'You meet a CHRO in the elevator. In 60 seconds, explain why long-term English training creates more value than one-off workshops.',ch:['compounding','exponential curve','sticky and durable','additive to']},
+ {id:'qbr',t:'분기 리뷰(QBR) 오프닝',a:'고객사 인사팀장과 실무자, 회의 첫 90초',g:'숫자 하나와 학습자 이야기 하나로 분위기를 연다',sec:90,fw:'abt',
+  q:'Open a quarterly business review with one number and one learner story. Set up the rest of the meeting.',ch:['to put that in perspective','track record','make progress','takeaway']},
+ {id:'disc',t:'재계약 할인 요청 응대',a:'구매팀 담당자, 15% 추가 할인 요청',g:'관계를 지키면서 조건을 지킨다',sec:90,fw:'prep',
+  q:'The client\'s procurement team asks for an extra 15% discount at renewal. Respond in a way that protects both the relationship and the value.',ch:['long-term greedy','be shy on','imprint bad terms','figure out how to']},
+ {id:'kick',t:'팀 킥오프 연설',a:'우리 팀 전체, 연초 킥오프',g:'올해 왜 길게 보는지를 이야기로 납득시킨다',sec:120,fw:'hsla',
+  q:'Give a kickoff speech to your team: why this year we will play the infinite game with our clients.',ch:['play our own game','stay in the game','time arbitrage','one step at a time']},
+ {id:'bad',t:'대표에게 나쁜 소식 보고',a:'대표, 복도에서 1분',g:'숨기지 않고, 원인과 대책까지 1분 안에',sec:60,fw:'scr',
+  q:'A key enterprise client is likely to cut its budget by half next year. Brief your CEO in 60 seconds.',ch:['going through a tough patch','brace for impact','pull back','fill that gap']},
+ {id:'fail',t:'면접: 실패 경험',a:'글로벌 회사 면접관',g:'실패를 배움과 숫자로 마무리한다',sec:90,fw:'star',
+  q:'Interview question: "Tell me about a time you failed. What did you learn?"',ch:['frankly speaking','beat oneself up','get back on our feet','I\'ve come to realize']},
+ {id:'flat',t:'임원 보고: 평평해 보이는 계정',a:'경영진 주간 회의',g:'지금 숫자는 작아도 키워야 하는 계정임을 설득한다',sec:90,fw:'scr',
+  q:'Convince leadership to keep investing in an account whose numbers look flat today but are quietly compounding.',ch:['look flat','exponential curve','in a row','have conviction']},
+ {id:'net',t:'컨퍼런스 네트워킹 자기소개',a:'해외 HR 컨퍼런스, 처음 만난 사람',g:'내가 하는 일을 기억에 남는 한 장면으로',sec:60,fw:'hsla',
+  q:'Introduce yourself and what your team does to someone you just met at a global HR conference.',ch:['in the business of','human capital','by their side','what we do is']}
+];
+
+/* 비즈니스 스토리텔링에 바로 쓰는 표현(★ 실전) */
+const CORE = new Set([1,4,8,12,13,14,15,17,19,23,24,25,26,28,29,30,31,33,34,35,38,39,40,41,42,45,46,47,48,50,51,53,54,58,59,60,61,66,70,71,73,77,81,83,90,92,93,95,96,98,103,105,107,108,110,111,112]);
+
 /* ===================== STATE ===================== */
 const KEY='altos-en-v1';
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
-st.cards=st.cards||{}; st.done=st.done||{}; st.journal=st.journal||{}; st.mlog=st.mlog||{};
-st.rate=st.rate||0.9;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function fill(o){o.cards=o.cards||{};o.done=o.done||{};o.journal=o.journal||{};o.mlog=o.mlog||{};o.rate=o.rate||0.9;
+  o.stories=o.stories||[];o.act=o.act||{};o.drafts=o.drafts||{};o.ej=o.ej||{};o.goal=o.goal||5;if(o.recAudio===undefined)o.recAudio=!/Android/.test(navigator.userAgent);return o}
+fill(st);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('저장 공간이 부족합니다. 기록 탭에서 오래된 녹음 기록을 지워 주세요')}};
 const ymd=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
 const TODAY=ymd(new Date());
 if(!st.start){st.start=TODAY;save();}
@@ -521,69 +763,527 @@ const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);r
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 const curDay=()=>Math.max(1,Math.min(14,dayDiff(st.start,TODAY)+1));
 const epOfDay=d=>EPS.find(e=>e.days.includes(d));
+const unitOfDay=d=>{const e=epOfDay(d);return e?UNITS[e.n-1]:UNITS[6]};
+const mmdd=s=>s.slice(5).replace('-','/');
 
-/* Leitner: 0=다시(오늘), 1=애매, 2=알았음 → 상자 1~5, 간격 */
+function act(field,n){const a=st.act[TODAY]=st.act[TODAY]||{sec:0,cards:0};a[field]=(a[field]||0)+n;save()}
+function streak(){let n=0,d=TODAY;const has=x=>{const a=st.act[x];return a&&(a.sec>0||a.cards>0)};
+  if(!has(d))d=addDays(d,-1);while(has(d)){n++;d=addDays(d,-1)}return n}
+
+/* Leitner */
 const GAP=[0,1,2,4,7,14];
 function rate(key,r){
   const c=st.cards[key]||{b:0};
   if(r===0)c.b=1; else if(r===1)c.b=Math.max(1,Math.min(c.b||1,2)); else c.b=Math.min(5,(c.b||0)+1);
   c.due=addDays(TODAY, r===0?0:GAP[c.b]); c.seen=TODAY;
-  st.cards[key]=c; save();
+  st.cards[key]=c; act('cards',1);
 }
 const isDue=k=>st.cards[k]&&st.cards[k].due<=TODAY;
 const dueKeys=pre=>Object.keys(st.cards).filter(k=>k.startsWith(pre)&&isDue(k));
 const learned=pre=>Object.keys(st.cards).filter(k=>k.startsWith(pre)&&st.cards[k].b>=3).length;
+const seenToday=k=>st.cards[k]&&st.cards[k].seen===TODAY;
 
 /* ===================== HELPERS ===================== */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 const PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 const STOP='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>';
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const storyHtml=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<b>$1</b>');
+const plain=t=>t.replace(/\[\[|\]\]/g,'');
 
-/* TTS */
+/* ===================== TTS + DUET ===================== */
 let voices=[];
 function loadVoices(){
   if(!('speechSynthesis' in window))return;
   voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
   const sel=$('#voiceSel'); sel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join(''):'<option>영어 음성 없음</option>';
   let idx=voices.findIndex(v=>v.name===st.voice);
-  if(idx<0)idx=Math.max(0,voices.findIndex(v=>/en-US/i.test(v.lang)&&/(Samantha|Google|Natural|Aria|Jenny)/i.test(v.name)));
+  if(idx<0)idx=voices.findIndex(v=>/en-US/i.test(v.lang)&&/(Samantha|Google|Natural|Aria|Jenny)/i.test(v.name));
   if(idx<0)idx=0; sel.value=idx;
 }
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-let speakingBtn=null;
+let speakingBtn=null, duetStop=null;
+const sayText=t=>t.replace(/—/g,',').replace(/→/g,' ');   /* 글자 수를 유지해야 단어 위치가 맞습니다 */
+function utter(text){
+  const u=new SpeechSynthesisUtterance(sayText(text));
+  const v=voices[+$('#voiceSel').value]; if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+  u.rate=st.rate; return u;
+}
+function stopAll(){if('speechSynthesis' in window)speechSynthesis.cancel();resetBtn();if(duetStop){duetStop();duetStop=null}}
 function speak(text,btn){
   if(!('speechSynthesis' in window)){toast('이 브라우저는 읽어 주기를 지원하지 않습니다');return}
   const was=speakingBtn===btn&&speechSynthesis.speaking;
-  speechSynthesis.cancel(); resetBtn();
-  if(was)return;
-  const u=new SpeechSynthesisUtterance(text.replace(/—/g,', ').replace(/→/g,' to '));
-  const v=voices[+$('#voiceSel').value]; if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
-  u.rate=st.rate;
+  stopAll(); if(was)return;
+  const u=utter(text);
   if(btn){speakingBtn=btn;btn.classList.add('on');btn.innerHTML=STOP}
-  u.onend=u.onerror=resetBtn;
-  speechSynthesis.speak(u);
+  u.onend=u.onerror=resetBtn; speechSynthesis.speak(u);
 }
 function resetBtn(){if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.innerHTML=PLAY;speakingBtn=null}}
 const playBtn=(text,label='듣기')=>`<button class="play" data-say="${esc(text)}" aria-label="${label}">${PLAY}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say,b)}});
 
-/* Speech recognition */
+/* 듀엣: 읽어 주는 소리에 맞춰 단어에 불이 들어오고, 그 속도에 맞춰 같이 소리 내어 읽습니다 */
+function wordSpans(text){
+  let html='',i=0,pos=0;const offs=[];
+  text.split(/(\s+)/).forEach(tok=>{if(!tok)return;
+    if(/^\s+$/.test(tok)){html+=tok;pos+=tok.length;return}
+    offs.push(pos);html+=`<span class="w" data-w="${i++}">${esc(tok)}</span>`;pos+=tok.length});
+  return {html,offs};
+}
+function duet(el,text,btn,opts={}){
+  if(!('speechSynthesis' in window)){toast('이 브라우저는 읽어 주기를 지원하지 않습니다');return}
+  if(duetStop&&btn&&btn.dataset.live){stopAll();return}
+  stopAll();
+  const {html,offs}=wordSpans(text); el.innerHTML=html; const spans=[...el.querySelectorAll('.w')];
+  let cur=-1,gotBoundary=false,timer=null,ended=false;
+  const mark=k=>{if(k===cur)return;cur=k;spans.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('past',j<k)})};
+  const reps=opts.reps||1; let rep=0;
+  const restore=()=>{ended=true;clearTimeout(timer);spans.forEach(s=>s.classList.remove('on','past'));if(btn){btn.textContent=btn.dataset.label;delete btn.dataset.live}
+    if(opts.restoreHtml!=null)el.innerHTML=opts.restoreHtml};
+  if(btn){btn.dataset.label=btn.dataset.label||btn.textContent;btn.textContent='■ 멈추기';btn.dataset.live='1'}
+  const run=()=>{
+    cur=-1;gotBoundary=false;
+    const u=utter(text);
+    u.onboundary=e=>{if(e.name&&e.name!=='word')return;gotBoundary=true;let k=0;while(k+1<offs.length&&offs[k+1]<=e.charIndex)k++;mark(k)};
+    u.onstart=()=>{ /* 단어 위치 신호가 없는 음성은 길이로 추정해서 움직입니다 */
+      setTimeout(()=>{if(gotBoundary||ended)return;const words=text.split(/\s+/).filter(Boolean);
+        const per=60000/(150*st.rate);let t=0;const plan=words.map(w=>{const d=per*(0.55+Math.min(w.length,12)/12*0.9);const s=t;t+=d+(/[,.;:?!—]$/.test(w)?per*0.45:0);return s});
+        const t0=Date.now()-500;const tick=()=>{if(ended||gotBoundary)return;const el2=Date.now()-t0;let k=0;while(k+1<plan.length&&plan[k+1]<=el2)k++;mark(k);timer=setTimeout(tick,60)};tick()},500)};
+    u.onend=u.onerror=()=>{clearTimeout(timer);if(ended)return;rep++;if(rep<reps){setTimeout(run,700)}else{restore();duetStop=null;opts.onEnd&&opts.onEnd()}};
+    speechSynthesis.speak(u);
+  };
+  duetStop=restore; run();
+}
+
+/* ===================== MIC ===================== */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function listen(onText,onEnd){
-  if(!SR){toast('이 브라우저는 음성 인식을 지원하지 않습니다. 타이핑으로 해 주세요');return null}
+const isAndroid=/Android/.test(navigator.userAgent);
+function micHelp(kind){
+  const overlay=isAndroid?`<li><b>화면 위에 떠 있는 앱을 끄세요.</b> 메신저 말풍선, 화면 필터·블루라이트, 화면 녹화, 플로팅 버튼(화면 구석의 작은 아이콘)이 있으면 Chrome이 권한 창을 막습니다.</li>`:'';
+  const where=isAndroid?`주소창 왼쪽 아이콘 → <b>권한</b>(또는 사이트 설정) → <b>마이크 허용</b>. 홈 화면 앱이면 아이콘을 길게 눌러 <b>앱 정보 → 권한 → 마이크</b>`
+    :/iPhone|iPad/.test(navigator.userAgent)?`설정 앱 → <b>Safari → 마이크</b> → 허용(또는 주소창 <b>가가</b> → 웹사이트 설정 → 마이크)`:`주소창 왼쪽 자물쇠 → <b>마이크 허용</b>`;
+  return `<div class="micfix" role="alert"><b>${kind==='overlay'?'Chrome이 마이크 권한 창을 막았습니다':'마이크를 쓸 수 없습니다'}</b>
+    <ol>${overlay}<li>${where}</li><li>허용한 뒤 아래 버튼으로 다시 시도하세요. 한 번 허용하면 다음부터는 묻지 않습니다.</li></ol>
+    <div class="btnrow" style="margin-top:8px"><button class="btn sm" data-mic-retry>다시 시도</button><span class="small">마이크 없이도 받아쓰기 칸에 직접 써서 지표와 피드백을 받을 수 있습니다.</span></div></div>`;
+}
+async function micPermission(){
+  try{if(navigator.permissions){const p=await navigator.permissions.query({name:'microphone'});return p.state}}catch(e){}
+  return 'unknown';
+}
+async function ensureMic(){ /* 먼저 getUserMedia로 권한을 받아 두면 받아쓰기도 같은 권한을 씁니다 */
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return {ok:!!SR};
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});return {ok:true,stream:s}}
+  catch(e){return {ok:false,err:e&&e.name}}
+}
+function listen(onText,onEnd,onErr){
+  if(!SR)return null;
   const r=new SR(); r.lang='en-US'; r.interimResults=true; r.continuous=true;
-  let finalT='';
-  r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)finalT+=t+' ';else interim+=t}onText((finalT+interim).trim())};
-  r.onend=()=>onEnd&&onEnd(finalT.trim()); r.onerror=()=>{};
+  let finalT='',stopped=false,base='';
+  r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)finalT+=t+' ';else interim+=t}onText((base+finalT+interim).trim())};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){stopped=true;onErr&&onErr(e.error)}};
+  r.onend=()=>{ if(!stopped&&!r._halt){ /* 브라우저가 중간에 끊으면 이어서 듣기 */ base+=finalT;finalT='';try{r.start();return}catch(e){} } onEnd&&onEnd((base+finalT).trim())};
+  r.halt=()=>{r._halt=true;try{r.stop()}catch(e){}};
   try{r.start()}catch(e){return null}
   return r;
 }
 
-/* word compare */
-const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[—–-]/g,' ').replace(/[^a-z0-9%' ]+/g,' ').split(/\s+/).filter(Boolean);
+/* ===================== ANALYSIS ===================== */
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[—–-]/g,' ').replace(/[^a-z0-9%$' ]+/g,' ').split(/\s+/).filter(Boolean);
+const STOPW=new Set(['the','a','an','of','to','in','on','and','or','for','with','be','is','someone',"someone's","one's",'oneself','something','vs','it','that','this','as']);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function chunkRe(phrase){
+  const ws=norm(phrase.replace(/\(.*?\)/g,' ').replace(/[~\[\]]/g,' ')).filter(w=>!STOPW.has(w));
+  if(!ws.length)return null;
+  return new RegExp('(^| )'+ws.map(w=>w.length>3?reEsc(w.replace(/(e|y|s)$/,''))+"[a-z']{0,4}":reEsc(w)).join("(?: [^ ]+){0,2} ")+'(?= |$)');
+}
+const FILLERS=['um','uh','erm','er','ah','you know','i mean','kind of','sort of','basically','like i said'];
+function analyze(text,sec,chunks){
+  const ws=norm(text), n=ws.length, T=ws.join(' ');
+  const wpm=sec>=10&&n?Math.round(n/(sec/60)):null;
+  let fill=0; FILLERS.forEach(f=>{const m=(' '+T+' ').match(new RegExp(' '+reEsc(f)+'(?= )','g'));if(m)fill+=m.length});
+  const used=(chunks||[]).filter(c=>{const r=chunkRe(c);return r&&r.test(T)});
+  const deck=E.filter(e=>{const r=chunkRe(e.en);return r&&r.test(T)}).map(e=>e.en);
+  const ttr=n?Math.round(new Set(ws).size/n*100):0;
+  return {n,sec:Math.round(sec||0),wpm,fill,fpm:sec>=10?+(fill/(sec/60)).toFixed(1):null,used,deck,ttr};
+}
+function metricsHtml(m,chunks){
+  const tile=(lb,val,cls,sub)=>`<div class="mt ${cls||''}"><dt>${lb}</dt><dd>${val}${sub?`<small>${sub}</small>`:''}</dd></div>`;
+  const wcls=m.wpm==null?'':m.wpm>=110&&m.wpm<=165?'g':m.wpm>=90&&m.wpm<=185?'y':'r';
+  const fcls=m.fpm==null?'':m.fpm<=2?'g':m.fpm<=5?'y':'r';
+  const ucls=!chunks||!chunks.length?'':m.used.length>=Math.min(3,chunks.length)?'g':m.used.length>=1?'y':'r';
+  const tcls=m.n<40?'':m.ttr>=55?'g':m.ttr>=42?'y':'r';
+  return `<dl class="metrics">
+    ${tile('말한 시간',m.sec?fmt(m.sec):'—','')}
+    ${tile('단어',m.n,'')}
+    ${tile('속도',m.wpm??'—',wcls,'WPM')}
+    ${tile('군말',m.fpm??m.fill,fcls,m.fpm!=null?'/분':'회')}
+    ${chunks&&chunks.length?tile('목표 표현',m.used.length+'/'+chunks.length,ucls):''}
+    ${tile('어휘 다양성',m.n?m.ttr+'%':'—',tcls)}
+  </dl>
+  <p class="used">${m.used.length?`쓴 목표 표현: <b>${m.used.map(esc).join(', ')}</b>. `:''}${m.deck.length?`덱 표현 ${m.deck.length}개: ${m.deck.slice(0,8).map(esc).join(', ')}`:''}</p>
+  <p class="muted small" style="margin:4px 0 0">기준: 발표 속도 110~165 WPM, 군말 분당 2회 이하. 음성 인식은 um, uh를 지우는 경우가 많아 군말은 실제보다 적게 잡힙니다.</p>`;
+}
+
+/* Claude 피드백 프롬프트 */
+function claudePrompt(c,text,m,notes){
+  return `당신은 글로벌 기업 임원과 일하는 비즈니스 영어 스피킹 코치입니다. 학습자는 한국 B2B 교육 회사의 영업·고객성공 팀장이고, 목표는 고객사 임원 미팅, 팀 킥오프, 컨퍼런스에서 영어로 이야기를 설득력 있게 전하는 것입니다.
+
+[과제] ${c.title}
+[질문/상황] ${c.prompt}
+${c.fw?`[권장 구조] ${FW[c.fw].name} (${FW[c.fw].full})\n`:''}${c.chunks&&c.chunks.length?`[쓰려던 표현] ${c.chunks.join(', ')}\n`:''}${notes?`[말하기 전 메모]\n${notes}\n`:''}[측정값] ${m.sec?m.sec+'초, ':''}${m.n}단어${m.wpm?`, ${m.wpm} WPM`:''}, 군말 ${m.fill}회, 쓴 표현: ${m.used.join(', ')||'없음'}
+[내 답변: 음성 인식 받아쓰기라 오인식이 있을 수 있음]
+"""
+${text}
+"""
+
+아래 순서로, 설명은 한국어로 짧게, 예문은 영어로 답해 주세요.
+1. 한 줄 총평
+2. 점수(각 5점): 구조, 명확성, 비즈니스 어휘, 문법 정확도, 설득력. 점수마다 이유 한 줄
+3. 효과가 가장 큰 고칠 점 3개: 내 원문 → 고친 문장, 이유
+4. 같은 내용을 C1 수준으로 다시 쓴 버전. 내 사실은 바꾸지 말고, 길이는 비슷하게, 구조 단계를 [And]/[But]처럼 표시
+5. 다음 연습 때 쓸 표현 3개와 예문`;
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+async function openClaude(prompt){
+  const ok=await copyText(prompt);
+  const url='https://claude.ai/new?q='+encodeURIComponent(prompt);
+  window.open(url.length<7500?url:'https://claude.ai/new','_blank','noopener');
+  toast(ok?'프롬프트를 복사했습니다. 입력창이 비어 있으면 붙여 넣으세요':'Claude를 열었습니다. 프롬프트 복사 버튼을 눌러 붙여 넣으세요');
+}
+
+/* ===================== RECORDER ===================== */
+/* cfg: {kind,key,title,prompt,fw,chunks,keywords,target,unit,getNotes,onSave,script} */
+let activeRec=null;
+function mountRecorder(host,cfg){
+  const target=cfg.target||90;
+  host.innerHTML=`<div class="rec">
+    ${cfg.keywords&&cfg.keywords.length?`<p class="lbl" style="margin-top:0">키워드 (말하면 초록색, 눌러서 직접 표시)</p><div class="kws">${cfg.keywords.map((k,i)=>`<button class="kw" data-k="${i}">${esc(k)}</button>`).join('')}</div>`:''}
+    <div class="timer num" data-r="timer">0:00</div>
+    <div class="tgt">목표 ${fmt(target)}</div>
+    <div class="ring"><i data-r="bar"></i></div>
+    <div class="btnrow center"><button class="btn ink bigbtn" data-r="go">● 말하기 시작</button></div>
+    <div data-r="mic"></div>
+    <audio controls data-r="audio" hidden></audio>
+    <p class="lbl">받아쓰기 <span class="muted" style="font-weight:500">(오인식은 고쳐도 되고, 마이크 없이 직접 써도 됩니다)</span></p>
+    <textarea data-r="text" placeholder="말하기를 시작하면 여기에 받아 적힙니다" spellcheck="false" autocapitalize="sentences"></textarea>
+    <div data-r="metrics"></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn ink" data-r="save">저장</button>
+      <button class="btn" data-r="claude">Claude 피드백</button>
+      <button class="btn sm" data-r="copy">프롬프트 복사</button>
+    </div>
+  </div>`;
+  const q=s=>host.querySelector(`[data-r="${s}"]`);
+  const tEl=q('timer'),bar=q('bar'),go=q('go'),ta=q('text'),mEl=q('metrics'),au=q('audio'),micBox=q('mic');
+  let running=false,t0=0,sec=0,tick=null,rec=null,mr=null,stream=null,parts=[],saved=false;
+  const kwBtns=[...host.querySelectorAll('.kw')];
+  kwBtns.forEach(b=>b.onclick=()=>b.classList.toggle('hit'));
+  const markKw=txt=>{const T=norm(txt).join(' ');(cfg.keywords||[]).forEach((k,i)=>{const r=chunkRe(k);if(r&&r.test(T))kwBtns[i].classList.add('hit')})};
+  const refresh=()=>{const t=ta.value.trim();if(!t){mEl.innerHTML='';return}const m=analyze(t,sec,cfg.chunks);mEl.innerHTML=metricsHtml(m,cfg.chunks);markKw(t)};
+  ta.oninput=()=>{saved=false;refresh()};
+  const stop=()=>{
+    if(!running)return; running=false; clearInterval(tick); sec=(Date.now()-t0)/1000;
+    if(rec){rec.halt();rec=null}
+    if(mr&&mr.state!=='inactive'){try{mr.stop()}catch(e){}}
+    if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+    go.textContent='● 다시 말하기';go.classList.remove('live');activeRec=null;
+    setTimeout(refresh,400);
+  };
+  const fail=kind=>{micBox.innerHTML=micHelp(kind);const b=micBox.querySelector('[data-mic-retry]');if(b)b.onclick=()=>{micBox.innerHTML='';start()}};
+  const start=async()=>{
+    if(activeRec&&activeRec!==stop)activeRec();
+    stopAll(); micBox.innerHTML='';
+    const needAudio=st.recAudio&&window.MediaRecorder;
+    let gm={ok:true};
+    if(needAudio||!SR){gm=await ensureMic();if(!gm.ok){fail(gm.err==='NotAllowedError'||gm.err==='SecurityError'?'overlay':'none');return}}
+    if(gm.stream){ if(needAudio){stream=gm.stream;parts=[];try{mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+        mr.onstop=()=>{if(parts.length){au.src=URL.createObjectURL(new Blob(parts,{type:mr.mimeType||'audio/webm'}));au.hidden=false}};mr.start()}catch(e){mr=null}}
+      else gm.stream.getTracks().forEach(t=>t.stop()); }
+    const prev=ta.value.trim(); if(prev&&!confirm('지금 받아쓰기를 지우고 새로 말할까요?')){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}return}
+    ta.value=''; mEl.innerHTML=''; kwBtns.forEach(b=>b.classList.remove('hit')); saved=false;
+    running=true; t0=Date.now(); sec=0; go.textContent='■ 끝내기'; go.classList.add('live'); activeRec=stop;
+    tick=setInterval(()=>{sec=(Date.now()-t0)/1000;tEl.textContent=fmt(sec);tEl.classList.toggle('over',sec>target);bar.style.width=Math.min(100,sec/target*100)+'%'},250);
+    if(SR){rec=listen(t=>{ta.value=t;markKw(t)},null,err=>{rec=null;if(!mr){stop();fail('overlay')}else micBox.innerHTML=`<p class="muted small">받아쓰기가 막혀 녹음만 하고 있습니다. 끝낸 뒤 들어 보면서 받아쓰기 칸에 직접 써도 됩니다.</p>`});}
+    else micBox.innerHTML=`<p class="muted small">이 브라우저는 받아쓰기를 지원하지 않아 녹음만 합니다. 끝낸 뒤 받아쓰기 칸에 직접 쓰면 지표와 피드백을 받을 수 있습니다.</p>`;
+  };
+  go.onclick=()=>running?stop():start();
+  const ctx=()=>({title:cfg.title,prompt:cfg.prompt,fw:cfg.fw,chunks:cfg.chunks});
+  const notes=()=>cfg.getNotes?cfg.getNotes():'';
+  q('save').onclick=()=>{
+    const t=ta.value.trim(); if(!t){toast('받아쓰기가 비어 있습니다');return}
+    if(running)stop();
+    if(saved){toast('이미 저장했습니다');return}
+    const m=analyze(t,sec,cfg.chunks);
+    st.stories.unshift({id:Date.now(),kind:cfg.kind,key:cfg.key,unit:cfg.unit||null,title:cfg.title,prompt:cfg.prompt,fw:cfg.fw||null,chunks:cfg.chunks||[],date:TODAY,text:t,notes:notes(),m});
+    if(m.sec)act('sec',m.sec); else save();
+    saved=true; toast('저장했습니다. 기록 탭에서 다시 볼 수 있습니다'); cfg.onSave&&cfg.onSave();
+  };
+  q('claude').onclick=()=>{const t=ta.value.trim();if(!t){toast('먼저 말하거나 써 주세요');return}openClaude(claudePrompt(ctx(),t,analyze(t,sec,cfg.chunks),notes()))};
+  q('copy').onclick=async()=>{const t=ta.value.trim();if(!t){toast('먼저 말하거나 써 주세요');return}toast(await copyText(claudePrompt(ctx(),t,analyze(t,sec,cfg.chunks),notes()))?'프롬프트를 복사했습니다':'복사하지 못했습니다')};
+  return {stop};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.blurable.blur');if(b){b.classList.remove('blur')}});
+
+/* 말하기 전 메모(구조 틀) */
+function outlineHtml(key,fw){
+  const d=st.drafts[key]||[];
+  return `<div class="outline">${FW[fw].parts.map((p,i)=>`<label>${esc(p)}<input type="text" data-ol="${esc(key)}" data-i="${i}" value="${esc(d[i]||'')}" placeholder="키워드만, 한국어도 괜찮습니다"></label>`).join('')}</div>`;
+}
+function bindOutline(root){root.querySelectorAll('[data-ol]').forEach(inp=>inp.oninput=()=>{const k=inp.dataset.ol;(st.drafts[k]=st.drafts[k]||[])[+inp.dataset.i]=inp.value;save()})}
+const notesOf=(key,fw)=>{const d=st.drafts[key]||[];return FW[fw].parts.map((p,i)=>d[i]?`${p.split(':')[0]}: ${d[i]}`:'').filter(Boolean).join('\n')};
+
+/* ===================== TABS ===================== */
+let tab='today';
+const RENDER={};
+const view={today:{day:null},lab:{u:null,open:null},studio:{sel:null},sent:{filter:'today',mode:'duet',i:0,revealed:false,ans:''},expr:{filter:'today',dir:'en',i:0,flipped:false},kit:{sec:'fw'},prog:{}};
+function showTab(t,opts){
+  if(activeRec)activeRec();
+  tab=t; $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);
+  stopAll();
+  if(opts)Object.assign(view[t],opts);
+  RENDER[t]();
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+const toTop=()=>window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'});
+$$('.tab').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);toTop()});
+
+/* ===================== TODAY ===================== */
+const storiesOn=(kind,unit,date)=>st.stories.filter(s=>s.kind===kind&&(unit==null||s.unit===unit)&&(!date||s.date===date));
+function dayPlan(d){
+  const ep=epOfDay(d);
+  if(ep){
+    const u=UNITS[ep.n-1]; const first=d===ep.days[0]; const ex=exprForDay(d);
+    const exDone=()=>ex.filter(e=>seenToday('e'+e.id)).length>=ex.length;
+    return first?[
+      {id:'video',t:'영상 보기',d:`Ep ${ep.n} 구간, 자막 켜고 한 번`,min:8,go:['lab',{u:u.n,open:'watch'}]},
+      {id:'story',t:`스토리 듣고 듀엣으로 읽기`,d:`"${u.title}" 듣기 → 같이 소리 내어 읽기 2번`,min:5,go:['lab',{u:u.n,open:'story'}]},
+      {id:'shadow',t:`핵심 문장 ${ep.s.length}개 듀엣`,d:'소리에 맞춰 같이 읽고, 따라 말하기',min:6,go:['sent',{filter:'ep'+ep.n,mode:'duet',i:0}]},
+      {id:'qa',t:'이해 질문 2개에 영어로 답하기',d:'30초씩 말하고 저장',min:3,go:['lab',{u:u.n,open:'qa'}],auto:()=>storiesOn('qa',u.n,TODAY).length>0},
+      {id:'expr',t:`표현 카드 ${ex.length}개`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,min:4,go:['expr',{filter:'today',i:0,flipped:false}],auto:exDone}
+    ]:[
+      {id:'recall',t:`핵심 문장 ${ep.s.length}개 회상`,d:'한국어와 힌트만 보고 영어로',min:6,go:['sent',{filter:'ep'+ep.n,mode:'recall',i:0}],auto:()=>ep.s.every(i=>seenToday('s'+i))},
+      {id:'retell',t:'스토리맵 보고 90초 리텔링',d:'ABT 구조로 내 말로 다시 이야기하기',min:5,go:['lab',{u:u.n,open:'retell'}],auto:()=>storiesOn('retell',u.n,TODAY).length>0},
+      {id:'transfer',t:'내 일 이야기로 옮기기',d:'질문 하나 골라 메모 → 90초 말하기',min:8,go:['lab',{u:u.n,open:'transfer'}],auto:()=>storiesOn('transfer',u.n,TODAY).length>0},
+      {id:'improve',t:'Claude 피드백 → 개선본 다시 말하기',d:'개선본을 붙여 넣고 듀엣으로 읽은 뒤 한 번 더',min:6,go:['lab',{u:u.n,open:'improve'}],auto:()=>st.stories.some(s=>s.unit===u.n&&s.impDate===TODAY)},
+      {id:'expr',t:`표현 카드 ${ex.length}개`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,min:4,go:['expr',{filter:'today',i:0,flipped:false}],auto:exDone}
+    ];
+  }
+  if(d===13)return [
+    {id:'due',t:'복습 카드 비우기',d:'문장과 표현 중 오늘 다시 볼 것',min:8,go:['sent',{filter:'due',mode:'recall',i:0}],auto:()=>!dueKeys('s').length&&!dueKeys('e').length},
+    {id:'scen1',t:'스튜디오 시나리오 2개',d:'재계약 할인 요청, 대표에게 나쁜 소식',min:10,go:['studio',{sel:'disc'}],auto:()=>storiesOn('scenario',null,TODAY).length>=2},
+    {id:'mono',t:'모범 스피치 하나 듀엣 → 가리고 말하기',d:'스튜디오의 모범 스피치',min:6,go:['studio',{sel:'m1'}],auto:()=>storiesOn('mono',null,TODAY).length>0}
+  ];
+  return [
+    {id:'cap1',t:'캡스톤: 팀 킥오프 3분',d:'Hook–Story–Lesson–Ask, 알토스 사례 하나',min:12,go:['lab',{u:7,open:'transfer'}],auto:()=>storiesOn('transfer',7,TODAY).length>0},
+    {id:'cap2',t:'개선본으로 다시 말하기',d:'피드백 반영해 한 번 더 녹음',min:8,go:['lab',{u:7,open:'improve'}],auto:()=>st.stories.some(s=>s.unit===7&&s.impDate===TODAY)},
+    {id:'compare',t:'Day 2 리텔링과 비교하기',d:'기록 탭에서 속도, 군말, 표현 수 비교',min:4,go:['prog',{}]}
+  ];
+}
+RENDER.today=function(){
+  const cd=curDay(); const d=view.today.day||cd; const ep=epOfDay(d); const u=unitOfDay(d);
+  const done=st.done[d]||[]; const plan=dayPlan(d);
+  const isDone=t=>done.includes(t.id)||(d===cd&&t.auto&&t.auto());
+  const strip=Array.from({length:14},(_,i)=>{const n=i+1;const p=dayPlan(n);const dn=st.done[n]||[];const full=p.every(t=>dn.includes(t.id));
+    const e=epOfDay(n);return `<button class="dbox ${full?'done':''} ${n===cd?'today':''}" data-day="${n}" aria-pressed="${n===d}">${n}<small>${e?'U'+e.n:n===13?'복습':'캡스톤'}</small></button>`}).join('');
+  /* 자동 완료를 저장해서 날짜 칸 색에 반영 */
+  if(d===cd){let ch=false;plan.forEach(t=>{if(t.auto&&t.auto()&&!done.includes(t.id)){done.push(t.id);ch=true}});if(ch){st.done[d]=done;save()}}
+  const a=st.act[TODAY]||{sec:0,cards:0}; const goalS=st.goal*60; const pct=Math.min(100,Math.round(a.sec/goalS*100));
+  const totalMin=plan.reduce((s,t)=>s+t.min,0);
+  const head = ep ? `<div class="ephead"><span class="tag">DAY ${d} · UNIT ${ep.n} · ${d===ep.days[0]?'인풋':'아웃풋'}</span><h2 class="en">${esc(u.title)}</h2>
+      <p class="theme">${esc(ep.title)} · ${esc(u.kr)}</p><p class="sum">${esc(ep.theme)}</p></div>`
+    : `<div class="ephead"><span class="tag">DAY ${d} · ${d===13?'복습과 실전':'캡스톤'}</span><h2>${d===13?'틀린 카드와 실전 시나리오':'나의 무한 게임, 3분'}</h2>
+      <p class="theme">${d===13?'카드로 넣은 것을 실제 비즈니스 장면에서 꺼내는 날입니다.':'14일 동안 쌓은 문장과 구조로 내 이야기를 3분 동안 합니다.'}</p></div>`;
+  $('#p-today').innerHTML=`
+    <div class="hero">
+      <div class="stat"><dt>연속 학습</dt><dd class="num">${streak()}<span class="muted" style="font-size:13px"> 일</span></dd></div>
+      <div class="stat"><dt>오늘 말한 시간</dt><dd class="num">${fmt(a.sec)}<span class="muted" style="font-size:13px"> / ${st.goal}분</span></dd><div class="goalbar"><i style="width:${pct}%"></i></div></div>
+      <div class="stat"><dt>오늘 복습</dt><dd class="num">${dueKeys('s').length+dueKeys('e').length}<span class="muted" style="font-size:13px"> 장</span></dd></div>
+      <div class="stat"><dt>쌓인 이야기</dt><dd class="num">${st.stories.length}<span class="muted" style="font-size:13px"> 개</span></dd></div>
+    </div>
+    <p class="sub">${dayDiff(st.start,TODAY)>=14?'14일 과정을 마쳤습니다. 스튜디오 시나리오와 복습 카드로 계속 이어 가세요.':`오늘은 <b>Day ${cd}</b>. 날짜를 눌러 다른 날을 미리 보거나 밀린 날을 할 수 있습니다.`}</p>
+    <div class="daystrip">${strip}</div>
+    ${head}
+    <div class="loop"><span class="${ep&&d===ep.days[0]?'on':''}">듣기</span>→<span class="${ep&&d===ep.days[0]?'on':''}">따라 말하기</span>→<span class="${ep&&d!==ep.days[0]?'on':''}">다시 이야기하기</span>→<span class="${!ep||d!==ep.days[0]?'on':''}">내 이야기로</span>→<span class="${!ep||d!==ep.days[0]?'on':''}">피드백·재녹음</span></div>
+    <ul class="tasks">${plan.map(t=>{const on=isDone(t);return `<li class="task ${on?'done':''}">
+      <button class="chk" data-task="${t.id}" aria-pressed="${on}" aria-label="완료 표시">✓</button>
+      <div class="tb"><span class="tt">${esc(t.t)}</span><span class="td">${esc(t.d)}${t.auto?' · 하면 자동 체크':''}</span></div>
+      <span class="min">${t.min}분</span><button class="go" data-go="${t.id}">시작</button></li>`}).join('')}</ul>
+    <p class="muted small">오늘 예상 ${totalMin}분. 홀수 날은 넣는 날, 짝수 날은 꺼내는 날입니다.</p>`;
+  $$('.dbox').forEach(b=>b.onclick=()=>{view.today.day=+b.dataset.day;RENDER.today()});
+  $$('[data-task]').forEach(b=>b.onclick=()=>{const id=b.dataset.task;const arr=st.done[d]||[];
+    st.done[d]=arr.includes(id)?arr.filter(x=>x!==id):arr.concat(id);save();RENDER.today();
+    if(plan.every(t=>(st.done[d]||[]).includes(t.id)))toast(`Day ${d} 완료`)});
+  $$('[data-go]').forEach(b=>b.onclick=()=>{const t=plan.find(x=>x.id===b.dataset.go);
+    view.sent.dayCtx=d; view.expr.dayCtx=d; showTab(t.go[0],t.go[1]); toTop()});
+};
+
+/* ===================== STORY LAB ===================== */
+let labRecs=[];
+RENDER.lab=function(){
+  labRecs.forEach(r=>r.stop());labRecs=[];
+  const v=view.lab; if(!v.u)v.u=unitOfDay(curDay()).n;
+  const u=UNITS[v.u-1]; const ep=EPS[u.n-1];
+  const chips=UNITS.map(x=>`<button class="chip" data-u="${x.n}" aria-pressed="${x.n===u.n}">${x.capstone?'캡스톤':'Unit '+x.n}</button>`).join('');
+  const done=k=>{switch(k){case 'qa':return storiesOn('qa',u.n).length>0;case 'retell':return storiesOn('retell',u.n).length>0;
+    case 'transfer':return storiesOn('transfer',u.n).length>0;case 'improve':return st.stories.some(s=>s.unit===u.n&&s.improved);
+    case 'chunks':return ep&&ep.s.every(i=>st.cards['s'+i]);default:return false}};
+  const order=u.capstone?['transfer','improve']:['watch','story','qa','chunks','retell','transfer','improve'];
+  if(!v.open||!order.includes(v.open))v.open=order.find(k=>!done(k)&&k!=='watch'&&k!=='story')||order[0];
+  const stepH=(no,id,title,kind,body)=>`<div class="step ${v.open===id?'open':''}" id="step-${id}"><button class="sh" data-open="${id}" aria-expanded="${v.open===id}"><span class="no ${done(id)?'done':''}">${done(id)?'✓':no}</span><h3>${title}</h3><span class="kind ${kind==='in'?'in':'out'}">${kind==='in'?'INPUT':'OUTPUT'}</span><span class="chev">${v.open===id?'−':'+'}</span></button><div class="sb">${body}</div></div>`;
+  let html=`<h2>스토리 랩</h2><p class="sub">한 유닛 = 이야기 하나. 듣고 → 문장을 몸에 넣고 → 구조로 다시 말하고 → 내 일 이야기로 옮기고 → 피드백 받아 다시 말합니다.</p>
+    <div class="chips">${chips}</div>`;
+  if(!u.capstone){
+    const latest=st.stories.find(s=>s.unit===u.n&&(s.kind==='retell'||s.kind==='transfer'));
+    html+=`<div class="ephead"><span class="tag">UNIT ${u.n}</span><h2 class="en">${esc(u.title)}</h2><p class="theme">${esc(ep.title)} · ${esc(u.kr)}</p><p class="feat">${esc(ep.feat)}</p></div>`
+    +stepH(1,'watch','영상 보기','in',`<p class="muted small" style="margin:0">Ep ${ep.n} 구간을 찾아 자막을 켜고 봅니다. 두 번째는 자막을 끄고 봅니다.</p>
+        <div class="ytbox" id="yt"><button id="ytLoad">▶ 여기서 영상 열기</button></div>
+        <p class="small" style="margin:8px 0 0"><a href="${VIDEO}" target="_blank" rel="noopener">YouTube 앱에서 열기</a> · ${esc(ep.sum)}</p>`)
+    +stepH(2,'story','스토리 듣기 → 듀엣으로 같이 읽기','in',`<p class="muted small" style="margin:0">영상 내용을 비즈니스 영어 이야기 한 편으로 다시 썼습니다. 처음엔 듣기만, 다음엔 불이 들어오는 단어를 따라 같은 속도로 소리 내어 읽습니다.</p>
+        <div class="btnrow" style="margin-top:10px"><button class="btn" id="stListen">▶ 듣기</button><button class="btn ink" id="stDuet">듀엣 2회</button><button class="btn sm" id="stKr">한국어 요약</button></div>
+        <p class="story en" id="storyText">${storyHtml(u.story)}</p><p class="note" id="storyKr" hidden>${esc(ep.sum)}</p>`)
+    +stepH(3,'qa','이해 질문에 영어로 답하기','out',`<ol class="qs en">${u.qs.map((x,i)=>`<li>${esc(x)} ${playBtn(x)}</li>`).join('')}</ol>
+        <p class="muted small">질문 하나를 골라 30초 안에 말합니다. 첫 문장은 결론부터.</p>
+        <div class="chips" style="margin:6px 0 0">${u.qs.map((x,i)=>`<button class="chip" data-qa="${i}" aria-pressed="${(v.qa||0)===i}">Q${i+1}</button>`).join('')}</div><div id="qaRec"></div>`)
+    +stepH(4,'chunks',`핵심 문장 ${ep.s.length}개`,'in',`<div class="list">${ep.s.map(id=>{const s=S[id-1];return `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)"><p class="en" style="margin:0;flex:1;font-size:16px;color:var(--ink)">${esc(s.en)}</p>${playBtn(s.en)}</div>`}).join('')}</div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn" data-goto="duet">듀엣으로 연습</button><button class="btn" data-goto="recall">회상 테스트</button></div>`)
+    +stepH(5,'retell','스토리맵 보고 90초 리텔링','out',`<p class="muted small" style="margin:0">ABT 구조만 보고 내 말로 다시 이야기합니다. 모범 문장은 가려져 있고, 누르면 보입니다.</p>
+        <div class="abt" style="margin-top:10px">${['AND','BUT','THEREFORE'].map((lb,i)=>`<div class="ab"><div class="lb">${lb}</div><p class="en blurable blur">${esc(u.abt[i])}</p></div>`).join('')}
+        <div class="ab"><div class="lb">LESSON</div><p class="en blurable blur">${esc(u.lesson)}</p></div></div>
+        <div id="retellRec"></div>`)
+    +stepH(6,'transfer','내 일 이야기로 옮기기','out',`<p class="muted small" style="margin:0">같은 교훈을 우리 팀, 고객사 이야기로 바꿉니다. 메모는 키워드만, 말은 영어로.</p>
+        <div class="chips" style="margin:10px 0 6px">${u.tr.map((t,i)=>`<button class="chip" data-tr="${i}" aria-pressed="${(v.tr||0)===i}">질문 ${i+1}</button>`).join('')}</div>
+        <div id="trBody"></div>`)
+    +stepH(7,'improve','피드백 반영 → 개선본으로 다시 말하기','out',improveHtml(u.n,latest));
+  }else{
+    html+=`<div class="ephead"><span class="tag">CAPSTONE · DAY 14</span><h2 class="en">${esc(u.title)}</h2><p class="theme">${esc(u.kr)}</p>
+      <p class="sum">유닛 1~6의 이야기 하나를 비유로 골라, 내 팀과 고객사에 대한 메시지로 3분 동안 말합니다. 모범 스피치는 스튜디오에 있습니다.</p></div>`
+    +stepH(1,'transfer','캡스톤 스피치','out',`<div class="chips" style="margin:0 0 6px">${u.tr.map((t,i)=>`<button class="chip" data-tr="${i}" aria-pressed="${(v.tr||0)===i}">${i===0?'킥오프 3분':'CHRO 피치 60초'}</button>`).join('')}</div><div id="trBody"></div>`)
+    +stepH(2,'improve','피드백 반영 → 개선본으로 다시 말하기','out',improveHtml(u.n,st.stories.find(s=>s.unit===u.n)));
+  }
+  $('#p-lab').innerHTML=html;
+  $$('#p-lab [data-u]').forEach(b=>b.onclick=()=>{v.u=+b.dataset.u;v.open=null;RENDER.lab()});
+  $$('#p-lab [data-open]').forEach(b=>b.onclick=()=>{stopAll();const id=b.dataset.open;const was=v.open===id;
+    $$('#p-lab .step').forEach(x=>{const on=!was&&x.id==='step-'+id;x.classList.toggle('open',on);const h=x.querySelector('.sh');h.setAttribute('aria-expanded',on);h.querySelector('.chev').textContent=on?'−':'+'});
+    v.open=was?null:id; if(!was)setTimeout(()=>$('#step-'+id).scrollIntoView({behavior:'smooth',block:'start'}),30)});
+  if(!u.capstone){
+    $('#ytLoad').onclick=()=>{$('#yt').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/l1_OUVtv7e8?rel=0&playsinline=1" title="Altos Ventures documentary" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`};
+    const stEl=$('#storyText'); const orig=stEl.innerHTML;
+    $('#stListen').onclick=e=>{const b=e.currentTarget;duet(stEl,plain(u.story),b,{restoreHtml:orig})};
+    $('#stDuet').onclick=e=>{const b=e.currentTarget;duet(stEl,plain(u.story),b,{reps:2,restoreHtml:orig})};
+    $('#stKr').onclick=()=>{$('#storyKr').hidden=!$('#storyKr').hidden};
+    const qi=v.qa||0;
+    labRecs.push(mountRecorder($('#qaRec'),{kind:'qa',key:`u${u.n}q${qi}`,unit:u.n,title:`Unit ${u.n} 이해 질문`,prompt:u.qs[qi],target:30,chunks:[],keywords:[],onSave:()=>{}}));
+    $$('[data-qa]').forEach(b=>b.onclick=()=>{v.qa=+b.dataset.qa;v.open='qa';RENDER.lab()});
+    $$('[data-goto]').forEach(b=>b.onclick=()=>{showTab('sent',{filter:'ep'+u.n,mode:b.dataset.goto,i:0});toTop()});
+    labRecs.push(mountRecorder($('#retellRec'),{kind:'retell',key:'u'+u.n,unit:u.n,title:`Unit ${u.n} 리텔링: ${u.title}`,prompt:'Retell this story in your own words using the And–But–Therefore structure, and end with the lesson. Story summary: '+u.abt.join(' '),fw:'abt',target:90,keywords:u.kw,chunks:u.kw}));
+  }
+  bindTransfer(u);
+  bindImprove(u.n);
+  if(v.open){const el=$('#step-'+v.open);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+};
+function bindTransfer(u){
+  const v=view.lab; const i=v.tr||0; const t=u.tr[i]; const key=`u${u.n}t${i}`;
+  $('#trBody').innerHTML=`<p class="en" style="font-size:17.5px;color:var(--ink);margin:4px 0 0">${esc(t.q)} ${playBtn(t.q)}</p>
+    <p class="muted small" style="margin:2px 0 0">${esc(t.kr)}</p>
+    <p class="lbl">구조: ${esc(FW[t.fw].name)} <span class="muted" style="font-weight:500">${esc(FW[t.fw].kr)}</span></p>
+    ${outlineHtml(key,t.fw)}
+    <p class="lbl">이렇게 시작해 보세요</p><ul class="starters en">${t.st.map(s=>`<li>${playBtn(s)}<span>${esc(s)}</span></li>`).join('')}</ul>
+    <p class="lbl">넣을 표현</p><div class="hints">${t.ch.map(c=>`<span class="hint en">${esc(c)}</span>`).join('')}</div>
+    <div id="trRec"></div>`;
+  bindOutline($('#trBody'));
+  labRecs.push(mountRecorder($('#trRec'),{kind:'transfer',key,unit:u.n,title:`Unit ${u.n} ${u.capstone?'캡스톤':'옮기기'}`,prompt:t.q,fw:t.fw,chunks:t.ch,keywords:[],target:t.target||90,getNotes:()=>notesOf(key,t.fw)}));
+  $$('#p-lab [data-tr]').forEach(b=>b.onclick=()=>{v.tr=+b.dataset.tr;v.open='transfer';RENDER.lab()});
+}
+function improveHtml(unit,s){
+  if(!s)return `<div class="empty">5·6단계에서 저장한 이야기가 생기면 여기서 개선본을 만듭니다.<br><span class="small">저장 → Claude 피드백 → 4번 "C1 버전"을 복사해 붙여 넣기 → 듀엣으로 읽기 → 다시 녹음</span></div>`;
+  return `<p class="muted small" style="margin:0">가장 최근 이야기: <b>${esc(s.title)}</b> · ${mmdd(s.date)} · ${s.m.n}단어${s.m.wpm?` · ${s.m.wpm} WPM`:''}</p>
+    <details style="margin-top:6px"><summary class="small" style="cursor:pointer">내가 말한 원문 보기</summary><p class="en" style="white-space:pre-wrap;font-size:15.5px">${esc(s.text)}</p></details>
+    <p class="lbl">Claude가 준 개선본(4번)을 붙여 넣기</p>
+    <textarea id="impText" class="en" style="min-height:120px;font-size:16px" placeholder="[And] ... [But] ... [Therefore] ...">${esc(s.improved||'')}</textarea>
+    <div class="btnrow" style="margin-top:8px"><button class="btn ink" id="impSave" data-sid="${s.id}">개선본 저장</button><button class="btn" id="impClaude" data-sid="${s.id}">Claude 피드백 열기</button></div>
+    ${s.improved?`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><div class="btnrow"><button class="btn" id="impDuet">듀엣으로 읽기</button><span class="muted small">읽은 뒤 가리고 다시 녹음하세요.</span></div>
+      <p class="story en blurable" id="impRead" style="font-size:17px">${esc(s.improved.replace(/\[(And|But|Therefore|Situation|Complication|Resolution|Point|Reason|Example|Task|Action|Result|Hook|Story|Lesson|Ask)\]\s*/gi,''))}</p>
+      <button class="btn sm" id="impHide">가리기</button><div id="impRec"></div></div>`:''}`;
+}
+function bindImprove(unit){
+  const sv=$('#impSave'); if(!sv)return;
+  const s=st.stories.find(x=>x.id===+sv.dataset.sid);
+  sv.onclick=()=>{s.improved=$('#impText').value.trim();s.impDate=TODAY;save();toast('개선본을 저장했습니다');view.lab.open='improve';RENDER[tab]()};
+  $('#impClaude').onclick=()=>openClaude(claudePrompt({title:s.title,prompt:s.prompt,fw:s.fw,chunks:s.chunks},s.text,s.m,s.notes));
+  const rd=$('#impRead'); if(!rd)return;
+  const txt=rd.textContent; $('#impDuet').onclick=e=>duet(rd,txt,e.currentTarget,{restoreHtml:esc(txt)});
+  $('#impHide').onclick=()=>rd.classList.add('blur');
+  labRecs.push(mountRecorder($('#impRec'),{kind:s.kind,key:s.key,unit:s.unit,title:s.title+' (개선본 재녹음)',prompt:s.prompt,fw:s.fw,chunks:s.chunks,keywords:[],target:Math.max(60,s.m.sec||90)}));
+}
+
+/* ===================== STUDIO ===================== */
+RENDER.studio=function(){
+  labRecs.forEach(r=>r.stop());labRecs=[];
+  const v=view.studio; if(!v.sel)v.sel=SCEN[0].id;
+  const isM=/^m\d$/.test(v.sel); const isFree=v.sel==='free';
+  const sc=isM?null:SCEN.find(x=>x.id===v.sel); const mo=isM?MONO[+v.sel.slice(1)-1]:null;
+  let body='';
+  if(sc){
+    const key='sc-'+sc.id;
+    body=`<div class="card"><div class="meta"><span>시나리오 · ${fmt(sc.sec)}</span><span>${storiesOn('scenario').filter(s=>s.key===key).length}회</span></div>
+      <h3 style="font-size:19px">${esc(sc.t)}</h3>
+      <dl class="brief"><dt>청중</dt><dd>${esc(sc.a)}</dd><dt>목표</dt><dd>${esc(sc.g)}</dd><dt>구조</dt><dd>${esc(FW[sc.fw].name)} · ${esc(FW[sc.fw].kr)}</dd></dl>
+      <p class="en" style="font-size:17px;color:var(--ink);margin:10px 0 0">${esc(sc.q)} ${playBtn(sc.q)}</p>
+      <p class="lbl">메모</p>${outlineHtml(key,sc.fw)}
+      <p class="lbl">넣을 표현</p><div class="hints">${sc.ch.map(c=>`<span class="hint en">${esc(c)}</span>`).join('')}</div>
+      <div id="stRec"></div></div>`;
+  }else if(mo){
+    body=`<div class="card"><div class="meta"><span>모범 스피치 ${mo.id} · 1분</span><span>${storiesOn('mono').filter(s=>s.key==='m'+mo.id).length}회</span></div>
+      <h3 style="font-size:19px">${esc(mo.kr)}</h3><p class="muted small" style="margin:2px 0 0">${esc(mo.en)}</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn" id="moListen">▶ 듣기</button><button class="btn ink" id="moDuet">듀엣 2회</button><button class="btn sm" id="moHide">가리기</button></div>
+      <p class="story en" id="moText" style="font-size:17px">${esc(mo.s)}</p>
+      <p class="muted small">듀엣 2회 → 가리기 → 키워드만 보고 60초. 문장을 그대로 외우기보다 키워드 사이를 내 말로 잇습니다.</p>
+      <div id="stRec"></div></div>`;
+  }else{
+    const f=st.free||{t:'',fw:'abt'};
+    body=`<div class="card"><div class="meta"><span>자유 주제</span><span>${storiesOn('free').length}회</span></div>
+      <p class="lbl" style="margin-top:0">이번 주 실제로 할 말 (미팅, 보고, 발표)</p>
+      <input type="text" id="freeT" value="${esc(f.t)}" placeholder="예: 다음 주 고객사 QBR 오프닝, 신규 제안 미팅 자기소개">
+      <p class="lbl">구조</p><div class="chips" style="margin:0">${Object.keys(FW).map(k=>`<button class="chip" data-ffw="${k}" aria-pressed="${f.fw===k}">${FW[k].name}</button>`).join('')}</div>
+      <p class="lbl">메모</p>${outlineHtml('free',f.fw)}
+      <div id="stRec"></div></div>`;
+  }
+  $('#p-studio').innerHTML=`<h2>스피킹 스튜디오</h2><p class="sub">실제 비즈니스 장면을 말해 봅니다. 메모 → 말하기 → 지표 확인 → Claude 피드백 → 기록 탭에서 개선본으로 다시.</p>
+    <p class="lbl" style="margin-top:0">시나리오</p><div class="chips">${SCEN.map(x=>`<button class="chip" data-sel="${x.id}" aria-pressed="${v.sel===x.id}">${esc(x.t)}</button>`).join('')}</div>
+    <p class="lbl">모범 스피치</p><div class="chips">${MONO.map(x=>`<button class="chip" data-sel="m${x.id}" aria-pressed="${v.sel==='m'+x.id}">${x.id}. ${esc(x.en)}</button>`).join('')}<button class="chip" data-sel="free" aria-pressed="${isFree}">＋ 자유 주제</button></div>
+    ${body}`;
+  $$('#p-studio [data-sel]').forEach(b=>b.onclick=()=>{v.sel=b.dataset.sel;RENDER.studio()});
+  bindOutline($('#p-studio'));
+  if(sc){labRecs.push(mountRecorder($('#stRec'),{kind:'scenario',key:'sc-'+sc.id,title:'시나리오: '+sc.t,prompt:sc.q+' (Audience: '+sc.a+'. Goal: '+sc.g+')',fw:sc.fw,chunks:sc.ch,target:sc.sec,getNotes:()=>notesOf('sc-'+sc.id,sc.fw)}))}
+  else if(mo){
+    const el=$('#moText');const txt=mo.s;
+    $('#moListen').onclick=e=>duet(el,txt,e.currentTarget,{restoreHtml:esc(txt)});
+    $('#moDuet').onclick=e=>duet(el,txt,e.currentTarget,{reps:2,restoreHtml:esc(txt)});
+    $('#moHide').onclick=()=>{el.classList.add('blurable','blur')};
+    labRecs.push(mountRecorder($('#stRec'),{kind:'mono',key:'m'+mo.id,title:'모범 스피치: '+mo.kr,prompt:'Deliver a one-minute talk on "'+mo.en+'" in your own words, using the keywords.',chunks:mo.k,keywords:mo.k,target:60}));
+  }else{
+    const f=st.free=st.free||{t:'',fw:'abt'};
+    $('#freeT').oninput=e=>{f.t=e.target.value;save()};
+    $$('[data-ffw]').forEach(b=>b.onclick=()=>{f.fw=b.dataset.ffw;st.drafts.free=[];save();RENDER.studio()});
+    labRecs.push(mountRecorder($('#stRec'),{kind:'free',key:'free',title:'자유 주제: '+(f.t||'실전 연습'),get prompt(){return f.t||'Free business talk'},fw:f.fw,chunks:[],target:90,getNotes:()=>notesOf('free',f.fw)}));
+  }
+};
+
+/* ===================== SENTENCES ===================== */
+function sentList(){
+  const f=view.sent.filter;
+  if(f==='all')return S;
+  if(f==='due')return S.filter(s=>isDue('s'+s.id));
+  if(f==='today'){const ep=epOfDay(view.sent.dayCtx||curDay());return ep?ep.s.map(id=>S[id-1]):S;}
+  const n=+f.slice(2); return EPS[n-1].s.map(id=>S[id-1]);
+}
+const scoreCls=p=>p>=85?'g':p>=60?'y':'r';
 function compare(target,answer){
   const got=norm(answer); const pool={}; got.forEach(w=>pool[w]=(pool[w]||0)+1);
   let hit=0,tot=0;
@@ -595,162 +1295,82 @@ function compare(target,answer){
   }).join('');
   return {html,pct:tot?Math.round(hit/tot*100):0};
 }
-const scoreCls=p=>p>=85?'g':p>=60?'y':'r';
-
-/* ===================== TABS ===================== */
-let tab='today';
-function showTab(t,opts){
-  tab=t; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);
-  if('speechSynthesis' in window)speechSynthesis.cancel(); resetBtn();
-  if(opts)Object.assign(view[t]||{},opts);
-  RENDER[t]();
-  try{history.replaceState(null,'','#'+t)}catch(e){}
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
-const view={today:{day:null},sent:{filter:'today',mode:'shadow',i:0,revealed:false,ans:''},expr:{filter:'today',dir:'en',i:0,flipped:false},pat:{},mono:{id:null}};
-
-/* ===================== TODAY ===================== */
-function dayPlan(d){
-  const ep=epOfDay(d);
-  if(ep){
-    const first=d===ep.days[0];
-    const ex=exprForDay(d);
-    return first?[
-      {id:'video',t:'영상에서 Ep '+ep.n+' 구간 보기',d:'자막 켜고 한 번, 끄고 한 번',href:VIDEO},
-      {id:'shadow',t:`핵심 문장 ${ep.s.length}개 따라 말하기`,d:'듣기 → 멈추고 따라 말하기, 문장마다 3번',go:['sent',{filter:'ep'+ep.n,mode:'shadow',i:0}]},
-      {id:'expr',t:`오늘의 표현 ${ex.length}개 카드`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,go:['expr',{filter:'today',i:0,flipped:false}]},
-      {id:'meta',t:'비유 읽고 소리 내어 말하기',d:'비유 탭에서 이번 에피소드와 맞는 것',go:['meta']}
-    ]:[
-      {id:'recall',t:`핵심 문장 ${ep.s.length}개 회상 테스트`,d:'한국어와 힌트만 보고 영어로 말하거나 쓰기',go:['sent',{filter:'ep'+ep.n,mode:'recall',i:0}]},
-      {id:'pat',t:`패턴 ${ep.p.map(x=>'#'+x).join(', ')}로 내 문장 3개 쓰기`,d:'내 일, 우리 팀, 고객사 상황으로',go:['pat']},
-      {id:'mono',t:`1분 모놀로그 ${ep.m.map(x=>'#'+x).join(', ')}`,d:'스크립트 가리고 키워드만 보고 60초',go:['mono',{id:ep.m[ep.m.length-1]}]},
-      {id:'expr',t:`오늘의 표현 ${ex.length}개 카드`,d:`#${ex[0].id}~#${ex[ex.length-1].id}`,go:['expr',{filter:'today',i:0,flipped:false}]}
-    ];
-  }
-  if(d===13)return [
-    {id:'due',t:'복습 대상 카드 모두 비우기',d:'문장과 표현에서 오늘 다시 볼 카드',go:['sent',{filter:'due',mode:'recall',i:0}]},
-    {id:'recall',t:'40문장 전체 회상 테스트',d:'점수 60% 아래인 문장은 "다시"로',go:['sent',{filter:'all',mode:'recall',i:0}]},
-    {id:'expr',t:'표현 115개 영→한 훑기',d:'모르는 것만 "다시"',go:['expr',{filter:'all',dir:'en',i:0,flipped:false}]}
-  ];
-  return [
-    {id:'mono',t:'1분 모놀로그 5개 모두',d:'각 60초, 키워드 5개 중 4개 이상',go:['mono',{id:1}]},
-    {id:'pat',t:'패턴 8개로 내 문장 하나씩',d:'완주 기록으로 남습니다',go:['pat']},
-    {id:'expr',t:'표현 한→영 회상',d:'한국어 뜻을 보고 영어 표현 떠올리기',go:['expr',{filter:'all',dir:'kr',i:0,flipped:false}]}
-  ];
-}
-const RENDER={};
-RENDER.today=function(){
-  const cd=curDay(); const d=view.today.day||cd; const ep=epOfDay(d);
-  const done=st.done[d]||[]; const plan=dayPlan(d);
-  const strip=Array.from({length:14},(_,i)=>{const n=i+1;const p=dayPlan(n);const full=(st.done[n]||[]).length>=p.length;
-    const e=epOfDay(n);return `<button class="dbox ${full?'done':''} ${n===cd?'today':''}" data-day="${n}" aria-pressed="${n===d}">${n}<small>${e?'Ep'+e.n:'복습'}</small></button>`}).join('');
-  const dueS=dueKeys('s').length, dueE=dueKeys('e').length;
-  const head = ep ? `<div class="ephead"><span class="tag">DAY ${d} · EP ${ep.n} · ${d===ep.days[0]?'입력':'출력'}</span><h2>${esc(ep.title)}</h2>
-      <p class="theme">${esc(ep.theme)}</p><p class="feat">${esc(ep.feat)}</p><p class="sum">${esc(ep.sum)}</p></div>`
-    : `<div class="ephead"><span class="tag">DAY ${d} · ${d===13?'전체 복습':'완주'}</span><h2>${d===13?'40문장과 115표현 다시 보기':'모놀로그 5개로 마무리'}</h2>
-      <p class="theme">${d===13?'틀린 카드만 다시 돌리는 날입니다.':'14일 동안 쌓은 문장을 내 말로 1분씩 꺼내는 날입니다.'}</p></div>`;
-  $('#p-today').innerHTML=`
-    <p class="sub">${cd>=14&&dayDiff(st.start,TODAY)>=14?'14일 과정이 끝났습니다. 복습 카드는 계속 쌓입니다.':`오늘은 <b>Day ${cd}</b>입니다. 다른 날을 눌러 미리 보거나 밀린 날을 할 수 있습니다.`}</p>
-    <div class="daystrip">${strip}</div>
-    <dl class="stats">
-      <div class="stat"><dt>문장 익힘</dt><dd class="num">${learned('s')}<span class="muted" style="font-size:13px"> / 40</span></dd></div>
-      <div class="stat"><dt>표현 익힘</dt><dd class="num">${learned('e')}<span class="muted" style="font-size:13px"> / 115</span></dd></div>
-      <div class="stat"><dt>오늘 복습</dt><dd class="num">${dueS+dueE}<span class="muted" style="font-size:13px"> 장</span></dd></div>
-      <div class="stat"><dt>저널</dt><dd class="num">${Object.values(st.journal).reduce((a,b)=>a+b.length,0)}<span class="muted" style="font-size:13px"> 문장</span></dd></div>
-    </dl>
-    ${head}
-    <ul class="tasks">${plan.map(t=>{const on=done.includes(t.id);return `<li class="task ${on?'done':''}">
-      <button class="chk" data-task="${t.id}" aria-pressed="${on}" aria-label="완료 표시">✓</button>
-      <div class="tb"><span class="tt">${esc(t.t)}</span><span class="td">${esc(t.d)}</span></div>
-      ${t.href?`<a class="go" href="${t.href}" target="_blank" rel="noopener">열기</a>`:`<button class="go" data-go="${t.id}">시작</button>`}</li>`}).join('')}</ul>
-    ${(dueS+dueE)?`<div class="btnrow">${dueS?`<button class="btn" id="goDueS">문장 복습 ${dueS}장</button>`:''}${dueE?`<button class="btn" id="goDueE">표현 복습 ${dueE}장</button>`:''}</div>`:''}
-    <p class="muted" style="font-size:13px;margin-top:16px">짝수 날은 홀수 날 넣은 문장을 꺼내는 날입니다. 표현은 Day 1~12에 하루 10개씩 순서대로 나눴습니다.</p>`;
-  document.querySelectorAll('.dbox').forEach(b=>b.onclick=()=>{view.today.day=+b.dataset.day;RENDER.today()});
-  document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const id=b.dataset.task;const a=st.done[d]||[];
-    st.done[d]=a.includes(id)?a.filter(x=>x!==id):a.concat(id);save();RENDER.today();
-    if(st.done[d].length===plan.length)toast(`Day ${d} 완료`)});
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=plan.find(x=>x.id===b.dataset.go);
-    view.sent.dayCtx=d; view.expr.dayCtx=d; showTab(t.go[0],t.go[1]); window.scrollTo({top:$('nav.tabs').offsetTop})});
-  const gs=$('#goDueS'); if(gs)gs.onclick=()=>showTab('sent',{filter:'due',mode:'recall',i:0});
-  const ge=$('#goDueE'); if(ge)ge.onclick=()=>showTab('expr',{filter:'due',i:0,flipped:false});
-};
-
-/* ===================== SENTENCES ===================== */
-function sentList(){
-  const f=view.sent.filter;
-  if(f==='all')return S;
-  if(f==='due')return S.filter(s=>isDue('s'+s.id));
-  if(f==='today'){const ep=epOfDay(view.sent.dayCtx||curDay());return ep?ep.s.map(id=>S[id-1]):S;}
-  const n=+f.slice(2); return EPS[n-1].s.map(id=>S[id-1]);
-}
-let rec=null;
+let srec=null;
 RENDER.sent=function(){
+  if(srec){srec.halt();srec=null}
   const v=view.sent; const list=sentList(); if(v.i>=list.length)v.i=0;
-  const fchips=[['today','오늘'],['due','복습 '+dueKeys('s').length],['all','전체 40']].concat(EPS.map(e=>['ep'+e.n,'Ep'+e.n+'<span class="n">'+e.s.length+'</span>']));
+  const fchips=[['today','오늘'],['due','복습 '+dueKeys('s').length],['all','전체 40']].concat(EPS.map(e=>['ep'+e.n,'U'+e.n+'<span class="n">'+e.s.length+'</span>']));
   let body;
   if(!list.length){body=`<div class="empty">${v.filter==='due'?'오늘 복습할 문장이 없습니다.':'문장이 없습니다.'}</div>`}
   else{
     const s=list[v.i]; const c=st.cards['s'+s.id];
-    const box=c?`상자 ${c.b} · 다음 ${c.due<=TODAY?'오늘':c.due.slice(5).replace('-','/')}`:'처음';
-    if(v.mode==='shadow'){
-      body=`<div class="card">
-        <div class="meta"><span>#${s.id} · Ep ${s.ep}</span><span>${box}</span></div>
+    const box=c?`상자 ${c.b} · 다음 ${c.due<=TODAY?'오늘':mmdd(c.due)}`:'처음';
+    const hints=`<div class="hints">${s.hints.map(h=>`<span class="hint en">${esc(h)}</span>`).join('')}</div>`;
+    const rateRow=`<div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`;
+    if(v.mode==='duet'){
+      body=`<div class="card"><div class="meta"><span>#${s.id} · Unit ${s.ep}</span><span>${box}</span></div>
+        <p class="big en" id="duetText">${esc(s.en)}</p>
+        <p class="kr">${esc(s.kr)}</p>${hints}
+        <div class="btnrow" style="margin-top:14px"><button class="btn ink" id="duet1">듀엣 3회</button><button class="btn" id="duetSlow">천천히 1회</button>${playBtn(s.en)}</div>
+        <p class="muted small" style="margin:8px 0 0">불이 들어오는 단어에 맞춰 소리 내어 같이 읽습니다. 3회째는 화면을 보지 말고.</p>
+        <p class="note">${esc(s.note)}</p></div>`;
+    }else if(v.mode==='shadow'){
+      body=`<div class="card"><div class="meta"><span>#${s.id} · Unit ${s.ep}</span><span>${box}</span></div>
         <div style="display:flex;gap:12px;align-items:flex-start"><p class="big en" style="flex:1">${esc(s.en)}</p>${playBtn(s.en)}</div>
-        <p class="kr">${esc(s.kr)}</p>
-        <div class="hints">${s.hints.map(h=>`<span class="hint en">${esc(h)}</span>`).join('')}</div>
-        <p class="note">${esc(s.note)}</p>
+        <p class="kr">${esc(s.kr)}</p>${hints}<p class="note">${esc(s.note)}</p>
         <div class="btnrow" style="margin-top:14px"><button class="btn sm" id="shadowRec">${SR?'🎙 따라 말하고 확인':'🎙 음성 인식 미지원'}</button></div>
-        <div id="shadowOut"></div>
-      </div>`;
+        <div id="shadowOut"></div></div>`;
     }else{
-      body=`<div class="card">
-        <div class="meta"><span>#${s.id} · Ep ${s.ep}</span><span>${box}</span></div>
-        <p class="big" style="font-size:18px">${esc(s.kr)}</p>
-        <div class="hints">${s.hints.map(h=>`<span class="hint en">${esc(h)}</span>`).join('')}</div>
-        <div class="ansbox"><textarea id="ans" placeholder="영어로 써 보거나, 🎙로 말해 보세요" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(v.ans||'')}</textarea>
-          <div class="btnrow" style="margin-top:8px"><button class="btn ink" id="reveal">${v.revealed?'다시 비교':'정답 보기'}</button>${SR?`<button class="btn" id="recBtn">🎙 말하기</button>`:''}</div></div>
+      body=`<div class="card"><div class="meta"><span>#${s.id} · Unit ${s.ep}</span><span>${box}</span></div>
+        <p class="big" style="font-size:18px">${esc(s.kr)}</p>${hints}
+        <div class="ansbox"><textarea id="ans" placeholder="영어로 말하거나 써 보세요" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(v.ans||'')}</textarea>
+          <div class="btnrow" style="margin-top:8px"><button class="btn ink" id="reveal">${v.revealed?'다시 비교':'정답 보기'}</button>${SR?`<button class="btn" id="recBtn">🎙 말하기</button>`:''}</div><div id="sMic"></div></div>
         ${v.revealed?(()=>{const r=v.ans.trim()?compare(s.en,v.ans):null;return `
           <div style="display:flex;gap:12px;align-items:flex-start;margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
             <p class="diff en" style="flex:1;margin:0">${r?r.html:esc(s.en)}</p>${playBtn(s.en)}</div>
           ${r?`<span class="score ${scoreCls(r.pct)}">단어 일치 ${r.pct}%</span> <span class="muted" style="font-size:12.5px">밑줄은 빠졌거나 다른 단어</span>`:''}
-          <p class="note">${esc(s.note)}</p>
-          <div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`})():''}
+          <p class="note">${esc(s.note)}</p>${rateRow}`})():''}
       </div>`;
     }
   }
-  $('#p-sent').innerHTML=`<h2>핵심 문장 40</h2><p class="sub">따라 말하기로 소리와 리듬을 넣고, 회상으로 한국어만 보고 꺼냅니다.</p>
-    <div class="toolbar"><div class="seg" id="modeSeg"><button data-m="shadow" aria-pressed="${v.mode==='shadow'}">따라 말하기</button><button data-m="recall" aria-pressed="${v.mode==='recall'}">회상 테스트</button></div></div>
+  $('#p-sent').innerHTML=`<h2>핵심 문장 40</h2><p class="sub">듀엣으로 리듬을 넣고, 따라 말하기로 발음을 맞추고, 회상으로 한국어만 보고 꺼냅니다.</p>
+    <div class="toolbar"><div class="seg" id="modeSeg"><button data-m="duet" aria-pressed="${v.mode==='duet'}">듀엣</button><button data-m="shadow" aria-pressed="${v.mode==='shadow'}">따라 말하기</button><button data-m="recall" aria-pressed="${v.mode==='recall'}">회상</button></div></div>
     <div class="chips">${fchips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${v.filter===k}">${l}</button>`).join('')}</div>
     ${body}
     ${list.length?`<div class="cardnav"><button class="btn" id="prev" ${v.i===0?'disabled':''}>← 이전</button><span class="pos num">${v.i+1} / ${list.length}</span><button class="btn" id="next">${v.i===list.length-1?'처음으로':'다음 →'}</button></div>`:''}`;
-  const go=i=>{if(rec){rec.stop();rec=null}v.i=i;v.revealed=false;v.ans='';RENDER.sent()};
-  document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{v.mode=b.dataset.m;go(v.i)});
-  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
+  const go=i=>{stopAll();v.i=i;v.revealed=false;v.ans='';RENDER.sent()};
+  $$('#modeSeg button').forEach(b=>b.onclick=()=>{v.mode=b.dataset.m;go(v.i)});
+  $$('#p-sent [data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
   if(!list.length)return;
   $('#prev').onclick=()=>go(Math.max(0,v.i-1));
   $('#next').onclick=()=>go(v.i===list.length-1?0:v.i+1);
   const s=list[v.i];
-  if(v.mode==='shadow'){
-    const b=$('#shadowRec'); if(b&&SR)b.onclick=()=>{
-      if(rec){rec.stop();return}
-      b.textContent='■ 멈추기';
+  if(v.mode==='duet'){
+    const el=$('#duetText');
+    $('#duet1').onclick=e=>duet(el,s.en,e.currentTarget,{reps:3,restoreHtml:esc(s.en)});
+    $('#duetSlow').onclick=e=>{const r=st.rate;st.rate=Math.min(r,0.7);duet(el,s.en,e.currentTarget,{restoreHtml:esc(s.en)});st.rate=r};
+  }else if(v.mode==='shadow'){
+    const b=$('#shadowRec'); if(b&&SR)b.onclick=async()=>{
+      if(srec){srec.halt();return}
       const out=$('#shadowOut');
-      rec=listen(t=>{out.innerHTML=`<div class="transcript en">${esc(t)}</div>`},fin=>{rec=null;b.textContent='🎙 따라 말하고 확인';
-        if(fin){const r=compare(s.en,fin);out.innerHTML=`<div class="transcript en">${esc(fin)}</div><p class="diff en" style="font-size:16.5px">${r.html}</p><span class="score ${scoreCls(r.pct)}">단어 일치 ${r.pct}%</span>`}});
-      if(!rec)b.textContent='🎙 따라 말하고 확인';
+      b.textContent='■ 멈추기';
+      srec=listen(t=>{out.innerHTML=`<div class="transcript en">${esc(t)}</div>`},fin=>{srec=null;b.textContent='🎙 따라 말하고 확인';
+        if(fin){const r=compare(s.en,fin);out.innerHTML=`<div class="transcript en">${esc(fin)}</div><p class="diff en" style="font-size:16.5px">${r.html}</p><span class="score ${scoreCls(r.pct)}">단어 일치 ${r.pct}%</span>`}},
+        ()=>{srec=null;b.textContent='🎙 따라 말하고 확인';out.innerHTML=micHelp('overlay');const rb=out.querySelector('[data-mic-retry]');if(rb)rb.onclick=()=>{out.innerHTML='';b.click()}});
+      if(!srec)b.textContent='🎙 따라 말하고 확인';
     };
   }else{
     const ta=$('#ans'); ta.oninput=()=>v.ans=ta.value;
     ta.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#reveal').click()}};
-    $('#reveal').onclick=()=>{if(rec){rec.stop();rec=null}v.ans=ta.value;v.revealed=true;RENDER.sent()};
+    $('#reveal').onclick=()=>{if(srec){srec.halt();srec=null}v.ans=ta.value;v.revealed=true;RENDER.sent()};
     const rb=$('#recBtn'); if(rb)rb.onclick=()=>{
-      if(rec){rec.stop();return}
+      if(srec){srec.halt();return}
       rb.textContent='■ 멈추기'; const base=ta.value?ta.value+' ':'';
-      rec=listen(t=>{ta.value=base+t;v.ans=ta.value},()=>{rec=null;rb.textContent='🎙 말하기'});
-      if(!rec)rb.textContent='🎙 말하기';
+      srec=listen(t=>{ta.value=base+t;v.ans=ta.value},()=>{srec=null;rb.textContent='🎙 말하기'},
+        ()=>{srec=null;rb.textContent='🎙 말하기';const m=$('#sMic');m.innerHTML=micHelp('overlay');const r2=m.querySelector('[data-mic-retry]');if(r2)r2.onclick=()=>{m.innerHTML='';rb.click()}});
+      if(!srec)rb.textContent='🎙 말하기';
     };
-    document.querySelectorAll('.rate [data-r]').forEach(b=>b.onclick=()=>{
+    $$('#p-sent .rate [data-r]').forEach(b=>b.onclick=()=>{
       const r=+b.dataset.r; rate('s'+s.id,r);
       if(v.filter==='due'){const nl=sentList(); if(v.i>=nl.length)v.i=0; v.revealed=false;v.ans='';RENDER.sent();}
       else go(v.i===list.length-1?0:v.i+1);
@@ -763,42 +1383,48 @@ RENDER.sent=function(){
 function exprList(){
   const f=view.expr.filter;
   if(f==='all')return E;
+  if(f==='core')return E.filter(e=>CORE.has(e.id));
   if(f==='due')return E.filter(e=>isDue('e'+e.id));
-  if(f==='today'){const d=view.expr.dayCtx||curDay();const l=exprForDay(d);return l.length?l:E;}
+  if(f==='today'){const d=view.expr.dayCtx||curDay();const l=exprForDay(d);return l.length?l:E.filter(e=>CORE.has(e.id));}
   return E.filter(e=>e.cat===+f.slice(1));
 }
 RENDER.expr=function(){
   const v=view.expr; const list=exprList(); if(v.i>=list.length)v.i=0;
   const d=view.expr.dayCtx||curDay(); const td=exprForDay(d);
-  const chips=[['today',td.length?`Day ${d} (${td.length})`:'오늘'],['due','복습 '+dueKeys('e').length],['all','전체 115']].concat(CAT_KR.map((k,i)=>['c'+i,k]));
+  const chips=[['today',td.length?`Day ${d} (${td.length})`:'오늘'],['core','★ 실전 '+CORE.size],['due','복습 '+dueKeys('e').length],['all','전체 115']].concat(CAT_KR.map((k,i)=>['c'+i,k]));
   let body;
   if(!list.length)body=`<div class="empty">${v.filter==='due'?'오늘 복습할 표현이 없습니다.':'표현이 없습니다.'}</div>`;
   else{
-    const e=list[v.i]; const c=st.cards['e'+e.id];
+    const e=list[v.i]; const c=st.cards['e'+e.id]; const mine=st.ej[e.id]||[];
     const front=v.dir==='en'?`<p class="front en">${esc(e.en)}</p>`:`<p class="front">${esc(e.kr)}</p>`;
     const back=v.dir==='en'?`<div class="k">${esc(e.kr)}</div>`:`<div class="k en" style="font-size:21px">${esc(e.en)}</div>`;
     body=`<div class="card">
-      <div class="meta"><span>#${e.id} · ${CAT_KR[e.cat]}</span><span>${c?`상자 ${c.b}`:'처음'}</span></div>
+      <div class="meta"><span>#${e.id} · ${CAT_KR[e.cat]}${CORE.has(e.id)?' · <span class="star">★ 실전</span>':''}</span><span>${c?`상자 ${c.b}`:'처음'}</span></div>
       <div class="flip" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기">${front}
-        ${v.flipped?`<div class="back">${back}<p class="ex en">${esc(e.ex)}</p><div style="display:flex;justify-content:center;gap:8px;margin-top:10px">${playBtn(e.ex,'예문 듣기')}</div></div>`:`<p class="tapnote">눌러서 뒤집기 · 스페이스</p>`}
+        ${v.flipped?`<div class="back">${back}<p class="ex en">${esc(e.ex)}</p><div style="display:flex;justify-content:center;gap:8px;margin-top:10px">${playBtn(e.ex,'예문 듣기')}</div></div>`:`<p class="tapnote">뜻과 쓰임을 먼저 말해 본 뒤 눌러서 뒤집기 · 스페이스</p>`}
       </div>
-      ${v.flipped?`<div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`:''}
+      ${v.flipped?`<div class="ejin"><input type="text" id="ejIn" placeholder="이 표현으로 내 문장 하나 (우리 팀, 고객사 이야기)"><button class="btn" id="ejAdd">저장</button></div>
+        ${mine.length?`<ul class="entries">${mine.slice(0,3).map(x=>`<li><span class="t en">${esc(x.t)}<span class="dt">${mmdd(x.d)}</span></span>${playBtn(x.t)}</li>`).join('')}</ul>`:''}
+        <div class="rate"><button class="btn r0" data-r="0">다시<small>오늘 또</small></button><button class="btn r1" data-r="1">애매<small>내일</small></button><button class="btn r2" data-r="2">알았음<small>간격 늘리기</small></button></div>`:''}
     </div>`;
   }
-  $('#p-expr').innerHTML=`<h2>표현 115</h2><p class="sub">앞면을 보고 뜻과 쓰임을 먼저 말해 본 뒤 뒤집습니다. 예문은 들으며 따라 읽으세요.</p>
+  $('#p-expr').innerHTML=`<h2>표현 115</h2><p class="sub">★ 실전은 비즈니스 스토리텔링에 바로 쓰는 ${CORE.size}개입니다. 뒤집은 뒤 내 문장을 하나 만들면 오래 남습니다.</p>
     <div class="toolbar"><div class="seg" id="dirSeg"><button data-d="en" aria-pressed="${v.dir==='en'}">영 → 한</button><button data-d="kr" aria-pressed="${v.dir==='kr'}">한 → 영</button></div></div>
     <div class="chips">${chips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${v.filter===k}">${l}</button>`).join('')}</div>
     ${body}
     ${list.length?`<div class="cardnav"><button class="btn" id="eprev" ${v.i===0?'disabled':''}>← 이전</button><span class="pos num">${v.i+1} / ${list.length}</span><button class="btn" id="enext">${v.i===list.length-1?'처음으로':'다음 →'}</button></div>`:''}`;
   const go=i=>{v.i=i;v.flipped=false;RENDER.expr()};
-  document.querySelectorAll('#dirSeg button').forEach(b=>b.onclick=()=>{v.dir=b.dataset.d;go(v.i)});
-  document.querySelectorAll('#p-expr [data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
+  $$('#dirSeg button').forEach(b=>b.onclick=()=>{v.dir=b.dataset.d;go(v.i)});
+  $$('#p-expr [data-f]').forEach(b=>b.onclick=()=>{v.filter=b.dataset.f;go(0)});
   if(!list.length)return;
+  const e=list[v.i];
   $('#eprev').onclick=()=>go(Math.max(0,v.i-1));
   $('#enext').onclick=()=>go(v.i===list.length-1?0:v.i+1);
-  const fl=$('#flip'); fl.onclick=e=>{if(e.target.closest('[data-say]'))return;v.flipped=!v.flipped;RENDER.expr()};
-  document.querySelectorAll('#p-expr .rate [data-r]').forEach(b=>b.onclick=()=>{
-    const e=list[v.i]; rate('e'+e.id,+b.dataset.r);
+  $('#flip').onclick=ev=>{if(ev.target.closest('[data-say]'))return;v.flipped=!v.flipped;RENDER.expr()};
+  const ea=$('#ejAdd'); if(ea){const add=()=>{const t=$('#ejIn').value.trim();if(!t)return;(st.ej[e.id]=st.ej[e.id]||[]).unshift({t,d:TODAY});save();RENDER.expr();toast('저장했습니다')};
+    ea.onclick=add;$('#ejIn').onkeydown=k=>{if(k.key==='Enter'&&!k.isComposing){k.preventDefault();add()}}}
+  $$('#p-expr .rate [data-r]').forEach(b=>b.onclick=()=>{
+    rate('e'+e.id,+b.dataset.r);
     if(v.filter==='due'){v.flipped=false;RENDER.expr()} else go(v.i===list.length-1?0:v.i+1);
   });
 };
@@ -811,114 +1437,112 @@ document.addEventListener('keydown',e=>{
   if(tab==='sent'&&e.key==='ArrowLeft'){const b=$('#prev');b&&!b.disabled&&b.click()}
 });
 
-/* ===================== METAPHORS ===================== */
-RENDER.meta=function(){
-  $('#p-meta').innerHTML=`<h2>비유 10</h2><p class="sub">영상의 핵심 논리를 붙잡는 비유입니다. 영어 구절을 듣고, 한국어 설명을 보지 않고 무슨 뜻인지 영어로 한 문장 덧붙여 보세요.</p>
-    <div class="list">${META.map((m,i)=>`<div class="item"><div class="row1"><div style="flex:1"><span class="num-b">${i+1} · ${esc(m[1])}</span><h3>${esc(m[0])}</h3></div>${playBtn(m[2])}</div>
-      <p class="q en">${esc(m[2])}</p><p class="d">${esc(m[3])}</p></div>`).join('')}</div>`;
-};
-
-/* ===================== PATTERNS ===================== */
+/* ===================== TOOLKIT ===================== */
 const tmplHtml=t=>esc(t).replace(/\[([^\]]+)\]/g,'<span class="slot">[$1]</span>');
-RENDER.pat=function(){
-  const d=curDay(); const ep=epOfDay(d); const focus=ep?ep.p:[];
-  $('#p-pat').innerHTML=`<h2>패턴 저널 8</h2><p class="sub">틀을 그대로 두고 대괄호만 내 상황으로 바꿉니다. 회사, 팀, 고객사, 공부 이야기로 쓰면 오래 남습니다.</p>
-    <div class="list">${PAT.map(p=>{const ent=st.journal[p.id]||[];return `<div class="item" id="pat${p.id}" ${focus.includes(p.id)?'style="border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)"':''}>
+RENDER.kit=function(){
+  const v=view.kit;
+  const secs=[['fw','구조 5'],['sign','시그널 표현'],['pat','패턴 저널 8'],['meta','비유 10']];
+  let body='';
+  if(v.sec==='fw'){
+    body=`<div class="list">${Object.entries(FW).map(([k,f])=>`<div class="item"><div class="row1"><div><span class="num-b">${esc(f.full)}</span><h3>${esc(f.name)} <span class="muted" style="font-weight:500;font-size:14px">${esc(f.kr)}</span></h3></div></div>
+      <p class="d">언제: ${esc(f.when)}</p>
+      <p class="tmpl en" style="font-size:16.5px">${tmplHtml(f.tmpl)}</p>
+      <p class="lbl">예시 (알토스 이야기로)</p><div style="display:flex;gap:10px;align-items:flex-start"><p class="en" style="margin:0;flex:1;color:var(--ink-1)">${esc(f.ex)}</p>${playBtn(f.ex)}</div></div>`).join('')}</div>`;
+  }else if(v.sec==='sign'){
+    body=`<p class="muted small" style="margin-top:0">이야기의 흐름을 듣는 사람에게 알려 주는 문장입니다. 원어민 발표가 매끄럽게 들리는 이유의 절반이 여기 있습니다.</p>
+      <div class="signs">${SIGNS.map(g=>`<div class="item sg"><h3>${esc(g[0])} <span class="muted" style="font-weight:500">${esc(g[1])}</span></h3><ul>${g[2].map(x=>`<li>${playBtn(x)}<span class="en">${esc(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+  }else if(v.sec==='meta'){
+    body=`<div class="list">${META.map((m,i)=>`<div class="item"><div class="row1"><div style="flex:1"><span class="num-b">${i+1} · ${esc(m[1])}</span><h3>${esc(m[0])}</h3></div>${playBtn(m[2])}</div>
+      <p class="q en">${esc(m[2])}</p><p class="d">${esc(m[3])}</p></div>`).join('')}</div>`;
+  }else{
+    const ep=epOfDay(curDay()); const focus=ep?ep.p:[];
+    body=`<p class="muted small" style="margin-top:0">틀은 그대로 두고 대괄호만 내 상황으로 바꿉니다.</p><div class="list">${PAT.map(p=>{const ent=st.journal[p.id]||[];return `<div class="item" ${focus.includes(p.id)?'style="border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)"':''}>
       <div class="row1"><span class="num-b">PATTERN ${p.id}${focus.includes(p.id)?' · 오늘':''}</span><span class="muted" style="font-size:12.5px">${ent.length}문장</span></div>
       <p class="tmpl en">${tmplHtml(p.t)}</p>
       <p class="lbl">원문</p><div style="display:flex;gap:10px;align-items:flex-start"><p class="en" style="margin:0;flex:1;color:var(--ink-1)">${esc(p.o)}</p>${playBtn(p.o)}</div>
       <p class="lbl">예시</p><div style="display:flex;gap:10px;align-items:flex-start"><p class="en" style="margin:0;flex:1;color:var(--ink-1)">${esc(p.x)}</p>${playBtn(p.x)}</div>
       <p class="lbl">내 문장</p>
       <div style="display:flex;gap:8px"><input type="text" class="en" data-pin="${p.id}" placeholder="${esc(p.t)}" autocapitalize="sentences"><button class="btn ink" data-padd="${p.id}">저장</button></div>
-      ${ent.length?`<ul class="entries">${ent.map((x,j)=>`<li><span class="t en">${esc(x.t)}<span class="dt">${x.d.slice(5).replace('-','/')}</span></span>${playBtn(x.t)}<button class="x" data-pdel="${p.id}:${j}">삭제</button></li>`).join('')}</ul>`:''}
+      ${ent.length?`<ul class="entries">${ent.map((x,j)=>`<li><span class="t en">${esc(x.t)}<span class="dt">${mmdd(x.d)}</span></span>${playBtn(x.t)}<button class="x" data-pdel="${p.id}:${j}">삭제</button></li>`).join('')}</ul>`:''}
     </div>`}).join('')}</div>`;
-  const add=id=>{const inp=document.querySelector(`[data-pin="${id}"]`);const t=inp.value.trim();if(!t)return;
-    (st.journal[id]=st.journal[id]||[]).unshift({t,d:TODAY});save();RENDER.pat();
-    const n=document.querySelector(`[data-pin="${id}"]`);n&&n.focus();toast('저장했습니다')};
-  document.querySelectorAll('[data-padd]').forEach(b=>b.onclick=()=>add(b.dataset.padd));
-  document.querySelectorAll('[data-pin]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add(i.dataset.pin)}});
-  document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{
-    if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},2500);return}
-    const [id,j]=b.dataset.pdel.split(':');st.journal[id].splice(+j,1);save();RENDER.pat()});
+  }
+  $('#p-kit').innerHTML=`<h2>스토리텔링 툴킷</h2><p class="sub">이야기의 뼈대(구조), 이음새(시그널 표현), 내 문장 틀(패턴), 그림(비유)입니다.</p>
+    <div class="chips">${secs.map(([k,l])=>`<button class="chip" data-ks="${k}" aria-pressed="${v.sec===k}">${l}</button>`).join('')}</div>${body}`;
+  $$('[data-ks]').forEach(b=>b.onclick=()=>{v.sec=b.dataset.ks;RENDER.kit()});
+  if(v.sec==='pat'){
+    const add=id=>{const inp=document.querySelector(`[data-pin="${id}"]`);const t=inp.value.trim();if(!t)return;
+      (st.journal[id]=st.journal[id]||[]).unshift({t,d:TODAY});save();RENDER.kit();toast('저장했습니다')};
+    $$('[data-padd]').forEach(b=>b.onclick=()=>add(b.dataset.padd));
+    $$('[data-pin]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add(i.dataset.pin)}});
+    $$('[data-pdel]').forEach(b=>b.onclick=()=>{
+      if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},2500);return}
+      const [id,j]=b.dataset.pdel.split(':');st.journal[id].splice(+j,1);save();RENDER.kit()});
+  }
 };
 
-/* ===================== MONOLOGUE ===================== */
-let tmr=null, tStart=0, monoRec=null, monoText='';
-function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
-RENDER.mono=function(){
-  stopTimer(); if(monoRec){monoRec.stop();monoRec=null}
-  const v=view.mono; if(!v.id){const ep=epOfDay(curDay());v.id=ep?ep.m[0]:1}
-  const m=MONO[v.id-1]; const logs=st.mlog[m.id]||[]; monoText='';
-  $('#p-mono').innerHTML=`<h2>1분 모놀로그 5</h2><p class="sub">스크립트를 두세 번 듣고 따라 읽은 뒤, 가리고 키워드만 보며 60초 동안 말합니다. 똑같이 외울 필요는 없습니다.</p>
-    <div class="chips">${MONO.map(x=>`<button class="chip" data-mid="${x.id}" aria-pressed="${x.id===m.id}">${x.id}. ${esc(x.en)}</button>`).join('')}</div>
-    <div class="card">
-      <div class="meta"><span>MONOLOGUE ${m.id}</span><span>${logs.length?`${logs.length}회 · 최고 키워드 ${Math.max(...logs.map(l=>l.k))}/5`:'아직 기록 없음'}</span></div>
-      <h3 style="font-size:19px">${esc(m.kr)}</h3>
-      <div class="kws" id="kws">${m.k.map((k,i)=>`<button class="kw" data-kw="${i}">${esc(k)}</button>`).join('')}</div>
-      <div class="timer num" id="timer">1:00</div>
-      <div class="ring"><i id="ringbar"></i></div>
-      <div class="btnrow" style="justify-content:center">
-        <button class="btn ink" id="tStart">60초 시작</button>
-        <button class="btn" id="tStop" disabled>끝내고 기록</button>
-        ${playBtn(m.s,'스크립트 듣기')}
-      </div>
-      <p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 0">${SR?'시작하면 마이크로 받아 적고, 말한 키워드에 초록 불이 들어옵니다. 키워드를 직접 눌러도 됩니다.':'이 브라우저는 음성 인식이 없어서 말한 키워드를 직접 눌러 표시합니다.'}</p>
-      <div class="transcript en" id="mtrans" hidden></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
-        <span class="lbl" style="margin:0">스크립트</span><button class="btn sm" id="blurBtn">${v.show?'가리기':'보기'}</button></div>
-      <p class="script en ${v.show?'':'blur'}" id="script">${esc(m.s)}</p>
-      ${logs.length?`<p class="lbl" style="margin-top:16px">기록</p><ul class="log">${logs.slice(0,8).map(l=>`<li class="num">${l.d.slice(5).replace('-','/')} · ${l.sec}초 · 키워드 ${l.k}/5</li>`).join('')}</ul>`:''}
-    </div>`;
-  document.querySelectorAll('[data-mid]').forEach(b=>b.onclick=()=>{v.id=+b.dataset.mid;RENDER.mono()});
-  const scr=$('#script'); const toggle=()=>{v.show=!v.show;scr.classList.toggle('blur',!v.show);$('#blurBtn').textContent=v.show?'가리기':'보기'};
-  $('#blurBtn').onclick=toggle; scr.onclick=()=>{if(!v.show)toggle()};
-  document.querySelectorAll('.kw').forEach(b=>b.onclick=()=>b.classList.toggle('hit'));
-  const tEl=$('#timer'), bar=$('#ringbar'), bS=$('#tStart'), bE=$('#tStop'), tr=$('#mtrans');
-  const markKw=txt=>{const T=' '+norm(txt).join(' ')+' ';m.k.forEach((k,i)=>{const ws=norm(k);
-    const hit=ws.length&&ws.filter(w=>T.includes(' '+w+' ')).length>=Math.ceil(ws.length*0.75);
-    if(hit)document.querySelector(`[data-kw="${i}"]`).classList.add('hit')})};
-  const finish=()=>{
-    stopTimer(); if(monoRec){monoRec.stop();monoRec=null}
-    const sec=Math.min(999,Math.round((Date.now()-tStart)/1000));
-    const k=document.querySelectorAll('.kw.hit').length;
-    (st.mlog[m.id]=st.mlog[m.id]||[]).unshift({d:TODAY,sec,k});save();
-    bS.disabled=false;bS.textContent='다시 시작';bE.disabled=true;
-    if(!tr.hidden&&tr.textContent==='듣는 중…')tr.textContent='(받아 적은 말이 없습니다)';
-    const mt=document.querySelector('#p-mono .card .meta span:last-child');const L=st.mlog[m.id];if(mt)mt.textContent=`${L.length}회 · 최고 키워드 ${Math.max(...L.map(l=>l.k))}/5`;
-    toast(`${sec}초 · 키워드 ${k}/5 기록했습니다`);
-  };
-  bS.onclick=()=>{
-    if('speechSynthesis' in window)speechSynthesis.cancel(); resetBtn();
-    document.querySelectorAll('.kw').forEach(b=>b.classList.remove('hit'));
-    if(v.show)toggle();
-    tStart=Date.now(); bS.disabled=true; bE.disabled=false; tEl.classList.remove('over');
-    tmr=setInterval(()=>{const el=(Date.now()-tStart)/1000; const left=60-el;
-      const a=Math.abs(left); tEl.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0');
-      tEl.classList.toggle('over',left<0); bar.style.width=Math.min(100,el/60*100)+'%'},200);
-    if(SR){tr.hidden=false;tr.textContent='듣는 중…';
-      monoRec=listen(t=>{tr.textContent=t;markKw(t)},()=>{ if(tmr&&monoRec){ /* 브라우저가 중간에 끊으면 다시 */ try{monoRec=listen(t=>{tr.textContent=t;markKw(t)},null)}catch(e){} } });}
-  };
-  bE.onclick=finish;
+/* ===================== PROGRESS ===================== */
+const KIND_KR={qa:'이해 질문',retell:'리텔링',transfer:'옮기기',scenario:'시나리오',mono:'모범 스피치',free:'자유 주제'};
+RENDER.prog=function(){
+  labRecs.forEach(r=>r.stop());labRecs=[];
+  const v=view.prog; const f=v.f||'all';
+  const totSec=Object.values(st.act).reduce((s,a)=>s+(a.sec||0),0);
+  const days=Array.from({length:14},(_,i)=>addDays(TODAY,i-13));
+  const list=st.stories.filter(s=>f==='all'||s.kind===f);
+  const withM=st.stories.filter(s=>s.m&&s.m.wpm).slice(0,10);
+  const legacy=Object.values(st.mlog).reduce((s,a)=>s+a.length,0);
+  $('#p-prog').innerHTML=`<h2>기록</h2><p class="sub">말한 양이 실력입니다. 날마다 말한 분, 이야기별 속도와 군말, 개선본을 모아 봅니다.</p>
+    <dl class="stats">
+      <div class="stat"><dt>연속 학습</dt><dd class="num">${streak()}일</dd></div>
+      <div class="stat"><dt>총 말한 시간</dt><dd class="num">${Math.round(totSec/60)}분</dd></div>
+      <div class="stat"><dt>이야기</dt><dd class="num">${st.stories.length}개</dd></div>
+      <div class="stat"><dt>개선본</dt><dd class="num">${st.stories.filter(s=>s.improved).length}개</dd></div>
+      <div class="stat"><dt>익힌 문장·표현</dt><dd class="num">${learned('s')}·${learned('e')}</dd></div>
+    </dl>
+    <p class="lbl" style="margin-top:0">최근 14일 말한 분</p>
+    <div class="cal">${days.map(d=>{const a=st.act[d];const m=a?Math.round((a.sec||0)/60):0;const has=a&&(a.sec>0||a.cards>0);return `<div class="${has?'has':''} ${d===TODAY?'now':''}"><b>${a&&a.sec?m:has?'·':'–'}</b>${+d.slice(8)}</div>`}).join('')}</div>
+    ${withM.length?`<p class="lbl">말하기 지표 (최근 10개)</p><table class="tbl"><thead><tr><th>날짜</th><th>이야기</th><th class="num">WPM</th><th class="num">군말/분</th><th class="num">표현</th></tr></thead><tbody>
+      ${withM.map(s=>`<tr><td class="num">${mmdd(s.date)}</td><td>${esc(KIND_KR[s.kind]||'')} · ${esc(s.title.replace(/^.*?: /,''))}</td><td class="num">${s.m.wpm}</td><td class="num">${s.m.fpm??'—'}</td><td class="num">${s.m.used.length}/${(s.chunks||[]).length}</td></tr>`).join('')}</tbody></table>`:''}
+    <p class="lbl" style="margin-top:20px">이야기 보관함</p>
+    <div class="chips">${[['all','전체']].concat(Object.entries(KIND_KR)).map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+    ${list.length?`<div class="list">${list.slice(0,40).map(s=>`<details class="lib"><summary><span class="lt">${esc(s.title)}</span><span class="lm num">${mmdd(s.date)} · ${s.m.sec?fmt(s.m.sec)+' · ':''}${s.m.n}단어${s.improved?' · 개선본 ✓':''}</span></summary>
+      <p class="tx en">${esc(s.text)}</p>${metricsHtml(s.m,s.chunks)}
+      ${s.improved?`<p class="lbl">개선본</p><p class="tx en">${esc(s.improved)}</p>`:''}
+      <div class="btnrow" style="margin-top:10px"><button class="btn sm" data-fb="${s.id}">Claude 피드백</button>${s.unit?`<button class="btn sm" data-imp="${s.id}">개선본 작업</button>`:''}${s.improved?playBtn(s.improved,'개선본 듣기'):''}<button class="x" data-del="${s.id}">삭제</button></div></details>`).join('')}</div>`
+      :`<div class="empty">아직 저장한 이야기가 없습니다. 스토리 랩이나 스튜디오에서 말하고 저장하면 여기에 쌓입니다.</div>`}
+    ${legacy?`<p class="muted small" style="margin-top:14px">이전 버전 모놀로그 기록 ${legacy}회는 그대로 보관되어 있습니다.</p>`:''}`;
+  $$('[data-pf]').forEach(b=>b.onclick=()=>{v.f=b.dataset.pf;RENDER.prog()});
+  $$('[data-fb]').forEach(b=>b.onclick=()=>{const s=st.stories.find(x=>x.id===+b.dataset.fb);openClaude(claudePrompt({title:s.title,prompt:s.prompt,fw:s.fw,chunks:s.chunks},s.text,s.m,s.notes))});
+  $$('[data-imp]').forEach(b=>b.onclick=()=>{const s=st.stories.find(x=>x.id===+b.dataset.imp);
+    const i=st.stories.indexOf(s); st.stories.splice(i,1); st.stories.unshift(s); save(); /* 개선본 단계는 가장 최근 이야기를 엽니다 */
+    showTab('lab',{u:s.unit,open:'improve'});toTop()});
+  $$('[data-del]').forEach(b=>b.onclick=()=>{
+    if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},2500);return}
+    st.stories=st.stories.filter(x=>x.id!==+b.dataset.del);save();RENDER.prog()});
 };
 
 /* ===================== SETTINGS ===================== */
 const sd=$('#startDate'); sd.value=st.start;
 sd.onchange=()=>{if(sd.value){st.start=sd.value;save();view.today.day=null;RENDER[tab]();toast('시작일을 바꿨습니다')}};
-document.querySelectorAll('#rateSeg button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.r===st.rate);
-  b.onclick=()=>{st.rate=+b.dataset.r;save();document.querySelectorAll('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+$('#goalMin').value=String(st.goal); $('#goalMin').onchange=e=>{st.goal=+e.target.value;save();if(tab==='today')RENDER.today()};
+$$('#rateSeg button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.r===st.rate);
+  b.onclick=()=>{st.rate=+b.dataset.r;save();$$('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+$$('#recSeg button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.v==='1')===!!st.recAudio);
+  b.onclick=()=>{st.recAudio=b.dataset.v==='1';save();$$('#recSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
 $('#voiceSel').onchange=e=>{const v=voices[+e.target.value];if(v){st.voice=v.name;save()}};
+async function showMic(){const s=await micPermission();$('#micState').textContent={granted:'허용됨',denied:'차단됨: 사이트 설정에서 허용해 주세요',prompt:'아직 묻지 않음'}[s]||''}
+showMic();
+$('#micTest').onclick=async()=>{const r=await ensureMic();if(r.stream)r.stream.getTracks().forEach(t=>t.stop());
+  if(r.ok)toast('마이크를 쓸 수 있습니다');else{const box=document.createElement('div');box.innerHTML=micHelp('overlay');$('#micTest').closest('.rowi').after(box);
+    const b=box.querySelector('[data-mic-retry]');b.onclick=()=>{box.remove();$('#micTest').click()}}
+  showMic()};
 $('#expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));
   a.download='altos-english-'+TODAY.replace(/-/g,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#impBtn').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=='object'||!o.start)throw 0;
-  st=Object.assign({cards:{},done:{},journal:{},mlog:{},rate:0.9},o);save();sd.value=st.start;RENDER[tab]();toast('불러왔습니다')}catch(_){toast('파일 형식이 맞지 않습니다')}})};
+  st=fill(o);save();sd.value=st.start;RENDER[tab]();toast('불러왔습니다')}catch(_){toast('파일 형식이 맞지 않습니다')}})};
 let resetArm=false;
 $('#resetBtn').onclick=e=>{const b=e.currentTarget;if(!resetArm){resetArm=true;b.textContent='정말 지울까요? 한 번 더';setTimeout(()=>{resetArm=false;b.textContent='전체 초기화'},3000);return}
   localStorage.removeItem(KEY);location.reload()};
-
-/* 홈 화면 앱: 오프라인 캐시 */
-if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))
-  navigator.serviceWorker.register('altos-sw.js',{scope:'./altos'}).catch(()=>{});
 /* 홈 화면 설치 안내 */
 (function(){
   const box=$('#install'), msg=$('#installMsg'), act=$('#installAct');
@@ -957,7 +1581,8 @@ if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostnam
 })();
 /* init */
 const h=location.hash.slice(1);
-showTab(RENDER[h]?h:'today');
+const OLD={meta:['kit',{sec:'meta'}],pat:['kit',{sec:'pat'}],mono:['studio',{sel:'m1'}]};
+if(OLD[h])showTab(OLD[h][0],OLD[h][1]);else showTab(RENDER[h]?h:'today');
 </script>
 </body>
 </html>

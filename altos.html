@@ -186,6 +186,13 @@ body.playing main,body.playing #main{padding-bottom:380px}
 .li-vw{font-size:13px;color:var(--ink2);margin-top:4px;min-height:1.4em}.li-vw b{font-family:var(--en);color:var(--acc)}
 .qe{font:500 21px/1.6 var(--en);margin:4px 0}.bk{color:var(--acc);font-weight:600}.qm{margin:4px 0;font-size:15px}.qm b{font-family:var(--en);font-size:17px}.tipx{font-size:13px;color:var(--ink3);margin:0}
 .ll+.gh{margin-top:18px}.ll i{font-style:normal;font-weight:800}
+.smt{margin-top:16px}.ll button.dn i{background:var(--ok)}.ll button.dn b{color:var(--ink3)}
+.bub{border-radius:18px;padding:14px 16px;margin:12px 0;background:var(--tint)}.bub.me{background:#fff;border:1px solid var(--line)}
+.bub small{font-weight:700;color:var(--ink3);font-size:12.5px}.qk{margin:4px 0 10px;font-size:15px;color:var(--ink2)}.bub .qe{margin:6px 0 2px;font-size:19px;line-height:1.5}
+.bub .vl .ic{position:static;height:40px}
+.wr textarea,.wr input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;color:var(--ink);background:#fff;box-sizing:border-box}
+.wr .row{margin-top:10px;flex-wrap:wrap}.del{margin:-4px 0 14px;color:var(--ink3)}
+a.btn{text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
@@ -1190,6 +1197,69 @@ VOC.push(
  ['a_fworth','It\'s not going to be easy, but it\'s worth pursuing','It\'s not going to be easy, but it\'s worth','쉽지 않겠지만 해 볼 가치가 있다','어려운 제안을 설득하며 마무리할 때','{It\'s not going to be easy, but it\'s worth} trying.','쉽지는 않겠지만 해 볼 가치가 있어요.'],
 ]});
 const VITEMS=VOC.flatMap((g,gi)=>g.items.map(v=>({id:'v.'+v[0],en:v[1],re:v[2],kr:v[3],tip:v[4],vex:v[5].replace(/[{}]/g,''),vbl:v[5],vkr:v[6],say:v[1]+'. '+v[5].replace(/[{}]/g,''),sec:'vocab',g:gi,alt:!!g.alt,skr:v[7]||''})));
+/* ============ 실전: 상대가 묻고 내가 답한다 ============
+   turns: [상대 영어, 상대 한국어, 할 말(힌트), 짧은 답, 뜻, 한 단계 위, 뜻]
+   회사 조건과 숫자는 서비스 소개 대본에 이미 있는 것만 쓴다 */
+const SIMS=[
+{id:'first',t:'첫 미팅',who:'해외 본사 L&D 담당자',en:'First client meeting',goal:'신뢰를 얻고 상대의 상황을 먼저 듣기',turns:[
+ ["Thanks for joining. Could you tell me a little about yourself?","참석해 주셔서 감사해요. 간단히 소개해 주시겠어요?","이름, 하는 일, 그리고 상대에게 넘기기","I'm Jinyoung. I lead the corporate learning team at Ringle.","진영입니다. 링글에서 기업교육팀을 맡고 있어요.","I'm Jinyoung. I lead corporate learning at Ringle, and I've been there since I was an intern. How about you? How long have you been in this role?","진영입니다. 링글에서 기업교육을 맡고 있고, 인턴 때부터 있었어요. 담당자님은 이 일을 하신 지 얼마나 되셨어요?"],
+ ["So, what exactly does Ringle do?","그런데 링글은 정확히 무슨 일을 하나요?","1:1 영어 수업, 실제 업무 주제","We do one-on-one English lessons for working professionals.","직장인을 위한 1:1 영어 수업을 합니다.","We run one-on-one English lessons built around people's real work, so it shows up in their next meeting, not just on a test.","실제 업무를 중심으로 1:1 영어 수업을 해요. 그래서 시험이 아니라 다음 회의에서 효과가 보입니다."],
+ ["We already have an online course, to be honest.","솔직히 저희는 이미 온라인 강의가 있어요.","반박하지 말고 잘되는 점과 아쉬운 점 묻기","That's good to hear. What's working well with it?","다행이네요. 어떤 점이 잘되고 있나요?","That makes sense, and we're not asking you to replace it. What's working well, and where do you still see gaps?","그러시군요. 바꾸시라는 말씀은 아니에요. 잘되는 점은 무엇이고, 아직 아쉬운 점은 어디인가요?"],
+ ["Well, people sign up, but most of them don't finish.","음, 신청은 하는데 대부분 끝까지 안 해요.","공감하고, 어디서 그만두는지 묻기","I hear that a lot. When do they usually stop?","그런 말씀 많이 들어요. 보통 언제 그만두나요?","I hear that a lot. Do you have a sense of where they drop off? That usually tells us what to fix first.","그런 말씀 많이 들어요. 어디서 이탈하는지 짐작 가시는 데가 있나요? 거기에 먼저 고칠 점이 보이거든요."],
+ ["Probably after the first month. They get busy.","아마 첫 달이 지나고요. 바빠지거든요.","들은 내용을 정리하고 맞는지 확인하기","So the first month is the key. Did I get that right?","그러면 첫 달이 핵심이네요. 제가 맞게 이해했나요?","So interest isn't the problem. It's keeping the habit once work gets busy. Is that fair to say?","그러면 관심이 문제가 아니라, 바빠져도 습관을 유지하는 게 문제네요. 그렇게 봐도 될까요?"],
+ ["Yes, exactly. So what would you suggest?","네, 맞아요. 그러면 어떤 제안을 하시겠어요?","작게 시작하고 다음 단계 잡기","Let's start small and review it together after three months.","작게 시작하고 석 달 뒤에 함께 점검해 보죠.","I'd suggest we start with a small group and review at the three-month mark. I'll send two options by Friday. Does that work for you?","작은 그룹으로 시작해서 석 달 시점에 점검하면 좋겠습니다. 금요일까지 두 가지 안을 보내 드릴게요. 괜찮으세요?"]]},
+{id:'price',t:'"너무 비싸요"',who:'구매 담당자',en:'Price pushback',goal:'가격을 깎기 전에 기준과 구조부터 바꾸기',turns:[
+ ["I'll be direct. Your price is too high.","솔직히 말씀드리면 가격이 너무 높아요.","공감 먼저, 무엇과 비교했는지 묻기","I hear you. What are you comparing it against?","무슨 말씀인지 알겠어요. 무엇과 비교하신 건가요?","I appreciate you being direct. Is it the price per person that's high, or the total budget?","솔직하게 말씀해 주셔서 감사해요. 1인당 가격이 높은 건가요, 아니면 총예산이 문제인가요?"],
+ ["The total. We just don't have that much this year.","총액이요. 올해는 그만한 예산이 없어요.","총액은 고정, 구조를 바꾸자고 제안","Then let's keep your budget and change the plan.","그러면 예산은 그대로 두고 계획을 바꿔 보죠.","Then let's treat your budget as fixed and change the structure instead. We could start with fewer people, for example.","그러면 예산은 고정으로 두고 구조를 바꿔 보죠. 예를 들어 더 적은 인원으로 시작할 수 있어요."],
+ ["Another vendor offered us almost half the price.","다른 업체는 거의 반값을 제시했어요.","상대를 깎아내리지 않고 비교 기준 넓히기","That's a big difference. Can I ask what's included?","차이가 크네요. 무엇이 포함된 건지 여쭤봐도 될까요?","That's worth looking at. Can I suggest one more thing to compare? How many people actually finish, and how much work it takes from your team.","살펴볼 만하네요. 하나 더 비교해 보시길 권해도 될까요? 실제로 몇 명이 끝까지 하는지, 그리고 귀 팀의 일이 얼마나 드는지요."],
+ ["Fair point. But can you give us ten percent off?","일리 있네요. 그래도 10% 할인해 주실 수 있나요?","조건 없이 양보하지 않기","Maybe, if you can commit to twelve months.","12개월을 약정해 주시면 가능할 수도 있어요.","I can't promise that today. But if you're open to a twelve-month commitment, let me take it back to my team and see what's possible.","오늘 약속드릴 수는 없어요. 다만 12개월 약정이 가능하시면 팀과 상의해서 방법을 찾아보겠습니다."],
+ ["Twelve months is a long time. What if people leave?","12개월은 길어요. 직원이 퇴사하면요?","재배정으로 안심시키기","No problem. You can give their lessons to someone else.","괜찮습니다. 남은 수업을 다른 분께 넘기시면 돼요.","That happens everywhere. You can reassign their lessons to a colleague, so nothing goes to waste.","어느 회사나 있는 일이죠. 남은 수업을 동료에게 재배정할 수 있어서 버려지는 게 없어요."],
+ ["Okay. Send me something I can show my boss.","좋아요. 상사에게 보여 줄 자료를 보내 주세요.","한 장 요약, 예상 질문, 날짜 약속","Sure. I'll send you a one-page summary by tomorrow.","네. 내일까지 한 장 요약을 보내 드릴게요.","Of course. I'll put it on one page and include the questions your boss is most likely to ask. You'll have it by tomorrow.","물론이죠. 한 장으로 정리하고 상사께서 물으실 만한 질문도 넣을게요. 내일까지 받아 보실 수 있어요."]]},
+{id:'think',t:'"검토해 볼게요"',who:'결정을 미루는 담당자',en:'We need to think about it',goal:'밀어붙이지 않고 진짜 이유와 다음 날짜 얻기',turns:[
+ ["Thanks for the proposal. We need some time to think about it.","제안서 감사합니다. 검토할 시간이 필요해요.","당연하다고 받고, 무엇을 검토하는지 묻기","Of course. What do you need to think through?","물론이죠. 어떤 부분을 더 검토하셔야 하나요?","Take your time. Just so I can be useful, is the direction not quite right, or is there still some internal alignment needed?","천천히 하세요. 도움이 되고 싶어서 여쭤보는데, 방향이 맞지 않는 건가요, 아니면 내부 조율이 더 필요한 건가요?"],
+ ["I like it, but my director isn't convinced.","저는 좋은데 이사님이 확신이 없으세요.","무엇을 걱정하는지 묻기","What is your director worried about?","이사님은 무엇을 걱정하시나요?","That's helpful to know. What would your director need to see to feel comfortable?","알려 주셔서 도움이 됩니다. 이사님이 안심하시려면 무엇을 보셔야 할까요?"],
+ ["Mostly the results. We've spent money on training before.","주로 성과요. 전에도 교육에 돈을 썼거든요.","공감하고, 어떤 숫자를 보는지 묻기","I understand. Which numbers does your director look at?","이해합니다. 이사님은 어떤 숫자를 보시나요?","That's a fair concern. What numbers do you report on today? We can build the monthly report around them.","그럴 만한 걱정이에요. 지금은 어떤 숫자로 보고하시나요? 월간 리포트를 거기에 맞출 수 있어요."],
+ ["Attendance and some kind of skill improvement.","출석률하고 실력 향상 같은 거요.","둘 다 매달 볼 수 있다고 답하기","We can show you both every month.","둘 다 매달 보여 드릴 수 있어요.","Good, because that's what we track. You'd see attendance and progress every month, so you'd never have to wait until the end.","잘됐네요, 저희가 보는 게 바로 그거예요. 매달 출석과 향상을 보실 수 있어서 끝날 때까지 기다리실 필요가 없어요."],
+ ["Could you explain that to my director yourself?","그걸 이사님께 직접 설명해 주실 수 있어요?","흔쾌히 수락하고 시간 제안","I'd be happy to. How about next week?","기꺼이요. 다음 주 어떠세요?","I'd be glad to. Fifteen minutes is enough. Shall we pencil something in for next week?","기꺼이 하겠습니다. 15분이면 충분해요. 다음 주로 일단 잡아 둘까요?"],
+ ["Let me check. And if the answer is still no?","확인해 볼게요. 그래도 안 된다고 하시면요?","부담을 덜어 주고 문을 열어 두기","That's okay. I'll check back next quarter.","괜찮습니다. 다음 분기에 다시 연락드릴게요.","Then that's completely fine. I'd rather get an honest no than a rushed yes. I'll just check back next quarter.","그래도 전혀 괜찮아요. 서두른 승낙보다 솔직한 거절이 낫습니다. 다음 분기에 다시 여쭤볼게요."]]},
+{id:'issue',t:'불만 대응',who:'화가 난 고객사 담당자',en:'Handling a complaint',goal:'변명하지 않고 사실 확인, 기한 약속하기',turns:[
+ ["Honestly, we're not happy with how this month went.","솔직히 이번 달 운영이 만족스럽지 않아요.","사과하고 구체적으로 듣기","I'm sorry to hear that. What happened?","죄송합니다. 어떤 일이 있었나요?","I'm sorry about that, and thank you for telling me directly. Could you walk me through what happened?","죄송합니다. 직접 말씀해 주셔서 감사해요. 어떤 일이 있었는지 차근차근 말씀해 주시겠어요?"],
+ ["Several people said they never got the welcome email.","여러 명이 안내 메일을 못 받았다고 해요.","몇 명인지 확인하고 바로 살펴보겠다고 하기","How many people? I'll check right away.","몇 분인가요? 바로 확인하겠습니다.","That shouldn't have happened. Could you send me their names? I'll look into it right after this call.","있어서는 안 되는 일이었네요. 명단을 보내 주시겠어요? 통화 끝나고 바로 확인하겠습니다."],
+ ["About ten. And nobody replied to my message for two days.","열 명 정도요. 그리고 제 메시지에 이틀 동안 답이 없었어요.","변명 없이 인정하기","You're right. Two days is too long.","맞습니다. 이틀은 너무 길었어요.","You're right, and there's no excuse for that. You should have heard from us the same day.","맞습니다. 변명의 여지가 없어요. 당일에 답을 드렸어야 했습니다."],
+ ["So what are you going to do about it?","그래서 어떻게 하실 건가요?","오늘 할 일과 기한을 숫자로","I'll fix the emails today and call you tomorrow.","오늘 메일을 해결하고 내일 전화드리겠습니다.","Two things. The emails go out today, and by tomorrow noon I'll tell you exactly what went wrong.","두 가지입니다. 메일은 오늘 나가고, 내일 정오까지 무엇이 잘못됐는지 정확히 말씀드리겠습니다."],
+ ["And how do I know it won't happen again?","다시 안 그런다는 걸 어떻게 알죠?","재발 방지책을 구체적으로","I'll check the list with you before each start date.","시작일 전마다 명단을 함께 확인하겠습니다.","Fair question. From next month, I'll confirm the list with you before the start date, and you'll have my direct number.","당연한 질문이에요. 다음 달부터 시작일 전에 명단을 함께 확인하고, 제 직통 번호도 드리겠습니다."],
+ ["Okay. I appreciate you taking this seriously.","알겠어요. 진지하게 받아 주셔서 감사해요.","감사와 약속 반복으로 마무리","Thank you for your patience. I'll call you tomorrow.","기다려 주셔서 감사합니다. 내일 전화드릴게요.","Thank you for giving us the chance to make it right. You'll hear from me by noon tomorrow.","바로잡을 기회를 주셔서 감사합니다. 내일 정오까지 연락드리겠습니다."]]},
+{id:'renew',t:'재계약 대화',who:'오래된 고객사 담당자',en:'Renewal talk',goal:'성과를 상대 입으로 말하게 하고 내년 계획 열기',turns:[
+ ["Hard to believe it's been a year already.","벌써 1년이 됐다니 믿기지 않네요.","감사와 함께 상대의 소감 묻기","Time flies. How has it been for your team?","시간 정말 빠르네요. 팀에는 어땠나요?","It really does fly by. Looking back, what's been the most useful part for your team?","정말 빠르네요. 돌아보면 팀에 가장 도움이 된 부분은 무엇이었나요?"],
+ ["People speak up more in global calls now.","이제 사람들이 글로벌 콜에서 말을 더 많이 해요.","구체적인 사례 묻기","That's great to hear. Can you give me an example?","정말 반가운 소식이네요. 예를 들어 주실 수 있나요?","That's exactly what we were hoping for. Is there anyone who really stands out?","저희가 바라던 바로 그 모습이에요. 특히 눈에 띄는 분이 있나요?"],
+ ["But some teams barely used it, to be honest.","그런데 솔직히 거의 안 쓴 팀도 있어요.","피하지 않고 인정, 원인 묻기","I noticed that too. Why do you think that is?","저도 봤어요. 왜 그렇다고 생각하세요?","You're right, and I'd rather talk about it now than after we renew. What was getting in their way?","맞아요. 재계약 뒤보다 지금 이야기하는 게 좋습니다. 무엇이 방해가 됐을까요?"],
+ ["Their schedule, mostly. They travel a lot.","주로 일정이요. 출장이 많거든요.","내년에는 신청하는 사람 중심으로","Then let's focus on people who want to join.","그러면 하고 싶은 분들 중심으로 하죠.","Then next year, let's allocate month by month to the people who actually show up, instead of fixing the list up front.","그러면 내년에는 명단을 미리 고정하지 말고, 실제로 참여하는 분들께 달마다 배정하죠."],
+ ["That could work. When do you need our decision?","그거 괜찮겠네요. 언제까지 결정해야 하나요?","상대의 일정부터 묻기","When does your budget planning start?","예산 계획은 언제 시작하시나요?","Let's work backward from your side. When does your budget planning start? I'll have a summary ready before then.","담당자님 일정에서 거꾸로 맞춰 보죠. 예산 계획이 언제 시작되나요? 그 전에 요약본을 준비하겠습니다."],
+ ["Early next month.","다음 달 초예요.","날짜를 정하고 역할 나누기","Great. I'll send you a draft next week.","좋습니다. 다음 주에 초안을 보내 드릴게요.","Perfect. I'll send a draft next week, and you can tell me what your leadership will push back on.","좋습니다. 다음 주에 초안을 보낼 테니, 경영진이 어디에서 반론할지 알려 주세요."]]},
+{id:'net',t:'컨퍼런스 네트워킹',who:'처음 만난 HR 리더',en:'Networking',goal:'짧게 소개하고 상대 이야기를 끌어내기',turns:[
+ ["Hi there. Is this seat taken?","안녕하세요. 여기 자리 있나요?","권하고 말 트기","No, please. I'm Jinyoung, by the way.","아니요, 앉으세요. 저는 진영이에요.","It's all yours. I'm Jinyoung, by the way. What did you think of the last session?","편하게 앉으세요. 저는 진영이에요. 방금 세션은 어떠셨어요?"],
+ ["It was good, but a bit too theoretical for me. What do you do?","좋았는데 저한테는 조금 이론적이었어요. 무슨 일 하세요?","직함 대신 하는 일로","I help companies teach their people English.","회사가 직원들에게 영어를 가르치는 걸 도와요.","You know how people study English for years and still freeze in meetings? I work on that.","영어를 몇 년씩 공부해도 회의에서 얼어붙잖아요? 제가 그걸 해결하는 일을 해요."],
+ ["Ha, that's me. I freeze every single time.","하하, 제 얘기네요. 저도 매번 얼어요.","공감하고 내 경험 나누기","Me too. That's why I still take lessons.","저도 그래요. 그래서 지금도 수업을 들어요.","You're not alone. I've taken more than six hundred lessons, and I still get stuck sometimes.","혼자가 아니세요. 저는 수업을 600번 넘게 들었는데도 아직 가끔 막혀요."],
+ ["Six hundred? Wow. How long have you been with your company?","600번이요? 와. 지금 회사에는 얼마나 계셨어요?","9년 이야기를 가볍게, 질문으로 넘기기","More than nine years. I started as an intern.","9년 넘었어요. 인턴으로 시작했죠.","More than nine years, believe it or not. I'm a former intern who never left. How about you?","믿기 어려우시겠지만 9년이 넘었어요. 인턴으로 들어와서 안 나간 사람이죠. 어떠세요?"],
+ ["I just moved to a new team, actually. I'm building our training program from scratch.","사실 새 팀으로 막 옮겼어요. 교육 프로그램을 처음부터 만들고 있어요.","흥미를 보이고 어려운 점 묻기","That sounds exciting. What's the hardest part?","재미있겠네요. 가장 어려운 점은 뭐예요?","That's a big job. I've had to start from scratch a few times too. What's been the hardest part so far?","큰일을 맡으셨네요. 저도 몇 번 처음부터 시작해 봤어요. 지금까지 가장 어려운 점은 뭐예요?"],
+ ["Getting managers on board. Anyway, I should get going.","관리자들을 설득하는 거요. 아무튼 이제 가 봐야겠어요.","연락처 받고 자연스럽게 마무리","It was great talking to you. Let's stay in touch.","이야기 즐거웠어요. 계속 연락해요.","It was great talking to you. Do you mind if I connect with you on LinkedIn? I'd love to hear how it goes.","이야기 즐거웠어요. LinkedIn으로 연결해도 될까요? 어떻게 되어 가는지 듣고 싶어요."]]},
+{id:'dinner',t:'저녁 자리 스몰토크',who:'한국에 출장 온 파트너',en:'Dinner with a partner',goal:'일 얘기를 벗어나 편하게 이어 가기',turns:[
+ ["Thanks for picking this place. It smells amazing.","이 식당 골라 줘서 고마워요. 냄새가 정말 좋네요.","추천 이유와 못 먹는 음식 확인","I'm glad you like it. Is there anything you don't eat?","마음에 드신다니 다행이에요. 못 드시는 음식이 있나요?","I'm glad. I was hoping you'd like it. Do you have any dietary restrictions before I go wild with the menu?","다행이에요. 좋아하시길 바랐거든요. 제가 신나게 주문하기 전에, 못 드시는 음식이 있나요?"],
+ ["No, I eat everything. What do you recommend?","아니요, 다 먹어요. 뭘 추천하세요?","하나 추천하고 이유 붙이기 (내 취향으로 바꿔 말하기)","Try the grilled pork. It's my favorite.","삼겹살 드셔 보세요. 제가 제일 좋아해요.","You can't go wrong with the grilled pork. It's what I order every time.","삼겹살이면 실패가 없어요. 저는 올 때마다 시켜요."],
+ ["So, how did you get into this business?","그런데 이 일은 어떻게 시작하셨어요?","인턴 시절 이야기 짧게","I started as an intern, writing blog posts.","블로그 글 쓰는 인턴으로 시작했어요.","I kind of fell into it. I joined as an intern, spent days stuck on one blog post, and somehow I'm still here.","어쩌다 시작했어요. 인턴으로 들어와서 블로그 글 하나를 며칠씩 붙잡고 있었는데, 어쩌다 보니 아직도 있네요."],
+ ["Ha! What made you stay that long?","하하! 왜 그렇게 오래 계셨어요?","일이 계속 바뀌었다고 답하기","My job kept changing, so I never got bored.","일이 계속 바뀌어서 지루할 틈이 없었어요.","It never felt like one company. Every couple of years, I was starting over with a new team.","한 회사 같지 않았거든요. 몇 년마다 새 팀과 처음부터 시작했어요."],
+ ["I get that. What do you do when you're not working?","이해돼요. 일 안 할 때는 뭐 하세요?","짧게 답하고 되묻기 (내 취미로 바꿔 말하기)","I like to take it easy. How about you?","편하게 쉬는 걸 좋아해요. 어떠세요?","Honestly, I just try to catch my breath on weekends. How about you? Did you get to see much of Seoul?","솔직히 주말에는 한숨 돌리려고 해요. 어떠세요? 서울은 좀 둘러보셨어요?"],
+ ["A little. I'm still jet-lagged, so I should head back soon.","조금요. 아직 시차 적응이 안 돼서 곧 들어가야겠어요.","붙잡지 않고 따뜻하게 마무리","Of course. Let's call it a night.","그럼요. 오늘은 여기까지 하죠.","Of course, you must be tired. Let's call it a night. This is on me, and next time you can show me around your city.","그럼요, 피곤하시겠어요. 오늘은 여기까지 하죠. 여긴 제가 낼게요. 다음엔 그쪽 도시를 안내해 주세요."]]},
+{id:'global',t:'글로벌 화상회의',who:'해외 동료',en:'Global team call',goal:'못 알아들었을 때, 반대할 때, 정리할 때',turns:[
+ ["Hey Jinyoung, can you hear us okay?","진영 님, 저희 목소리 잘 들리세요?","상태 알리고 인사","Yes, I can hear you. Good to see everyone.","네, 잘 들려요. 다들 반가워요.","Loud and clear. Good to see everyone. Sorry I'm a minute late. My last call ran over.","아주 잘 들려요. 다들 반가워요. 1분 늦어서 죄송해요. 앞 통화가 길어졌어요."],
+ ["No worries. So, we want to roll out the new process globally in two weeks.","괜찮아요. 새 절차를 2주 안에 전 세계에 도입하려고 해요.","놓친 부분 되묻기","Sorry, did you say two weeks?","죄송해요, 2주라고 하셨나요?","Just to make sure I heard you right, two weeks for every market, including Korea?","제가 맞게 들었는지 확인할게요. 한국을 포함해 모든 시장이 2주인가요?"],
+ ["That's right. Do you see any problem with that?","맞아요. 문제 될 게 있을까요?","부드럽게 반대하고 이유 하나","That might be a bit tricky for us.","저희는 조금 어려울 것 같아요.","I see why speed matters, but that might be tricky for Korea. Our clients need notice before anything changes.","속도가 중요한 이유는 알겠어요. 다만 한국은 어려울 수 있어요. 변경 전에 고객사에 미리 알려야 하거든요."],
+ ["Okay, so what would work for you?","그러면 어떻게 하면 될까요?","대안을 날짜와 함께","Could we have four weeks instead?","대신 4주를 주실 수 있을까요?","How about this? We start with two clients in the first two weeks, then roll it out to the rest.","이건 어떠세요? 첫 2주는 고객사 두 곳으로 시작하고, 그다음에 나머지로 넓히는 거예요."],
+ ["I like that. Can you share the plan with the team?","좋네요. 계획을 팀에 공유해 주실래요?","맡겠다고 하고 기한 약속","Sure, I'm on it. I'll send it by Thursday.","네, 제가 할게요. 목요일까지 보내겠습니다.","I'm on it. I'll put it on one page by Thursday and loop everyone in.","제가 맡을게요. 목요일까지 한 장으로 정리해서 모두에게 공유하겠습니다."],
+ ["Great. Anything else before we wrap up?","좋아요. 마치기 전에 더 있을까요?","합의한 내용 한 번 정리","Just a quick recap. Two clients first, then the rest.","짧게 정리할게요. 고객사 두 곳 먼저, 그다음 나머지입니다.","Let me quickly recap so we're on the same page. Two clients first, the plan by Thursday, and a check-in after two weeks.","같은 이해인지 짧게 정리할게요. 고객사 두 곳 먼저, 계획은 목요일까지, 2주 뒤에 점검입니다."]]}
+];
+const SITEMS=SIMS.flatMap(s=>s.turns.flatMap((t,i)=>[
+ {id:`sim.${s.id}.${i}.q`,en:t[0],kr:t[1],tip:'',sec:'sim',q:true},{id:`sim.${s.id}.${i}.a`,en:t[3],kr:t[4],tip:'',sec:'sim'},{id:`sim.${s.id}.${i}.b`,en:t[5],kr:t[6],tip:'',sec:'sim'}]));
 
 const CORE = new Set([1,4,8,12,13,14,15,17,19,23,24,25,26,28,29,30,31,33,34,35,38,39,40,41,42,45,46,47,48,50,51,53,54,58,59,60,61,66,70,71,73,77,81,83,90,92,93,95,96,98,103,105,107,108,110,111,112]);
 /* ================= helpers ================= */
@@ -1213,7 +1283,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e
 let st=Object.assign({reps:{},known:{},days:{},prefs:{}},load()||{});
 st.prefs=Object.assign({show:'both',rate:0.95,gap:'mid',rep:1,mode:'shadow',voice:''},st.prefs||{});
 st.fav=st.fav||{};
-st.pos=st.pos||{};st.vb=st.vb||{};['reps','known','fav'].forEach(k=>{if(st[k])delete st[k].sundefined});st.listen=st.listen||{};
+st.pos=st.pos||{};st.vb=st.vb||{};st.sim=st.sim||{};st.course=st.course||{};st.mine=st.mine||[];['reps','known','fav'].forEach(k=>{if(st[k])delete st[k].sundefined});st.listen=st.listen||{};
 st.prefs=Object.assign({lgap:'flow',lrate:1,loop:true},st.prefs);
 if(!['shadow','recall'].includes(st.prefs.mode))st.prefs.mode='shadow';
 if(st.prefs.natural===undefined){st.prefs.natural=true;st.prefs.rate=1}
@@ -1251,7 +1321,9 @@ function pickVoice(){
 
 /* 1순위: 미리 만든 자연스러운 미국 남성 음성(altos-audio/*.mp3). 없거나 실패하면 기기 음성으로 */
 const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
-const audioUrl=t=>'altos-audio/'+fnv(plain(t).trim())+'.mp3';
+/* 화면용 기호(/, ~, 괄호)를 소리 내어 읽지 않게 바꾼다. 음성 파일 이름도 이 글로 만든다 */
+const spoken=t=>t.replace(/\.?\s\/\s/g,'. ').replace(/(\w)\/(\w)/g,'$1 or $2').replace(/\s*\(to ~\)/g,'').replace(/\s*~/g,'').replace(/(\d)\+/g,'$1 plus').replace(/\bvs\./g,'versus').replace(/[()]/g,'');
+const audioUrl=t=>'altos-audio/'+fnv(spoken(plain(t).trim()))+'.mp3';
 const AU=new Audio(); AU.preload='auto';
 const BLOB=new Map();
 function getClip(t){const u=audioUrl(t);if(BLOB.has(u))return BLOB.get(u);
@@ -1285,7 +1357,7 @@ function ttsSpeak(t,r,tok){
 }
 /* 결과: {ok, dur(ms)} */
 async function speak(text,rate){
-  listenPause();const tok=++speakTok; const t=plain(text).trim(); const r=rate||st.prefs.rate;
+  listenPause();const tok=++speakTok; const t=spoken(plain(text).trim()); const r=rate||st.prefs.rate;
   AU.pause(); if(TTS)speechSynthesis.cancel();
   if(st.prefs.natural){
     try{const x=await playClip(t,r,tok);if(x)return x}catch(e){}
@@ -1396,7 +1468,7 @@ const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(
 
 /* parts: [{t:제목, items:[...]}] */
 async function listenOpen(parts,key,startId){
-  parts=parts.filter(p=>p.items.length);if(!parts.length){toast('재생할 문장이 없습니다');return}
+  parts=parts.map(p=>({...p,items:p.items.filter(x=>!x.tts)})).filter(p=>p.items.length);if(!parts.length){toast('재생할 문장이 없습니다');return}
   if(P.on)playerStop();stopSpeak();resetCardBtn();
   L.on=true;L.key=key;L.parts=parts;$('#lis').hidden=false;document.body.classList.add('playing');
   if(!startId&&parts.length>1&&st.pos[key])startId=st.pos[key];
@@ -1451,6 +1523,7 @@ function lisLine(i){
   $('#liEn').innerHTML=(it.q?'<span class="qb">Q</span>':'')+enOf(it);$('#liKr').textContent=krOf(it);$('#liVw').innerHTML=(VIN[it.id]||[]).map(v=>`<b>${esc(v.en)}</b> ${esc(v.kr)}`).join(' &nbsp; ');
   $$('#liParts button').forEach(b=>b.classList.toggle('on',+b.dataset.part===c.pi));
   const on=$('#liParts .on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-20;
+  if(L.key==='course'&&i===L.cue.length-1)courseDone('listen');
   markNow(it.id,true);
   if(L.parts.length>1){if(i)st.pos[L.key]=it.id;else delete st.pos[L.key]}
   if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:plain(it.en),artist:it.kr,album:L.parts[c.pi].t,artwork:[{src:'altos-icon-192.png',sizes:'192x192',type:'image/png'}]})}catch(e){}}
@@ -1512,6 +1585,7 @@ const LISTS={
   talk:['스몰토크 대화','미팅 앞뒤 가벼운 대화',()=>partsOf('small')],
   work:['업무 스크립트','서비스 소개, 미팅, 협상, 설득',()=>['pitch','meet','nego','pers'].flatMap(id=>partsOf(id))],
   voc:['표현 노트','숙어와 단어, 예문 전체',()=>[{t:'표현 노트',items:tab==='vocab'&&VV.list?VV.list:VITEMS}]],
+  simall:['실전 대화','상황 8개의 질문과 답',()=>SIMS.map(s=>({t:s.t,items:simItems(s)}))],
   valt:['알토스 표현 노트','다큐에서 배우는 표현과 예문',()=>VOC.map((g,gi)=>({t:g.t.replace('알토스: ',''),items:VITEMS.filter(v=>v.g===gi&&v.alt)})).filter(p=>p.items.length)],
   fav:['내 문장','♡로 담아 둔 문장',()=>[{t:'내 문장',items:favList()}]]};
 const flat=ps=>ps.flatMap(p=>p.items);
@@ -1520,6 +1594,7 @@ const listenCard=()=>`<div class="gh"><h3>이동 중 듣기<small>Listen on the 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ll]');if(!b)return;const k=b.dataset.ll;
   if(LISTS[k])return listenOpen(LISTS[k][2](),k);
   const [kind,id,x]=k.split(':');
+  if(kind==='sim')return listenOpen([{t:simOf(id).t,items:simItems(simOf(id))}],k);
   if(kind==='sec')return listenOpen(partsOf(id),k);
   if(kind==='lines')return listenOpen(linesOf(id),k);
   if(kind==='sc')return listenOpen(partsOf(id).filter((p,i)=>i===+x),k)});
@@ -1556,7 +1631,8 @@ function applyShow(){const m=$('#main');m.classList.toggle('hide-kr',st.prefs.sh
 const showBar=()=>`<div class="show">보기 <button data-show="both" aria-pressed="${st.prefs.show==='both'}">한+영</button><button data-show="en" aria-pressed="${st.prefs.show==='en'}">영어만</button><button data-show="kr" aria-pressed="${st.prefs.show==='kr'}">한국어만</button></div>`;
 
 /* ================= tabs ================= */
-const TABS=[['today','오늘'],['vocab','표현 노트'],...BIZ.map(s=>[s.id,s.name]),['altos','알토스 표현'],['fav','내 문장'],['search','찾기'],['log','기록']];
+const secTab=id=>[id,BIZ.find(s=>s.id===id).name];
+const TABS=[['today','오늘'],['sim','실전'],secTab('intro'),['vocab','표현 노트'],['fav','내 문장'],['prep','미팅 전 5분'],...['small','pitch','meet','nego','pers','fix'].map(secTab),['altos','알토스 표현'],['search','찾기'],['log','기록']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-t="${k}">${l}</button>`).join('');
 let tab='today';const V={};
 function show(t){tab=t;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
@@ -1566,11 +1642,11 @@ $$('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 const R={};
 
 /* ================= 표현 노트 ================= */
-SECITEMS.vocab=VITEMS;VITEMS.forEach(v=>{ITEMS[v.id]=v});
+SECITEMS.vocab=VITEMS;VITEMS.forEach(v=>{ITEMS[v.id]=v});SITEMS.forEach(x=>{ITEMS[x.id]=x});
 /* 대본 문장 ↔ 표현 연결. 자기소개 대본을 먼저 보여 준다 */
 const VIN={},VSRC={};
 {const all=Object.values(ITEMS).filter(x=>x.sec!=='vocab');
-const rank=x=>x.sec==='altos'?(x.ex?5:4):(x.sec==='intro'?0:2)+(x.script?0:1);const it=all.slice().sort((a,b)=>rank(a)-rank(b));
+const rank=x=>x.sec==='sim'?3.5:x.sec==='altos'?(x.ex?5:4):(x.sec==='intro'?0:2)+(x.script?0:1);const it=all.slice().sort((a,b)=>rank(a)-rank(b));
 VITEMS.forEach(v=>{const re=new RegExp(v.re,'i');const hit=it.filter(x=>re.test(plain(x.en)+(x.ex?' / '+x.ex:'')));
   hit.forEach(x=>(VIN[x.id]=VIN[x.id]||[]).push(v));
   VSRC[v.id]=(v.alt?[...hit.filter(x=>x.sec==='altos'),...hit.filter(x=>x.sec!=='altos')]:hit).map(x=>x.id)})}
@@ -1593,10 +1669,12 @@ function vcard(v){
     <button class="ic${known(v.id)?' done':''}" data-known="${v.id}" aria-pressed="${known(v.id)}">${known(v.id)?'✓ 익힘':'익힘'}</button></div>${bx?`<div class="vb" aria-label="복습 ${bx}단계">${[1,2,3,4].map(i=>`<i class="${i<=bx?'on':''}"></i>`).join('')}</div>`:''}</div>`}
 /* 간격 복습: 맞히면 3, 7, 21, 45일 뒤, 틀리면 다음 날 다시. 3단계부터 익힘으로 본다 */
 const STEP=[1,3,7,21,45];
-const dueList=()=>VITEMS.filter(v=>st.vb[v.id]&&st.vb[v.id].d<=TODAY).sort((a,b)=>st.vb[a.id].d<st.vb[b.id].d?-1:1);
+/* 직접 추가한 표현도 같은 방식으로 복습한다(내가 쓴 문장은 제외) */
+const mineQ=()=>st.mine.filter(x=>!x.own&&ITEMS[x.id]).map(x=>ITEMS[x.id]);
+const dueList=()=>[...mineQ(),...VITEMS].filter(v=>st.vb[v.id]&&st.vb[v.id].d<=TODAY).sort((a,b)=>st.vb[a.id].d<st.vb[b.id].d?-1:1);
 /* 새 표현은 소개 대본에 나온 것부터, 알토스 표현과 6:4로 섞는다 */
 const newList=()=>{const s=new Set(VIN_INTRO);const n=VITEMS.filter(v=>!st.vb[v.id]&&!known(v.id));
-  const a=n.filter(v=>!v.alt).sort((x,y)=>s.has(y.id)-s.has(x.id)),b=n.filter(v=>v.alt),o=[];
+  const a=n.filter(v=>!v.alt).sort((x,y)=>s.has(y.id)-s.has(x.id)),b=n.filter(v=>v.alt),o=mineQ().filter(v=>!st.vb[v.id]&&!known(v.id));
   /* 알토스는 묶음별로 돌아가며 하나씩 */
   const by=[];b.forEach(v=>(by[v.g]=by[v.g]||[]).push(v));const bb=[];const gs=by.filter(Boolean);for(let i=0;bb.length<b.length;i++)gs.forEach(g=>{if(g[i])bb.push(g[i])});
   for(let i=0,j=0;i<a.length||j<bb.length;){for(let k=0;k<3&&i<a.length;k++)o.push(a[i++]);for(let k=0;k<2&&j<bb.length;k++)o.push(bb[j++])}
@@ -1619,7 +1697,7 @@ R.vocab=function(){
     if(!VV.q.length)body='<div class="flash"><div class="q">오늘 복습할 표현이 없습니다</div><div class="meta">내일 다시 확인해 주세요</div></div>';
     else if(!v)body=`<div class="flash"><div class="q">${VV.q.length}개 중 ${VV.ok}개 맞혔습니다</div><div class="meta">맞힌 표현은 며칠 뒤에, 틀린 표현은 내일 다시 나옵니다</div><div><button class="btn k" id="vMore">10개 더</button></div></div>`;
     else body=`<p class="desc">빈칸을 채워 문장 전체를 소리 내어 말한 뒤 확인하세요. 첫 글자는 힌트입니다.</p>
-     <div class="flash"><div class="meta">${VV.i+1} / ${VV.q.length}${st.vb[v.id]?' · 복습':' · 새 표현'}</div><div class="q">${esc(v.vkr)}</div><p class="qe">${VV.open?full(v):blank(v)}</p>
+     <div class="flash"><div class="meta">${VV.i+1} / ${VV.q.length}${st.vb[v.id]?' · 복습':' · 새 표현'}</div><div class="q">${esc(v.vkr||v.kr)}</div><p class="qe">${VV.open?full(v):blank(v)}</p>
      ${VV.open?`<p class="qm"><b>${esc(v.en)}</b> ${esc(v.kr)}</p><p class="tipx">${esc(v.tip)}</p><div class="row" style="justify-content:center"><button class="ic play" data-play="${v.id}">${I.play}</button><button class="ic" data-slow="${v.id}">0.8×</button></div>`:`<div><button class="btn k" id="vOpen">정답 보기</button></div>`}</div>
      ${VV.open?`<div class="row"><button class="btn" id="vNo" style="flex:1">몰랐음</button><button class="btn p" id="vYes" style="flex:1">맞혔음</button></div>`:''}`;
   }
@@ -1632,9 +1710,9 @@ R.vocab=function(){
   on('#vAll',()=>playerOpen(VV.list,'표현 노트'));
   on('#vQ',()=>{VV.pool=new Set(VV.list.map(v=>v.id));VV.mode='quiz';VV.q=null;stopSpeak();re();window.scrollTo(0,0)});
   on('#vMore',()=>{VV.q=null;re()});
-  on('#vOpen',()=>{const v=VV.q[VV.i];VV.open=true;addRep(v.id);re();speak(v.say)});
+  on('#vOpen',()=>{const v=VV.q[VV.i];VV.open=true;addRep(v.id);re();speak(v.say||v.en)});
   const ans=ok=>{const v=VV.q[VV.i],b=ok?Math.min(4,((st.vb[v.id]||{}).b||0)+1):0;st.vb[v.id]={b,d:addDays(TODAY,STEP[b])};
-    if(b>=3)st.known[v.id]=TODAY;else if(!ok)delete st.known[v.id];if(ok)VV.ok++;save();head();stopSpeak();VV.i++;VV.open=false;re();window.scrollTo(0,0)};
+    if(b>=3)st.known[v.id]=TODAY;else if(!ok)delete st.known[v.id];if(ok)VV.ok++;save();head();stopSpeak();VV.i++;VV.open=false;if(VV.i>=VV.q.length&&!VV.pool)courseDone('quiz');save();re();window.scrollTo(0,0)};
   on('#vNo',()=>ans(false));on('#vYes',()=>ans(true));
 };
 /* 대본에서 밑줄 표현을 누르면 뜻을 아래에서 띄운다 */
@@ -1644,6 +1722,125 @@ $('#vs').addEventListener('click',e=>{if(e.target.id==='vs'||e.target.closest('#
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vs').hidden)sheetClose()});
 const vList=ids=>{const s=new Set();ids.forEach(i=>(VIN[i]||[]).forEach(v=>s.add(v.id)));return [...s]};
 const vChips=ids=>{const a=vList(ids);return a.length?`<div class="vch"><small>이 스크립트의 표현 ${a.length}개</small>${a.map(id=>`<button data-vw="${id}">${esc(ITEMS[id].en)}</button>`).join('')}</div>`:''};
+
+/* ================= 실전: 상대가 묻고 내가 답한다 ================= */
+const SM={id:null,i:0,step:'hear',stuck:[],text:false};
+const simOf=id=>SIMS.find(s=>s.id===id);
+const simNext=()=>SIMS.slice().sort((a,b)=>{const x=st.sim[a.id],y=st.sim[b.id];return (x?x.last:'')<(y?y.last:'')?-1:(x?x.last:'')>(y?y.last:'')?1:0})[0];
+const simItems=s=>s.turns.flatMap((t,i)=>[ITEMS[`sim.${s.id}.${i}.q`],ITEMS[`sim.${s.id}.${i}.b`]]);
+function simOpen(id){SM.id=id;SM.i=0;SM.step='hear';SM.stuck=[];SM.text=false;SM.list=null;show('sim');simAsk()}
+function simAsk(){const x=ITEMS[`sim.${SM.id}.${simTurn()}.q`];if(x)speak(x.en)}
+const simTurn=()=>SM.list?SM.list[SM.i]:SM.i;
+const simLen=()=>SM.list?SM.list.length:simOf(SM.id).turns.length;
+function claudePrompt(kind,x){
+  const s=simOf(SM.id);
+  if(kind==='role')return `영어 회화 연습 상대가 되어 줘. 너는 "${s.who}" 역할이고, 상황은 "${s.t}"야. 내 목표는 "${s.goal}"야.\n규칙: 영어로 한 번에 1~2문장만 말하고 내 답을 기다려. 내가 어색하게 말하면 바로 고치지 말고 대화를 이어 가. 내가 "그만"이라고 하면, 내 답 중 고칠 문장 3개를 더 자연스러운 표현과 함께 한국어로 설명해 줘.\n첫 마디: ${s.turns[0][0]}`;
+  return `아래 영어 문장을 비즈니스 미팅에서 원어민이 쓸 만한 자연스러운 말로 고쳐 줘. 연습하는 표현은 "${x.en}"(${x.kr})이야.\n내 문장: ${x.mine}\n1) 고친 문장 2) 고친 이유 한 줄(한국어) 3) 더 편한 말투 버전 하나`;
+}
+const claudeUrl=p=>'https://claude.ai/new?q='+encodeURIComponent(p);
+function copyText(t){const ok=()=>toast('복사했습니다. Claude에 붙여 넣으세요'),old=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('복사하지 못했습니다')}a.remove()};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,old);else old()}
+R.sim=function(){
+  const m=$('#main');
+  if(!SM.id){
+    m.innerHTML=`<h2>실전<small>Live practice</small></h2><p class="desc">상대방이 영어로 말을 겁니다. 글을 보지 말고 듣고, 소리 내어 답한 뒤 모범 답안과 비교하세요. 한 상황에 5분쯤 걸립니다.</p>
+     <div class="ll">${SIMS.map(s=>{const r=st.sim[s.id];return `<button data-sim="${s.id}"><i>${I.play}</i><span><b>${esc(s.t)}</b><small>${esc(s.who)} · ${esc(s.goal)}</small></span><em>${r?`${r.n}회${r.stuck.length?` · 막힘 ${r.stuck.length}`:''}`:'새 상황'}</em></button>`}).join('')}</div>
+     <div class="gh"><h3>이동 중 듣기<small>Listen to the whole talk</small></h3></div><button class="btn wide" data-ll="simall">${I.play} 8개 상황 이어 듣기 · ${mins(SITEMS.filter(x=>!x.id.endsWith('.a')))}</button>`;
+    $$('[data-sim]').forEach(b=>b.onclick=()=>simOpen(b.dataset.sim));return}
+  const s=simOf(SM.id),n=simLen();
+  const top=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="smBack">← 상황 목록</button><span class="small muted">${esc(s.who)}</span></div><h2 style="margin-top:12px">${esc(s.t)}<small>${esc(s.en)}</small></h2>`;
+  if(SM.i>=n){
+    const stuck=SM.stuck;
+    m.innerHTML=top+`<div class="flash"><div class="q">${n}번 중 ${n-stuck.length}번 답했습니다</div><div class="meta">${stuck.length?'막힌 장면만 다시 하면 가장 빨리 늡니다':'다음에는 한 단계 위 답안으로 말해 보세요'}</div></div>
+     ${stuck.length?`<button class="btn p wide" id="smRe">막힌 ${stuck.length}장면 다시</button><button class="btn wide" id="smFav">막힌 답을 내 문장에 담기</button>`:''}
+     <button class="btn wide" id="smAgain">처음부터 다시</button><button class="btn wide" data-ll="sim:${s.id}">${I.play} 이 대화 이어 듣기</button>
+     <div class="gh"><h3>Claude와 이어서 대화<small>Free role-play</small></h3></div><p class="desc">같은 상황을 대본 없이 해 볼 차례입니다. Claude 앱에서 음성 모드로 하면 말로 주고받을 수 있습니다. 내 이름이나 고객사 정보는 넣지 않습니다.</p>
+     <div class="row"><a class="btn k" style="flex:1" href="${esc(claudeUrl(claudePrompt('role')))}" target="_blank" rel="noopener">Claude 열기</a><button class="btn" id="smCp" style="flex:1">요청문 복사</button></div>`;
+    $('#smBack').onclick=()=>{SM.id=null;show('sim')};
+    $('#smAgain').onclick=()=>simOpen(s.id);$('#smCp').onclick=()=>copyText(claudePrompt('role'));
+    const a=$('#smRe');if(a)a.onclick=()=>{const l=SM.stuck.slice();SM.list=l;SM.i=0;SM.stuck=[];SM.step='hear';SM.text=false;R.sim();window.scrollTo(0,0);simAsk()};
+    const f=$('#smFav');if(f)f.onclick=()=>{stuck.forEach(i=>{st.fav[`sim.${s.id}.${i}.b`]=Date.now()});save();toast('내 문장에 담았습니다')};
+    return}
+  const k=simTurn(),q=ITEMS[`sim.${s.id}.${k}.q`],a=ITEMS[`sim.${s.id}.${k}.a`],b=ITEMS[`sim.${s.id}.${k}.b`],open=SM.step==='check';
+  m.innerHTML=top+`<div class="bar" style="margin:10px 0"><i style="width:${SM.i/n*100}%"></i></div><p class="small muted">${SM.i+1} / ${n} · 목표: ${esc(s.goal)}</p>
+   <div class="bub"><small>상대방</small>${SM.text||open?`<p class="qe">${hlv(q)}</p><p class="qk">${esc(q.kr)}</p>`:'<p class="qk">먼저 듣고 이해해 보세요</p>'}
+     <div class="row"><button class="ic play" data-play="${q.id}" aria-label="상대방 말 다시 듣기">${I.play}</button><button class="ic" data-slow="${q.id}">0.8×</button>${SM.text||open?'':'<button class="ic" id="smText">글로 보기</button>'}</div></div>
+   <div class="bub me"><small>내 차례</small><p class="qk"><b>할 말:</b> ${esc(s.turns[k][2])}</p>
+   ${open?[[a,'짧게'],[b,'한 단계 위']].map(([x,l])=>`<div class="vl"><small>${l}</small><p class="qe">${hlv(x)}</p><p class="qk">${esc(x.kr)}</p><div class="row"><button class="ic play" data-play="${x.id}" aria-label="${l} 답안 듣기">${I.play}</button><button class="ic" data-slow="${x.id}">0.8×</button><button class="ic fav${st.fav[x.id]?' faved':''}" data-fav="${x.id}" aria-label="내 문장에 담기">${st.fav[x.id]?'♥':'♡'}</button></div></div>`).join('')
+     :`<button class="btn k wide" id="smOpen" style="margin:12px 0 0">말했어요, 답안 보기</button>`}</div>
+   ${open?`<div class="row"><button class="btn" id="smNo" style="flex:1">막혔음</button><button class="btn p" id="smYes" style="flex:1">답했음</button></div>`:''}`;
+  $('#smBack').onclick=()=>{SM.id=null;show('sim')};
+  const t=$('#smText');if(t)t.onclick=()=>{SM.text=true;R.sim()};
+  const o=$('#smOpen');if(o)o.onclick=()=>{SM.step='check';addRep(b.id);R.sim();speak(a.en)};
+  const go=ok=>{if(!ok)SM.stuck.push(k);SM.i++;SM.step='hear';SM.text=false;stopSpeak();
+    if(SM.i>=n){const r=st.sim[s.id]||{n:0};st.sim[s.id]={n:r.n+1,last:new Date().toISOString(),stuck:SM.stuck.slice()};courseDone('sim');save()}
+    R.sim();window.scrollTo(0,0);if(SM.i<n)simAsk()};
+  if(open){$('#smNo').onclick=()=>go(false);$('#smYes').onclick=()=>go(true)}
+};
+
+/* ================= 오늘 코스 ================= */
+function courseDone(k){const c=st.course[TODAY]=st.course[TODAY]||{};if(!c[k]){c[k]=1;save()}}
+const scriptToday=()=>{const all=['intro','pitch','meet','nego','pers','small'].flatMap(id=>BIZ.find(s=>s.id===id).scripts.map(s=>[id,s]));
+  /* 소개 대본과 업무 대본을 하루씩 번갈아 */
+  const day=Math.round(new Date(TODAY+'T00:00:00')/864e5);const a=all.filter(x=>x[0]==='intro'),b=all.filter(x=>x[0]!=='intro');return day%2?a[(day>>1)%a.length]:b[(day>>1)%b.length]};
+function courseHtml(){
+  const c=st.course[TODAY]||{},[sid,sc]=scriptToday(),sm=simNext(),d=Math.min(10,dueList().length),q=quizSet().length;
+  const steps=[['listen','듣기',`"${sc.t}" 대본`,'2분'],['quiz','표현 테스트',`복습 ${d}개, 새 표현 ${q-d}개`,'3분'],['sim','실전',`${sm.t} · ${sm.who}`,'5분'],['write','내 문장 하나','배운 표현으로 직접 쓰기','2분']];
+  const n=steps.filter(s=>c[s[0]]).length;
+  return `<div class="gh"><h3>오늘 코스<small>${n===4?'오늘은 끝냈습니다':`${n} / 4 완료 · 모두 하면 12분쯤`}</small></h3></div><div class="ll">${steps.map(([k,t,x,m],i)=>`<button data-course="${k}" class="${c[k]?'dn':''}"><i>${c[k]?'✓':i+1}</i><span><b>${t}</b><small>${esc(x)}</small></span><em>${m}</em></button>`).join('')}</div>`}
+function courseGo(k){
+  if(k==='listen'){const [id,s]=scriptToday();listenOpen([partOf(BIZ.find(x=>x.id===id),s)],'course');return}
+  if(k==='quiz'){VV.mode='quiz';VV.q=null;VV.pool=null;return show('vocab')}
+  if(k==='sim'){const c=(st.course[TODAY]||{}).sim;return c?(SM.id=null,show('sim')):simOpen(simNext().id)}
+  if(k==='write'){MY.word=null;show('fav');const e=$('#wrText');if(e)e.scrollIntoView({block:'center'})}
+}
+
+/* ================= 미팅 전 5분 ================= */
+const PREP=[
+ {id:'p1',t:'첫 미팅',d:'소개하고 상황 듣기',ids:['intro.i30.0','intro.i30.1','meet.m1.0','meet.m1.2','meet.g2.0','meet.g2.2','meet.g3.1','pitch.g0.0','meet.m2.3','meet.m2.5']},
+ {id:'p2',t:'가격 협상',d:'예산과 조건 이야기',ids:['nego.g0.0','nego.g0.1','nego.g0.3','nego.g0.5','nego.g1.0','nego.g1.2','nego.g1.4','nego.g1.5','pitch.g2.4','meet.m2.3']},
+ {id:'p3',t:'재계약, 답이 없을 때',d:'이유를 묻고 다음 날짜 잡기',ids:['nego.g4.0','nego.g4.1','nego.g4.3','nego.g2.1','nego.g2.2','pitch.g3.2','nego.g5.0','nego.g5.1','meet.g5.4','nego.g4.4']},
+ {id:'p4',t:'글로벌 화상회의',d:'못 들었을 때, 반대할 때, 정리할 때',ids:['intro.w1.0','small.g1.0','small.g1.1','meet.g3.0','fix.g4.1','fix.g5.1','fix.g4.2','fix.g7.2','fix.g7.6','meet.m2.0']},
+ {id:'p5',t:'식사, 네트워킹',d:'편하게 소개하고 이어 가기',ids:['small.t3.0','intro.c1.1','intro.c1.3','intro.g5.1','small.g5.0','small.g5.3','small.g6.0','small.g6.1','intro.g6.5','small.t3.5']}];
+const PR={id:null};
+R.prep=function(){
+  const p=PREP.find(x=>x.id===PR.id)||PREP[0],list=p.ids.map(i=>ITEMS[i]).filter(Boolean);
+  $('#main').innerHTML=`<h2>미팅 전 5분<small>Warm up</small></h2><p class="desc">들어가기 직전에 꼭 쓸 문장 10개만 입에 붙입니다. 듣기 → 떠올리기 순서로 한 번씩 하세요.</p>
+   <div class="chips">${PREP.map(x=>`<button class="chip" data-pp="${x.id}" aria-pressed="${x===p}">${esc(x.t)}</button>`).join('')}</div>
+   <button class="btn p wide" id="ppL">${I.play} 1. 이어 듣기 · ${mins(list)}</button><button class="btn wide" id="ppR">2. 한국어만 보고 떠올리기</button>${showBar()}${list.map(card).join('')}`;
+  $$('[data-pp]').forEach(b=>b.onclick=()=>{PR.id=b.dataset.pp;R.prep();applyShow()});
+  $('#ppL').onclick=()=>listenOpen([{t:p.t,items:list}],'prep');
+  $('#ppR').onclick=()=>{st.prefs.mode='recall';save();playerOpen(list,p.t)};
+};
+
+/* ================= 내 문장: 직접 추가하고 써 보기 ================= */
+const MY={word:null,add:false};
+function mineLoad(){Object.keys(ITEMS).forEach(k=>{if(k.startsWith('m.'))delete ITEMS[k]});
+  st.mine.forEach(x=>{ITEMS[x.id]={id:x.id,en:x.en,kr:x.kr||'',tip:x.tip||'',sec:'mine',tts:true,own:!!x.own,vbl:'{'+x.en.replace(/[{}]/g,'')+'}'}})}
+const wordToday=()=>{const l=Object.entries(st.vb).filter(([id])=>ITEMS[id]).sort((a,b)=>a[1].b-b[1].b).map(([id])=>ITEMS[id]);
+  const p=l.length?l:quizSet();const day=Math.round(new Date(TODAY+'T00:00:00')/864e5);return p.length?p[day%Math.min(p.length,10)]:VITEMS[0]};
+function mineAdd(en,kr,tip,own){const id='m.'+Date.now().toString(36);st.mine.push({id,en,kr,tip,own});st.fav[id]=Date.now();mineLoad();save();return id}
+R.fav=function(){
+  const list=favList(),w=MY.word||wordToday();MY.word=w;
+  $('#main').innerHTML=`<h2>내 문장<small>My phrases</small></h2>
+   <div class="card wr"><p class="small muted" style="margin:0">오늘 써 볼 표현</p><p class="en vh"><button class="vw" data-vw="${w.id}">${esc(w.en)}</button></p><p class="kr vm">${esc(w.kr)}</p>
+    <label class="f" for="wrText">이번 주 실제 미팅이나 일을 떠올려 한 문장</label><textarea id="wrText" rows="3" placeholder="${esc(w.vex)}" lang="en"></textarea>
+    <div class="row"><button class="btn p" id="wrSave" style="flex:1">저장</button><button class="btn" id="wrClaude" style="flex:1">Claude에 교정 요청</button><button class="btn sm" id="wrNext">다른 표현</button></div>
+    <p class="small muted" style="margin:8px 0 0">교정 요청은 Claude 앱을 열어 이 문장을 보냅니다. 고객사 이름은 빼고 적으세요.</p></div>
+   <button class="btn wide" id="addT" aria-expanded="${MY.add}">＋ 미팅, 수업에서 들은 표현 추가</button>
+   ${MY.add?`<div class="card wr"><label class="f" for="adEn">영어 표현이나 문장</label><textarea id="adEn" rows="2" lang="en"></textarea><label class="f" for="adKr">뜻</label><input id="adKr"><label class="f" for="adTip">메모 (선택)</label><input id="adTip" placeholder="누가, 어떤 상황에서"><button class="btn p wide" id="adSave" style="margin-top:12px">추가</button></div>`:''}
+   ${list.length?`<div class="gh"><h3>${list.length}개<small>Saved</small></h3><button class="btn sm" id="favAll">${I.play} 따라하기</button></div>`+(list.some(x=>!x.tts)?`<button class="btn wide" data-ll="fav">${I.play} 이어 듣기 · ${mins(list.filter(x=>!x.tts))}</button>`:'')+showBar()+list.map(x=>card(x)+(x.tts?`<button class="btn sm del" data-del="${x.id}">위 문장 삭제</button>`:'')).join('')
+   :'<p class="muted">카드의 ♡를 누르거나 직접 추가하면 여기에 모입니다.</p>'}`;
+  const re=()=>{R.fav();applyShow()};
+  const a=$('#favAll');if(a)a.onclick=()=>playerOpen(list,'내 문장');
+  const val=()=>$('#wrText').value.trim();
+  $('#wrNext').onclick=()=>{const p=VITEMS.filter(v=>v.id!==w.id&&!known(v.id));MY.word=(p.length?p:VITEMS)[Math.floor(Math.random()*(p.length||VITEMS.length))];re()};
+  $('#wrSave').onclick=()=>{const t=val();if(t.length<5){toast('한 문장을 적어 주세요');return}mineAdd(t,`${w.en} · ${w.kr}`,'내가 쓴 문장',1);courseDone('write');MY.word=null;toast('저장했습니다');re()};
+  $('#wrClaude').onclick=()=>{const t=val();if(t.length<5){toast('한 문장을 적어 주세요');return}window.open(claudeUrl(claudePrompt('fix',{...w,mine:t})),'_blank','noopener')};
+  $('#addT').onclick=()=>{MY.add=!MY.add;re()};
+  const s=$('#adSave');if(s)s.onclick=()=>{const en=$('#adEn').value.trim(),kr=$('#adKr').value.trim();if(!en||!kr){toast('영어와 뜻을 모두 적어 주세요');return}mineAdd(en,kr,$('#adTip').value.trim());MY.add=false;toast('추가했습니다');re()};
+  $$('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='한 번 더 누르면 삭제';return}st.mine=st.mine.filter(x=>x.id!==id);['fav','reps','known','vb'].forEach(k=>delete st[k][id]);mineLoad();save();re()});
+};
 
 /* ---------- 오늘 ---------- */
 function todaySet(){
@@ -1657,18 +1854,17 @@ function todaySet(){
 R.today=function(){
   const set=todaySet(), n=st.days[TODAY]||0, goal=30;
   $('#main').innerHTML=`<div class="hero"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="big">${n}<span style="font-size:16px;font-weight:700;color:#c9c3bc"> / ${goal}회</span></div><p>오늘 따라 말한 횟수 · ${streak()}일 연속</p></div>
-     <button class="btn p" id="goToday">${I.play} 오늘 10문장</button></div>
+     <button class="btn p" data-go="prep">미팅 전 5분</button></div>
      <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100,n/goal*100)}%"></i></div></div>
-   <p class="desc">▶ 버튼을 누르면 한 문장씩 읽어 주고, 따라 말할 시간을 준 뒤 다음으로 넘어갑니다. 따라 말한 횟수는 자동으로 기록됩니다. 화면은 꺼지지 않습니다.</p>
-   <div class="ll"><button data-qz><i>?</i><span><b>오늘의 표현 테스트</b><small>복습 ${Math.min(10,dueList().length)}개, 새 표현 ${quizSet().length-Math.min(10,dueList().length)}개</small></span><em>빈칸 채우기</em></button></div>
+   ${courseHtml()}
    ${listenCard()}
    <div class="gh"><h3>주제별 연습<small>Topics</small></h3></div><div class="tiles">${BIZ.map(s=>`<button class="tile" data-go="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.en)}</span><div class="bar"><i style="width:${pct(s.id)}%"></i></div><small>${pct(s.id)}% · ${SECITEMS[s.id].length}문장 · 스크립트 ${s.scripts.length}</small></button>`).join('')}
      <button class="tile" data-go="altos"><b>알토스 표현</b><span>Altos expressions</span><div class="bar"><i style="width:${pct('altos')}%"></i></div><small>${pct('altos')}% · 표현 ${E.length} · 문장 ${S.length}</small></button></div>
    ${showBar()}
    <div class="gh"><h3>오늘의 10문장<small>Today's set</small></h3><button class="btn sm" id="goToday2">${I.play} 전체 따라하기</button></div>
    ${set.map(card).join('')||'<p class="muted">모든 문장을 익혔습니다.</p>'}`;
-  $('#goToday').onclick=$('#goToday2').onclick=()=>playerOpen(set,'오늘의 10문장');
-  $('[data-qz]').onclick=()=>{VV.mode='quiz';VV.q=null;VV.pool=null;show('vocab')};
+  $('#goToday2').onclick=()=>playerOpen(set,'오늘의 10문장');
+  $$('[data-course]').forEach(b=>b.onclick=()=>courseGo(b.dataset.course));
   $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 };
 
@@ -1747,14 +1943,6 @@ R.altos=function(){
   const a=$('#aAll');if(a)a.onclick=()=>playerOpen(V.list,AV.mode==='expr'?'알토스 표현':'다큐 문장');
 };
 
-/* ---------- 내 문장 ---------- */
-R.fav=function(){
-  const list=favList();
-  $('#main').innerHTML=`<h2>내 문장<small>My phrases</small></h2><p class="desc">카드의 ♡를 누르면 여기에 모입니다. 다음 미팅 전에 꼭 쓸 문장만 담아 두고 반복해서 들으세요.</p>
-   ${list.length?`<button class="btn p wide" data-ll="fav">${I.play} 이어 듣기 · ${mins(list)}</button>`+showBar()+`<div class="gh"><h3>${list.length}개<small>Saved</small></h3><button class="btn sm" id="favAll">${I.play} 따라하기</button></div>`+list.map(card).join('')
-   :'<div class="card"><p class="kr" style="margin:0">아직 담은 문장이 없습니다. 아무 섹션에서나 카드의 ♡를 눌러 보세요.</p></div>'}`;
-  const a=$('#favAll');if(a)a.onclick=()=>playerOpen(list,'내 문장');
-};
 /* ---------- 찾기 ---------- */
 let SQ='';
 R.search=function(){
@@ -1784,23 +1972,26 @@ R.log=function(){
    <div class="gh"><h3>설정<small>Settings</small></h3></div>
    <label class="f" for="sNat">음성</label><select id="sNat"><option value="1" ${st.prefs.natural?'selected':''}>자연스러운 미국 남성 (권장)</option><option value="0" ${st.prefs.natural?'':'selected'}>휴대폰 기본 음성</option></select>
    <div class="row" style="margin-top:10px"><button class="btn sm" id="sTest">${I.play} 목소리 들어 보기</button><button class="btn sm" id="sDl">오프라인용 음성 저장</button></div>
-   <p class="small muted" id="sDlMsg">자연스러운 음성은 처음 들을 때 내려받아 저장합니다. 지하철처럼 인터넷이 약한 곳에서 쓰려면 "오프라인용 음성 저장"을 한 번 눌러 두세요(약 20MB).</p>
+   <p class="small muted" id="sDlMsg">자연스러운 음성은 처음 들을 때 내려받아 저장합니다. 지하철처럼 인터넷이 약한 곳에서 쓰려면 "오프라인용 음성 저장"을 한 번 눌러 두세요(약 25MB).</p>
    <div id="sDev" ${st.prefs.natural?'hidden':''}><label class="f" for="sVoice">휴대폰 음성 고르기</label><select id="sVoice"><option value="">자동 선택</option>${VOICES.map(v=>`<option ${st.prefs.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
    <p class="small muted">목소리 목록이 비어 있거나 소리가 안 나면, 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 Google 음성 엔진과 영어 음성 데이터를 설치하세요.</p></div>
    <label class="f" for="sRate">기본 속도</label><select id="sRate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${st.prefs.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
-   <div class="row" style="margin-top:22px"><button class="btn sm" id="sExport">기록 내보내기</button><button class="btn sm" id="sReset">기록 초기화</button></div>
-   <p class="small muted">기록은 이 휴대폰 안에만 저장됩니다. 비용이 들지 않고, 인터넷이 끊겨도 열립니다.</p>
+   <div class="row" style="margin-top:22px"><button class="btn sm" id="sExport">기록 내보내기</button><button class="btn sm" id="sImport">기록 가져오기</button><input type="file" id="sFile" accept="application/json,.json" hidden><button class="btn sm" id="sReset">기록 초기화</button></div>
+   <p class="small muted">기록은 이 휴대폰 안에만 저장됩니다. 휴대폰을 바꾸거나 브라우저 데이터를 지우기 전에 내보내 두세요. 비용이 들지 않고, 인터넷이 끊겨도 열립니다.</p>
    <p class="small muted">앱 버전: ${BUILD}</p>`;
   $('#sVoice').onchange=e=>{st.prefs.voice=e.target.value;save()};
   $('#sNat').onchange=e=>{st.prefs.natural=e.target.value==='1';save();$('#sDev').hidden=st.prefs.natural};
-  $('#sDl').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const all=[...new Set(Object.values(ITEMS).map(x=>audioUrl(x.say||x.en)))];let n=0,f=0;
+  $('#sDl').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const all=[...new Set(Object.values(ITEMS).filter(x=>!x.tts).map(x=>audioUrl(x.say||x.en)))];let n=0,f=0;
     for(let i=0;i<all.length;i+=6){await Promise.all(all.slice(i,i+6).map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;n++}).catch(()=>f++)));$('#sDlMsg').textContent=`저장 중 ${n+f}/${all.length}`}
     $('#sDlMsg').textContent=f?`${n}개 저장, ${f}개 실패. 인터넷이 될 때 다시 눌러 주세요.`:`${n}개 모두 저장했습니다. 이제 인터넷 없이도 자연스러운 음성으로 들립니다.`;b.disabled=false};
   $('#sRate').onchange=e=>{st.prefs.rate=+e.target.value;save()};
   $('#sTest').onclick=e=>{speak("Thanks for making the time today. Let me quickly recap what we discussed.")};
+  $('#sImport').onclick=()=>$('#sFile').click();
+  $('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.reps!=='object'||typeof d.days!=='object'||!d.reps||!d.days)throw 0;
+    if(!confirm('지금 이 휴대폰의 기록을 가져온 파일로 바꿉니다. 계속할까요?'))return;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(x){toast('이 앱에서 내보낸 기록 파일이 아닙니다')}};
   $('#sExport').onclick=()=>{const b=new Blob([JSON.stringify(st,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`altos-biz-${TODAY}.json`;a.click()};
   let arm=false;$('#sReset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=true;b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{arm=false;b.textContent='기록 초기화'},3000);return}
-    if(L.on)listenStop();st={reps:{},known:{},days:{},listen:{},pos:{},vb:{},fav:st.fav,prefs:st.prefs};save();R.log();head();toast('기록을 지웠습니다')};
+    if(L.on)listenStop();st={reps:{},known:{},days:{},listen:{},pos:{},vb:{},sim:{},course:{},mine:st.mine,fav:st.fav,prefs:st.prefs};save();R.log();head();toast('기록을 지웠습니다')};
   if(TTS&&!VOICES.length)setTimeout(()=>{loadVoices();if(tab==='log'&&VOICES.length)R.log()},800);
 };
 
@@ -1826,7 +2017,7 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-const BUILD='2026-12-22 알토스 표현 노트';
+const BUILD='2026-12-22 실전·오늘 코스';
 /* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;
@@ -1838,7 +2029,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 
 /* ================= init ================= */
-setMain(false);
+mineLoad();setMain(false);
 const h0=location.hash.slice(1);show(TABS.some(t=>t[0]===h0)?h0:'today');
 
 </script>

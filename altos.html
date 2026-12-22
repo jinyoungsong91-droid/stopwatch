@@ -1117,7 +1117,79 @@ const VOC=[
  ['inquiry','inquiry','inquiries','문의','question보다 격식 있는 말','We get about ten {inquiries} a week.','일주일에 문의가 열 건쯤 와요.'],
  ['renewal','renewal','renewal','갱신, 재계약','계약 만료 대화에서','Your {renewal} date is coming up in June.','6월에 재계약 시점이 다가와요.'],
 ]}];
-const VITEMS=VOC.flatMap((g,gi)=>g.items.map(v=>({id:'v.'+v[0],en:v[1],re:v[2],kr:v[3],tip:v[4],vex:v[5].replace(/[{}]/g,''),vbl:v[5],vkr:v[6],say:v[1]+'. '+v[5].replace(/[{}]/g,''),sec:'vocab',g:gi})));
+/* ============ 알토스 다큐에서 배우는 표현 ============ [7]=출처가 표현 목록일 때 그 문장의 한국어 */
+const VOC_ALTOS0=VOC.length;
+VOC.push(
+{t:'알토스: 태도와 신념',en:'Mindset',alt:1,items:[
+ ['a_getrich','get rich slow','get rich slow','천천히 부자가 되다','get rich quick(일확천금)을 뒤집은 말. 장기 관점을 말할 때','We like to {get rich slow}, one renewal at a time.','저희는 재계약 하나씩, 천천히 부자가 되는 쪽이 좋아요.'],
+ ['a_tapdance','tap dance to work','tap dance to work','신나서 출근하다','일이 즐겁다는 버핏식 비유','I don\'t {tap dance to work} every day, but I do like my job.','매일 신나서 출근하는 건 아니지만, 제 일을 좋아해요.'],
+ ['a_circle','circle of competence','circle of competence','자신이 잘 아는 영역','할 수 있는 일의 경계를 말할 때','Pricing is outside my {circle of competence}, so let me ask.','가격은 제가 잘 아는 영역이 아니니 여쭤볼게요.'],
+ ['a_longterm','long-term greedy','long-term greedy','길게 보고 욕심내는','당장의 이익보다 오래갈 관계를 택할 때','We\'re {long-term greedy}, so we said no to the quick deal.','저희는 길게 보기 때문에 급한 계약은 거절했어요.'],
+ ['a_stayin','stay in the game','stay in the game','버티며 계속 해 나가다','성과가 늦어도 포기하지 않는다는 뜻','The first year is about {staying in the game}.','첫해에는 버티며 계속하는 게 중요해요.'],
+ ['a_owngame','play our own game','playing our own game','우리 방식대로 하다','경쟁사를 따라가지 않을 때','Let\'s ignore the noise and {play our own game}.','주변 소리는 신경 쓰지 말고 우리 방식대로 하죠.'],
+ ['a_destiny','control your own destiny','control your own destiny','스스로 앞길을 정하다','남에게 휘둘리지 않는 상태','Saving early lets you {control your own destiny}.','일찍 저축하면 앞길을 스스로 정할 수 있어요.'],
+ ['a_conviction','have conviction','have conviction','확신을 가지다','남들이 의심할 때도 믿는 것','I {have conviction} about this plan, even if it takes time.','시간이 걸리더라도 저는 이 계획에 확신이 있어요.'],
+ ['a_tough','go through a tough patch','going through the tough patches|goes through a tough patch','힘든 시기를 겪다','사람, 회사, 관계 모두에 사용','We {went through a tough patch}, but the team stayed together.','힘든 시기를 겪었지만 팀은 흩어지지 않았어요.'],
+ ['a_fire','fire in the belly','fire in the belly','강한 열정과 투지','사람의 의욕을 칭찬할 때','She has real {fire in the belly}.','그분은 정말 투지가 있어요.','전형적이지 않은 길을 걸어온 덕분에 그런 투지가 생겼어요.'],
+ ['a_loveof','for the love of the game','for the love of the game','그 일이 좋아서','돈이나 명예가 아니라 일 자체가 이유일 때','He still teaches {for the love of the game}.','그분은 아직도 그 일이 좋아서 가르쳐요.','마이클 조던은 그 일이 좋아서 매년 코트에 나왔어요.'],
+ ['a_beatup','beat yourself up','beat ourselves up','자책하다','Don\'t와 함께 위로할 때 자주 사용','Don\'t {beat yourself up}. It was a tough call.','자책하지 마세요. 어려운 결정이었어요.','젊었을 때는 더 빨리 키우지 못했다고 자책하곤 했어요.'],
+ ['a_part','do my part','do my part','제 몫을 다하다','겸손하게 기여를 말할 때','I\'m just trying to {do my part}.','저는 제 몫을 하려는 것뿐이에요.','스톡홀름의 좋은 날씨로 맞이하면서 제 몫을 하려고 했어요.'],
+]},
+{t:'알토스: 성장과 사업',en:'Growth & business',alt:1,items:[
+ ['a_odds','increase the odds of','increases? the odds of','~의 확률을 높이다','보장하지는 못하지만 도움이 된다고 말할 때','A short trial {increases the odds of} success.','짧은 시범 운영이 성공 확률을 높여 줘요.','준비를 잘하면 성공 확률이 크게 높아져요.'],
+ ['a_track','track record','track record','지금까지의 실적','회사나 사람의 신뢰를 말할 때','They have a strong {track record} in training.','그 회사는 교육 분야에서 실적이 탄탄해요.'],
+ ['a_pain','short-term pain','short-term pain','당장의 고통','장기적인 이득을 위해 감수하는 것','It\'s {short-term pain} for long-term gain.','길게 얻기 위해 당장 감수하는 고통이에요.'],
+ ['a_moat','moat','moat','남이 따라오기 힘든 강점','회사의 경쟁 우위를 말할 때. 원뜻은 성 둘레의 해자','Our client relationships are our {moat}.','고객과의 관계가 저희의 경쟁력이에요.','속도만으로는 강점이 되지 않아요. 고객을 오래 이해한 것이 더 중요해요.'],
+ ['a_principles','first principles','first principles','가장 기본이 되는 원리','관행을 걷어 내고 처음부터 생각할 때','Let\'s think about this from {first principles}.','이건 가장 기본부터 따져 보죠.','뛰어난 기술 창업자는 기본 원리부터 질문해요.'],
+ ['a_wisdom','conventional wisdom','conventional wisdom','통념','남들이 당연하게 믿는 생각. 보통 반박할 때','{Conventional wisdom} says longer lessons are better.','통념으로는 수업이 길수록 좋다고 하죠.','저희는 첫 투자부터 업계의 통념을 깨고 있었어요.'],
+ ['a_sticky','sticky','sticky','한번 쓰면 계속 쓰게 되는','제품이나 서비스의 유지력이 높을 때','The app is {sticky} because people use it daily.','매일 쓰게 되니까 그 앱은 이탈이 적어요.','업무에 깊이 자리 잡은 서비스가 얼마나 오래 쓰이는지 사람들은 과소평가해요.'],
+ ['a_allcosts','at all costs','at all costs','무슨 수를 써서라도','강한 우선순위. avoid와도 자주 사용','We want to avoid delays {at all costs}.','지연은 무슨 수를 써서라도 피하고 싶어요.','시장은 하룻밤 사이에 무조건 수익을 내라는 쪽으로 바뀌었어요.'],
+ ['a_gap','fill the gap','fill that gap','빈틈을 메우다','기존에 없던 부분을 채울 때','AI practice {fills the gap} between lessons.','AI 연습이 수업 사이의 빈틈을 메워 줘요.','은행이 일반 소비자에게 대출하지 않아서 저희가 그 빈틈을 메웠어요.'],
+ ['a_belly','go belly up','went belly up','망하다','회사가 문을 닫을 때. 구어라 공식 문서에는 피하기','Their main supplier {went belly up} last year.','그 회사의 주요 공급사가 작년에 망했어요.'],
+ ['a_feet','get back on our feet','get back on our feet','다시 일어서다','실패나 위기에서 회복할 때','It took us a year to {get back on our feet}.','다시 일어서는 데 1년이 걸렸어요.'],
+ ['a_brace','brace for impact','brace for impact','충격에 대비하다','나쁜 소식이 예상될 때','Budgets are being cut, so {brace for impact}.','예산이 줄고 있으니 충격에 대비하세요.','금리가 급등했을 때 저희는 충격에 대비해 일찍 비용을 줄였어요.'],
+ ['a_gutsy','a gutsy move','gutsy move','배짱 있는 결정','위험을 감수한 결정을 칭찬할 때','Raising prices was {a gutsy move}.','가격을 올린 건 배짱 있는 결정이었어요.','대출 규모를 75% 줄인 건 정말 배짱 있는 결정이었어요.'],
+ ['a_exception','the exception rather than the rule','the exception rather than the rule','일반적이지 않은 예외','드문 성공 사례를 경계할 때','Fast results are {the exception rather than the rule}.','빠른 성과는 일반적이라기보다 예외예요.','하룻밤 사이의 유니콘 성공은 일반적이라기보다 예외예요.'],
+ ['a_upright','up and to the right','up and to the right','계속 우상향하는','성장 그래프에서 온 말. not always와 자주 사용','Our attendance isn\'t always {up and to the right}.','저희 출석률이 항상 오르기만 하는 건 아니에요.','회사를 키우는 건 결혼 같아서 늘 장밋빛으로 오르기만 하지는 않아요.'],
+]},
+{t:'알토스: 구동사',en:'Phrasal verbs',alt:1,items:[
+ ['a_workout','work out','work out as we expect','일이 잘 풀리다','결과가 기대대로 될 때. 운동하다라는 뜻도 있음','I hope the new schedule {works out}.','새 일정이 잘 풀리면 좋겠어요.'],
+ ['a_turndown','turn down','turned us down','거절하다','제안이나 초대를 거절할 때','They {turned down} our first offer.','그쪽에서 저희 첫 제안을 거절했어요.','저희의 가장 좋은 출자자 중 몇 곳은 투자하기 전에 두 번이나 거절했어요.'],
+ ['a_missout','miss out on','missed out on','좋은 기회를 놓치다','뒤에 놓친 대상을 붙임','Sign up early so you don\'t {miss out on} the discount.','할인을 놓치지 않게 일찍 신청하세요.','저희는 놓쳤다고 느낀 회사의 다음 주자를 찾고 있었어요.'],
+ ['a_flatten','flatten out','flatten out','성장이 둔해지다','오르던 수치가 완만해질 때','Sign-ups {flattened out} in the summer.','여름에 신청 증가세가 둔해졌어요.','회사는 빠르게 크다가 성장이 둔해지는 S자 곡선을 거쳐요.'],
+ ['a_backaway','back away','back away','물러서다','부담스러워서 포기할 때','They {backed away} when they saw the price.','그쪽은 가격을 보고 물러섰어요.','3천만 달러를 구하기는 어려웠지만 그 시점에 물러설 수는 없었어요.'],
+ ['a_pullback','pull back','pull back on','(규모, 지출을) 줄이다','보통 pull back on + 대상','Many companies are {pulling back} on travel.','많은 회사가 출장을 줄이고 있어요.','2022년에 자본이 마르면서 저희는 확장을 줄여야 했어요.'],
+ ['a_leaninto','lean into','lean into','적극적으로 뛰어들다','피하지 않고 더 힘을 쏟을 때','Let\'s {lean into} what\'s already working.','이미 잘되는 것에 더 힘을 쏟죠.','좋은 회사를 일찍 알아봤지만 적극적으로 뛰어들 용기가 부족했어요.'],
+ ['a_tapinto','tap into','tap into','(잠재된 것을) 끌어내 활용하다','에너지, 시장, 경험 등에','We want to {tap into} your team\'s experience.','귀 팀의 경험을 활용하고 싶어요.','저희는 사명감 있는 창업자들의 끈질긴 에너지를 끌어내려고 해요.'],
+ ['a_creepin','creep in','creeps in','슬며시 스며들다','의심, 실수, 나쁜 습관이 생길 때','Mistakes {creep in} when we rush.','서두르면 실수가 슬며시 생겨요.','자기 의심이 스며들 때마다 옳은 길을 가고 있다고 되새겨요.'],
+ ['a_giveup','give up on','giving up on','~를 포기하다','사람이나 계획에 대한 기대를 접을 때','Please don\'t {give up on} the program yet.','아직 프로그램을 포기하지 말아 주세요.','위기 뒤에 매출이 둔해지자 일부 사람들은 그 회사를 포기하기 시작했어요.'],
+ ['a_goabout','go about','go about','(일에) 접근하다, 해 나가다','방법을 물을 때 특히 유용','How should we {go about} choosing a vendor?','업체 선정은 어떻게 해 나가면 좋을까요?','챗봇을 붙이는 건 그 문제를 풀어 가는 자연스러운 방법이 아니었어요.'],
+ ['a_letgo','let go of','let go of','(직원을) 내보내다, 놓아주다','fire보다 부드러운 말','The company had to {let go of} ten people.','그 회사는 열 명을 내보내야 했어요.','팬데믹에서 살아남기 위해 직원 약 33%를 내보내야 했어요.'],
+ ['a_stuckwith','stick with someone','stuck with me','오래 기억에 남다','말이나 장면이 잊히지 않을 때','Her advice has {stuck with me} for years.','그분의 조언이 몇 년째 기억에 남아 있어요.'],
+]},
+{t:'알토스: 생각을 말하는 표현',en:'Making your point',alt:1,items:[
+ ['a_inprinciple','in principle','in principle','원칙적으로','세부는 남았지만 방향은 동의할 때','We agree {in principle}, but we need to check the budget.','원칙적으로는 동의하지만 예산을 확인해야 해요.'],
+ ['a_luxury','have the luxury to','ha(?:ve|s) the luxury to','~할 여유가 있다','보통 부정문. of + -ing 형태도 자주 사용','We don\'t {have the luxury to} wait until next year.','저희는 내년까지 기다릴 여유가 없어요.'],
+ ['a_overover','over and over again','over and over again','몇 번이고 반복해서','반복을 강조할 때','We hear the same question {over and over again}.','같은 질문을 몇 번이고 반복해서 들어요.'],
+ ['a_bigskeptic','a big skeptic','big skeptic','매우 회의적인 사람','처음에 반대했던 일을 솔직히 말할 때','I was {a big skeptic} at first, but I changed my mind.','처음에는 아주 회의적이었는데 생각이 바뀌었어요.','솔직히 처음에는 제가 그 투자에 가장 회의적이었어요.'],
+ ['a_resonate','resonate with','resonated with','마음에 와닿다','이야기나 메시지가 공감을 얻을 때','That story really {resonated with} our team.','그 이야기가 저희 팀 마음에 정말 와닿았어요.','고슴도치 창업자라는 개념이 저희에게 정말 와닿았어요.'],
+ ['a_foreign','a foreign concept','foreign concept','생소한 개념','상대에게 익숙하지 않은 일을 말할 때','Remote work was {a foreign concept} to us back then.','그때 저희에게 원격 근무는 생소한 개념이었어요.','15년 전 한국에서 10년 넘게 투자한다는 건 아주 생소한 개념이었어요.'],
+ ['a_wary','be wary','be wary','조심하다, 경계하다','뒤에 of + 명사도 자주 사용','{Be wary} of numbers that look too good.','너무 좋아 보이는 숫자는 조심하세요.'],
+ ['a_sitback','sit back and wait','sit back and wait','손 놓고 기다리다','먼저 움직여야 한다고 말할 때 can\'t와 함께','We can\'t just {sit back and wait} for an answer.','손 놓고 답을 기다릴 수만은 없어요.','AI 시대에는 다음 이사회만 손 놓고 기다릴 수 없어요.'],
+ ['a_sake','for the sake of it','for the sake of it','별 이유 없이 그냥','의미 없는 일을 경계할 때','Let\'s not have a meeting just {for the sake of it}.','별 이유 없이 회의를 하지는 말죠.','오래갈 회사를 만든다는 게 이유 없이 천천히 간다는 뜻은 아니에요.'],
+ ['a_basics','go back to the basics','go back to the basics','기본으로 돌아가다','논의가 복잡해졌을 때','When numbers drop, we {go back to the basics}.','수치가 떨어지면 저희는 기본으로 돌아가요.','기본으로 돌아가 보죠. 벤처캐피털이란 정확히 무엇일까요?'],
+ ['a_cumbersome','cumbersome','cumbersome','번거로운','절차나 시스템이 불편할 때. 격식 있는 말','The approval process is too {cumbersome}.','승인 절차가 너무 번거로워요.','예전에는 비밀번호가 너무 많아서 송금이 아주 번거로웠어요.'],
+ ['a_midst','in the midst of','in the midst of','한창 ~하는 중인','바쁜 시기나 변화를 말할 때','We\'re {in the midst of} budget planning.','저희는 한창 예산을 짜는 중이에요.','1996년 무렵 베이 에어리어는 한창 인터넷과 새로운 사랑에 빠져 있었어요.'],
+]},
+{t:'알토스: 바로 쓰는 문장 틀',en:'Sentence frames',alt:1,items:[
+ ['a_fharder','It\'s hard to do this, but it\'s even harder to do that','but it\'s even harder to','~도 어렵지만 ~은 더 어렵다','두 일을 비교해 진짜 문제를 짚을 때','{It\'s hard to} win a client, {but it\'s even harder to} keep one.','고객을 얻기도 어렵지만 지키기는 더 어려워요.'],
+ ['a_frather','We\'d rather do this than do that','We\'d rather','~보다는 차라리 ~하겠다','우리의 선택 기준을 말할 때','{We\'d rather} start small {than} promise too much.','너무 많이 약속하기보다는 작게 시작하겠습니다.'],
+ ['a_fdontthink','I don\'t think that necessarily means','I don\'t think that patience necessarily means','그렇다고 꼭 ~라는 뜻은 아니다','상대의 생각을 부드럽게 바로잡을 때','{I don\'t think that necessarily means} we should cancel.','그렇다고 꼭 취소해야 한다는 뜻은 아닌 것 같아요.'],
+ ['a_fjusta','is just a component of','is just a component of','~의 한 부분일 뿐이다','가격이나 점수에만 집중할 때 시야를 넓히는 말','Price {is just a component of} the total cost.','가격은 전체 비용의 한 부분일 뿐이에요.'],
+ ['a_fbusiness','We\'re in the business of','in the business of','우리가 하는 일의 본질은 ~이다','회사가 하는 일을 한 문장으로 말할 때','{We\'re in the business of} helping people speak up.','저희가 하는 일의 본질은 사람들이 말할 수 있게 돕는 거예요.'],
+ ['a_fworth','It\'s not going to be easy, but it\'s worth pursuing','It\'s not going to be easy, but it\'s worth','쉽지 않겠지만 해 볼 가치가 있다','어려운 제안을 설득하며 마무리할 때','{It\'s not going to be easy, but it\'s worth} trying.','쉽지는 않겠지만 해 볼 가치가 있어요.'],
+]});
+const VITEMS=VOC.flatMap((g,gi)=>g.items.map(v=>({id:'v.'+v[0],en:v[1],re:v[2],kr:v[3],tip:v[4],vex:v[5].replace(/[{}]/g,''),vbl:v[5],vkr:v[6],say:v[1]+'. '+v[5].replace(/[{}]/g,''),sec:'vocab',g:gi,alt:!!g.alt,skr:v[7]||''})));
 
 const CORE = new Set([1,4,8,12,13,14,15,17,19,23,24,25,26,28,29,30,31,33,34,35,38,39,40,41,42,45,46,47,48,50,51,53,54,58,59,60,61,66,70,71,73,77,81,83,90,92,93,95,96,98,103,105,107,108,110,111,112]);
 /* ================= helpers ================= */
@@ -1141,7 +1213,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e
 let st=Object.assign({reps:{},known:{},days:{},prefs:{}},load()||{});
 st.prefs=Object.assign({show:'both',rate:0.95,gap:'mid',rep:1,mode:'shadow',voice:''},st.prefs||{});
 st.fav=st.fav||{};
-st.pos=st.pos||{};st.vb=st.vb||{};st.listen=st.listen||{};
+st.pos=st.pos||{};st.vb=st.vb||{};['reps','known','fav'].forEach(k=>{if(st[k])delete st[k].sundefined});st.listen=st.listen||{};
 st.prefs=Object.assign({lgap:'flow',lrate:1,loop:true},st.prefs);
 if(!['shadow','recall'].includes(st.prefs.mode))st.prefs.mode='shadow';
 if(st.prefs.natural===undefined){st.prefs.natural=true;st.prefs.rate=1}
@@ -1159,7 +1231,7 @@ BIZ.forEach(sec=>{
 });
 SECITEMS.altos=[];
 E.forEach(e=>{const o={id:'e'+e.id,en:e.en,kr:e.kr,tip:e.ex,sec:'altos',core:CORE.has(e.id),ex:e.ex,say:e.en+'. '+e.ex};ITEMS[o.id]=o;SECITEMS.altos.push(o)});
-S.forEach(s=>{const o={id:'s'+s[0],en:s[2],kr:s[3],tip:s[5]||'',sec:'altos',keys:s[4]};ITEMS[o.id]=o});
+S.forEach(s=>{const o={id:'s'+s.id,en:s.en,kr:s.kr,tip:s.note||'',sec:'altos',keys:s.hints};ITEMS[o.id]=o});
 const known=id=>!!st.known[id];
 const pct=sec=>{const a=SECITEMS[sec];return a.length?Math.round(a.filter(x=>known(x.id)||(st.reps[x.id]||0)>=3).length/a.length*100):0};
 function head(){$('#hsStreak').textContent=streak();$('#hsToday').textContent=st.days[TODAY]||0;$('#hsKnown').textContent=Object.keys(st.known).length}
@@ -1439,7 +1511,8 @@ const LISTS={
   story:['내 이야기만','스토리텔링 대본',()=>partsOf('intro','내 이야기')],
   talk:['스몰토크 대화','미팅 앞뒤 가벼운 대화',()=>partsOf('small')],
   work:['업무 스크립트','서비스 소개, 미팅, 협상, 설득',()=>['pitch','meet','nego','pers'].flatMap(id=>partsOf(id))],
-  voc:['표현 노트','대본 속 숙어와 단어, 예문',()=>[{t:'표현 노트',items:tab==='vocab'&&VV.list?VV.list:VITEMS}]],
+  voc:['표현 노트','숙어와 단어, 예문 전체',()=>[{t:'표현 노트',items:tab==='vocab'&&VV.list?VV.list:VITEMS}]],
+  valt:['알토스 표현 노트','다큐에서 배우는 표현과 예문',()=>VOC.map((g,gi)=>({t:g.t.replace('알토스: ',''),items:VITEMS.filter(v=>v.g===gi&&v.alt)})).filter(p=>p.items.length)],
   fav:['내 문장','♡로 담아 둔 문장',()=>[{t:'내 문장',items:favList()}]]};
 const flat=ps=>ps.flatMap(p=>p.items);
 const listenCard=()=>`<div class="gh"><h3>이동 중 듣기<small>Listen on the go</small></h3></div><div class="ll">${Object.entries(LISTS).map(([k,[t,d,f]])=>{const ps=f().filter(p=>p.items.length);if(!ps.length)return '';
@@ -1457,7 +1530,7 @@ function card(it){
   const r=st.reps[it.id]||0;
   return `<div class="card${known(it.id)?' known':''}" data-id="${esc(it.id)}">
     ${it.bad?`<p class="bad"><span>흔한 표현</span>${esc(it.bad)}</p><p class="good-l">원어민은 이렇게</p>`:''}<p class="en">${it.core?'<span class="star" title="실전 핵심">★ </span>':''}${hlv(it)}</p>
-    <p class="kr">${esc(it.kr)}</p>${it.tip?`<p class="tip">${hl(it.tip)}</p>`:''}
+    <p class="kr">${esc(it.kr)}</p>${it.tip?`<p class="tip">${it.ex?hlv({id:it.id,en:it.tip}):hl(it.tip)}</p>`:''}
     <div class="acts"><button class="ic play" data-play="${esc(it.id)}" aria-label="듣기">${I.play}</button>
       <button class="ic" data-slow="${esc(it.id)}" aria-label="천천히 듣기">0.8×</button>
       <button class="ic rep" data-rep1="${esc(it.id)}" aria-label="따라 말했어요">따라함 <b>${r}</b></button>
@@ -1496,21 +1569,24 @@ const R={};
 SECITEMS.vocab=VITEMS;VITEMS.forEach(v=>{ITEMS[v.id]=v});
 /* 대본 문장 ↔ 표현 연결. 자기소개 대본을 먼저 보여 준다 */
 const VIN={},VSRC={};
-{const it=Object.values(ITEMS).filter(x=>x.sec!=='vocab'&&x.sec!=='altos').sort((a,b)=>(b.sec==='intro')-(a.sec==='intro')||!!b.script-!!a.script);
-VITEMS.forEach(v=>{const re=new RegExp(v.re,'i');VSRC[v.id]=[];it.forEach(x=>{if(re.test(plain(x.en))){(VIN[x.id]=VIN[x.id]||[]).push(v);VSRC[v.id].push(x.id)}})});}
+{const all=Object.values(ITEMS).filter(x=>x.sec!=='vocab');
+const rank=x=>x.sec==='altos'?(x.ex?5:4):(x.sec==='intro'?0:2)+(x.script?0:1);const it=all.slice().sort((a,b)=>rank(a)-rank(b));
+VITEMS.forEach(v=>{const re=new RegExp(v.re,'i');const hit=it.filter(x=>re.test(plain(x.en)+(x.ex?' / '+x.ex:'')));
+  hit.forEach(x=>(VIN[x.id]=VIN[x.id]||[]).push(v));
+  VSRC[v.id]=(v.alt?[...hit.filter(x=>x.sec==='altos'),...hit.filter(x=>x.sec!=='altos')]:hit).map(x=>x.id)})}
 /* 대본 안의 표현에 밑줄. 태그 안쪽은 건드리지 않는다 */
 function hlv(x){let h=hl(x.en);(VIN[x.id]||[]).forEach(v=>{const re=new RegExp('(?![^<]*>)('+v.re.replace(/'/g,'&#39;')+')','i');h=h.replace(re,m=>`<button class="vw" data-vw="${v.id}">${m}</button>`)});return h}
 const enOf=x=>hl(x.en)+(x.vex?`<span class="px">${esc(x.vex)}</span>`:'');
 const krOf=x=>x.kr+(x.vkr?` · ${x.vkr}`:'');
-const blank=v=>esc(v.vbl).replace(/\{(.+?)\}/,(m,a)=>`<b class="bk">${a.split(' ').map(w=>f1(w)).join(' ')}</b>`);
+const blank=v=>esc(v.vbl).replace(/\{(.+?)\}/g,(m,a)=>`<b class="bk">${a.split(' ').map(w=>f1(w)).join(' ')}</b>`);
 const f1=w=>/^&#?\w+;/.test(w)?'____':w.length<2?'_':w[0]+'____';
-const full=v=>esc(v.vbl).replace(/\{(.+?)\}/,'<mark>$1</mark>');
+const full=v=>esc(v.vbl).replace(/\{(.+?)\}/g,'<mark>$1</mark>');
 function vcard(v){
   const src=ITEMS[VSRC[v.id][0]],r=st.reps[v.id]||0,bx=(st.vb[v.id]||{}).b||0;
-  const where=src.script?BIZ.find(s=>s.id===src.sec).scripts.find(s=>s.id===src.script).t:BIZ.find(s=>s.id===src.sec).name;
+  const alt=src.sec==='altos';const where=alt?(src.ex?'알토스 표현':'알토스 다큐 문장'):src.script?BIZ.find(s=>s.id===src.sec).scripts.find(s=>s.id===src.script).t:BIZ.find(s=>s.id===src.sec).name;
   return `<div class="card vc${known(v.id)?' known':''}" data-id="${v.id}"><p class="en vh">${esc(v.en)}</p><p class="kr vm">${esc(v.kr)}</p><p class="tip">${esc(v.tip)}</p>
    <div class="vl"><small>예문</small><p class="en">${full(v)}</p><p class="kr">${esc(v.vkr)}</p></div>
-   <div class="vl"><small>대본에서 · ${esc(where)}</small><p class="en">${hl(src.en)}</p><p class="kr">${esc(src.kr)}</p><button class="ic play" data-play="${esc(src.id)}" aria-label="대본 문장 듣기">${I.play}</button></div>
+   <div class="vl"><small>${alt?'출처':'대본에서'} · ${esc(where)}</small><p class="en">${hl(src.ex||src.en)}</p><p class="kr">${esc(src.ex?v.skr:src.kr)}</p><button class="ic play" data-play="${esc(src.id)}" aria-label="대본 문장 듣기">${I.play}</button></div>
    <div class="acts"><button class="ic play" data-play="${v.id}" aria-label="표현과 예문 듣기">${I.play}</button><button class="ic" data-slow="${v.id}" aria-label="천천히 듣기">0.8×</button>
     <button class="ic rep" data-rep1="${v.id}" aria-label="따라 말했어요">따라함 <b>${r}</b></button><span class="sp"></span>
     <button class="ic fav${st.fav[v.id]?' faved':''}" data-fav="${v.id}" aria-pressed="${!!st.fav[v.id]}" aria-label="내 문장에 담기">${st.fav[v.id]?'♥':'♡'}</button>
@@ -1518,20 +1594,27 @@ function vcard(v){
 /* 간격 복습: 맞히면 3, 7, 21, 45일 뒤, 틀리면 다음 날 다시. 3단계부터 익힘으로 본다 */
 const STEP=[1,3,7,21,45];
 const dueList=()=>VITEMS.filter(v=>st.vb[v.id]&&st.vb[v.id].d<=TODAY).sort((a,b)=>st.vb[a.id].d<st.vb[b.id].d?-1:1);
-const newList=()=>{const s=new Set(VIN_INTRO);return VITEMS.filter(v=>!st.vb[v.id]&&!known(v.id)).sort((a,b)=>s.has(b.id)-s.has(a.id))};
-const VIN_INTRO=VITEMS.filter(v=>VSRC[v.id].some(id=>ITEMS[id].sec==='intro')).map(v=>v.id);
-const quizSet=()=>{const d=dueList().slice(0,10);return [...d,...newList().slice(0,Math.max(0,10-d.length))]};
-const VV={mode:'list',cat:-2,q:null,i:0,open:false,ok:0};
+/* 새 표현은 소개 대본에 나온 것부터, 알토스 표현과 6:4로 섞는다 */
+const newList=()=>{const s=new Set(VIN_INTRO);const n=VITEMS.filter(v=>!st.vb[v.id]&&!known(v.id));
+  const a=n.filter(v=>!v.alt).sort((x,y)=>s.has(y.id)-s.has(x.id)),b=n.filter(v=>v.alt),o=[];
+  /* 알토스는 묶음별로 돌아가며 하나씩 */
+  const by=[];b.forEach(v=>(by[v.g]=by[v.g]||[]).push(v));const bb=[];const gs=by.filter(Boolean);for(let i=0;bb.length<b.length;i++)gs.forEach(g=>{if(g[i])bb.push(g[i])});
+  for(let i=0,j=0;i<a.length||j<bb.length;){for(let k=0;k<3&&i<a.length;k++)o.push(a[i++]);for(let k=0;k<2&&j<bb.length;k++)o.push(bb[j++])}
+  return o};
+const VIN_INTRO=VITEMS.filter(v=>!v.alt&&VSRC[v.id].some(id=>ITEMS[id].sec==='intro')).map(v=>v.id);
+const quizSet=pool=>{const f=v=>!pool||pool.has(v.id);const d=dueList().filter(f).slice(0,10);const n=[...d,...newList().filter(f).slice(0,Math.max(0,10-d.length))];
+  return n.length||!pool?n:VITEMS.filter(f).slice(0,10)};
+const VV={mode:'list',cat:-2,pool:null,q:null,i:0,open:false,ok:0};
 R.vocab=function(){
   let body='';
   if(VV.mode==='list'){
-    const list=VITEMS.filter(v=>VV.cat===-1||(VV.cat===-2?VIN_INTRO.includes(v.id):v.g===VV.cat));VV.list=list;
-    const chips=[[-2,'내 소개에 나온 것'],[-1,'전체'],...VOC.map((g,i)=>[i,g.t])];
+    const list=VITEMS.filter(v=>VV.cat===-1||(VV.cat===-2?VIN_INTRO.includes(v.id):VV.cat===-3?v.alt:v.g===VV.cat));VV.list=list;
+    const chips=[[-2,'내 소개에 나온 것'],[-3,'알토스 전체'],[-1,'전체'],...VOC.map((g,i)=>[i,g.t])];
     body=`<div class="chips">${chips.map(([k,l])=>`<button class="chip" data-vc="${k}" aria-pressed="${VV.cat===k}">${esc(l)}</button>`).join('')}</div>
-     <button class="btn wide" data-ll="voc">${I.play} ${list.length}개 이어 듣기 · ${mins(list)}</button>${showBar()}
+     <button class="btn wide" data-ll="voc">${I.play} ${list.length}개 이어 듣기 · ${mins(list)}</button><button class="btn wide" id="vQ" style="margin-top:-6px">이 묶음으로 테스트</button>${showBar()}
      <div class="gh"><h3>${list.length}개 표현<small>Phrases from your scripts</small></h3><button class="btn sm" id="vAll">${I.play} 따라하기</button></div>${list.map(vcard).join('')}`;
   }else{
-    if(!VV.q){VV.q=quizSet();VV.i=0;VV.ok=0;VV.open=false}
+    if(!VV.q){VV.q=quizSet(VV.pool);VV.i=0;VV.ok=0;VV.open=false}
     const v=VV.q[VV.i];
     if(!VV.q.length)body='<div class="flash"><div class="q">오늘 복습할 표현이 없습니다</div><div class="meta">내일 다시 확인해 주세요</div></div>';
     else if(!v)body=`<div class="flash"><div class="q">${VV.q.length}개 중 ${VV.ok}개 맞혔습니다</div><div class="meta">맞힌 표현은 며칠 뒤에, 틀린 표현은 내일 다시 나옵니다</div><div><button class="btn k" id="vMore">10개 더</button></div></div>`;
@@ -1540,13 +1623,14 @@ R.vocab=function(){
      ${VV.open?`<p class="qm"><b>${esc(v.en)}</b> ${esc(v.kr)}</p><p class="tipx">${esc(v.tip)}</p><div class="row" style="justify-content:center"><button class="ic play" data-play="${v.id}">${I.play}</button><button class="ic" data-slow="${v.id}">0.8×</button></div>`:`<div><button class="btn k" id="vOpen">정답 보기</button></div>`}</div>
      ${VV.open?`<div class="row"><button class="btn" id="vNo" style="flex:1">몰랐음</button><button class="btn p" id="vYes" style="flex:1">맞혔음</button></div>`:''}`;
   }
-  $('#main').innerHTML=`<h2>표현 노트<small>Words, phrases and idioms</small></h2><p class="desc">앱의 대본과 문장에 실제로 나오는 표현 ${VITEMS.length}개입니다. 뜻, 쓰는 상황, 새 예문을 함께 익힙니다.</p>
+  $('#main').innerHTML=`<h2>표현 노트<small>Words, phrases and idioms</small></h2><p class="desc">앱의 대본과 알토스 다큐에 실제로 나오는 표현 ${VITEMS.length}개입니다. 뜻, 쓰는 상황, 새 예문을 함께 익힙니다.</p>
    <div class="seg">${[['list','표현'],['quiz','오늘 테스트']].map(([k,l])=>`<button data-vm="${k}" aria-pressed="${VV.mode===k}">${l}</button>`).join('')}</div>${body}`;
   const re=()=>{R.vocab();applyShow()};
-  $$('[data-vm]').forEach(b=>b.onclick=()=>{VV.mode=b.dataset.vm;stopSpeak();if(VV.mode==='quiz')VV.q=null;re()});
+  $$('[data-vm]').forEach(b=>b.onclick=()=>{VV.mode=b.dataset.vm;stopSpeak();VV.q=null;VV.pool=null;re()});
   $$('[data-vc]').forEach(b=>b.onclick=()=>{VV.cat=+b.dataset.vc;re();const c=$('.chip[aria-pressed=true]');if(c)c.scrollIntoView({inline:'center',block:'nearest'})});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on('#vAll',()=>playerOpen(VV.list,'표현 노트'));
+  on('#vQ',()=>{VV.pool=new Set(VV.list.map(v=>v.id));VV.mode='quiz';VV.q=null;stopSpeak();re();window.scrollTo(0,0)});
   on('#vMore',()=>{VV.q=null;re()});
   on('#vOpen',()=>{const v=VV.q[VV.i];VV.open=true;addRep(v.id);re();speak(v.say)});
   const ans=ok=>{const v=VV.q[VV.i],b=ok?Math.min(4,((st.vb[v.id]||{}).b||0)+1):0;st.vb[v.id]={b,d:addDays(TODAY,STEP[b])};
@@ -1584,7 +1668,7 @@ R.today=function(){
    <div class="gh"><h3>오늘의 10문장<small>Today's set</small></h3><button class="btn sm" id="goToday2">${I.play} 전체 따라하기</button></div>
    ${set.map(card).join('')||'<p class="muted">모든 문장을 익혔습니다.</p>'}`;
   $('#goToday').onclick=$('#goToday2').onclick=()=>playerOpen(set,'오늘의 10문장');
-  $('[data-qz]').onclick=()=>{VV.mode='quiz';VV.q=null;show('vocab')};
+  $('[data-qz]').onclick=()=>{VV.mode='quiz';VV.q=null;VV.pool=null;show('vocab')};
   $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 };
 
@@ -1645,7 +1729,9 @@ R.altos=function(){
       list.map(x=>card({...x,en:x.en,kr:x.kr,tip:x.ex})).join('');
     V.list=list;
   }else if(AV.mode==='sent'){
-    const list=S.map(s=>ITEMS['s'+s[0]]).map(x=>{const keys=x.keys||[];let en=x.en;keys.forEach(k=>{const i=en.toLowerCase().indexOf(k.toLowerCase());if(i>=0)en=en.slice(0,i)+'[['+en.slice(i,i+k.length)+']]'+en.slice(i+k.length)});return {...x,en}});
+    const list=S.map(s=>ITEMS['s'+s.id]).map(x=>{let en=x.en;const rg=(VIN[x.id]||[]).map(v=>{const m=new RegExp(v.re,'i').exec(x.en);return m?[m.index,m.index+m[0].length]:[0,0]});
+      /* 노트가 있는 표현은 밑줄로 보이므로 형광펜과 겹치지 않게 한다 */
+      const keys=(x.keys||[]).filter(k=>{const i=x.en.toLowerCase().indexOf(k.toLowerCase());return i>=0&&!rg.some(([a,b])=>i<b&&i+k.length>a)});keys.forEach(k=>{const i=en.toLowerCase().indexOf(k.toLowerCase());if(i>=0)en=en.slice(0,i)+'[['+en.slice(i,i+k.length)+']]'+en.slice(i+k.length)});return {...x,en}});
     body=showBar()+`<div class="gh"><h3>다큐 핵심 문장 ${S.length}<small>Key sentences</small></h3><button class="btn sm" id="aAll">${I.play} 따라하기</button></div>`+list.map(card).join('');
     V.list=list;
   }else{
@@ -1653,7 +1739,8 @@ R.altos=function(){
      `<div class="gh"><h3>말하기 패턴 ${PAT.length}<small>Patterns</small></h3></div>`+PAT.map(p=>`<div class="card"><p class="en" style="font-weight:600">${esc(p.t)}</p><p class="kr">${esc(p.o)}</p><p class="en" style="font-size:17px;margin-top:8px">${esc(p.x)}</p></div>`).join('');
   }
   $('#main').innerHTML=`<h2>알토스 표현<small>From the Altos Ventures documentary</small></h2><p class="desc">비즈니스 세트에서 형광펜으로 표시한 표현의 출처입니다. ★는 실전에서 바로 쓰기 좋은 표현입니다.</p>
-    <div class="seg">${[['expr','표현 115'],['sent','문장 40'],['meta','비유·패턴']].map(([k,l])=>`<button data-am="${k}" aria-pressed="${AV.mode===k}">${l}</button>`).join('')}</div>${body}`;
+    <div class="seg">${[['expr','표현 115'],['sent','문장 40'],['meta','비유·패턴']].map(([k,l])=>`<button data-am="${k}" aria-pressed="${AV.mode===k}">${l}</button>`).join('')}</div>${AV.mode==='meta'?'':`<button class="btn p wide" id="aNote">배울 표현만 골라 보기 · ${VITEMS.filter(v=>v.alt).length}개</button><p class="small muted" style="margin-top:-6px">밑줄 친 표현을 누르면 뜻과 새 예문이 나옵니다.</p>`}${body}`;
+  {const n=$('#aNote');if(n)n.onclick=()=>{VV.mode='list';VV.cat=-3;show('vocab')}}
   $$('[data-am]').forEach(b=>b.onclick=()=>{AV.mode=b.dataset.am;R.altos();applyShow()});
   $$('[data-cat]').forEach(b=>b.onclick=()=>{AV.cat=+b.dataset.cat;R.altos();applyShow()});
   const c=$('[data-core]');if(c)c.onclick=()=>{AV.core=!AV.core;R.altos();applyShow()};
@@ -1697,7 +1784,7 @@ R.log=function(){
    <div class="gh"><h3>설정<small>Settings</small></h3></div>
    <label class="f" for="sNat">음성</label><select id="sNat"><option value="1" ${st.prefs.natural?'selected':''}>자연스러운 미국 남성 (권장)</option><option value="0" ${st.prefs.natural?'':'selected'}>휴대폰 기본 음성</option></select>
    <div class="row" style="margin-top:10px"><button class="btn sm" id="sTest">${I.play} 목소리 들어 보기</button><button class="btn sm" id="sDl">오프라인용 음성 저장</button></div>
-   <p class="small muted" id="sDlMsg">자연스러운 음성은 처음 들을 때 내려받아 저장합니다. 지하철처럼 인터넷이 약한 곳에서 쓰려면 "오프라인용 음성 저장"을 한 번 눌러 두세요(약 16MB).</p>
+   <p class="small muted" id="sDlMsg">자연스러운 음성은 처음 들을 때 내려받아 저장합니다. 지하철처럼 인터넷이 약한 곳에서 쓰려면 "오프라인용 음성 저장"을 한 번 눌러 두세요(약 20MB).</p>
    <div id="sDev" ${st.prefs.natural?'hidden':''}><label class="f" for="sVoice">휴대폰 음성 고르기</label><select id="sVoice"><option value="">자동 선택</option>${VOICES.map(v=>`<option ${st.prefs.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
    <p class="small muted">목소리 목록이 비어 있거나 소리가 안 나면, 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 Google 음성 엔진과 영어 음성 데이터를 설치하세요.</p></div>
    <label class="f" for="sRate">기본 속도</label><select id="sRate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${st.prefs.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
@@ -1739,7 +1826,7 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-const BUILD='2026-12-22 표현 노트';
+const BUILD='2026-12-22 알토스 표현 노트';
 /* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;

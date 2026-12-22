@@ -1,5 +1,5 @@
 /* 알토스 영어 페이지 오프라인 캐시 — 항상 네트워크 먼저, 끊겼을 때만 캐시 */
-const CACHE = 'altos-v8';
+const CACHE = 'altos-v9';
 const AUDIO = 'altosaudio-1'; /* 음성 파일은 내용이 바뀌면 이름이 바뀌므로 따로 오래 보관 */
 const PRE = ['altos.html', 'altos.webmanifest', 'altos-icon-192.png'];
 

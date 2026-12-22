@@ -1,6 +1,6 @@
 /* 알토스 영어 페이지 오프라인 캐시 — 항상 네트워크 먼저, 끊겼을 때만 캐시 */
 const CACHE = 'altos-v10';
-const AUDIO = 'altosaudio-1'; /* 음성 파일은 내용이 바뀌면 이름이 바뀌므로 따로 오래 보관 */
+const AUDIO = 'altosaudio-2'; /* 음성 파일은 내용이 바뀌면 이름이 바뀌므로 따로 오래 보관 */
 const PRE = ['altos.html', 'altos.webmanifest', 'altos-icon-192.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('altos-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => (k.startsWith('altos-') && k !== CACHE) || (k.startsWith('altosaudio-') && k !== AUDIO)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

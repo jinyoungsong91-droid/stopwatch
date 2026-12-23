@@ -487,19 +487,19 @@ const exprForDay = d => d>=1&&d<=12 ? E.filter(e=>e.id>(d-1)*10 && e.id<=d*10) :
 const BIZ = [
 {id:'intro', name:'자기소개', en:'Introducing Myself', desc:'미팅 첫 1분, 컨퍼런스, 네트워킹에서 나를 소개하는 말',
  scripts:[
-  {id:'i30', t:'30초 · 고객사 미팅 첫인사', lines:[
+  {id:'i30', src:'About', t:'30초 · 고객사 미팅 첫인사', lines:[
    ["Hi, I'm Jinyoung Song. I lead the corporate learning team at Ringle.","안녕하세요, 송진영입니다. 링글에서 기업교육팀을 맡고 있습니다."],
    ["My team works with HR and L&D leaders to build English programs that people actually finish.","저희 팀은 HR, L&D 리더분들과 함께 직원들이 실제로 끝까지 해내는 영어 프로그램을 만듭니다."],
    ["Before we get into it, I'd love to hear what made you look at this now.","본론에 들어가기 전에, 지금 이걸 검토하시게 된 계기를 먼저 듣고 싶습니다."]]},
-  {id:'i60', t:'60초 · 컨퍼런스, 네트워킹', lines:[
+  {id:'i60', src:'About', t:'60초 · 컨퍼런스, 네트워킹', lines:[
    ["I'm Jinyoung, and I head up the corporate learning team at Ringle, a one-on-one English learning company.","진영입니다. 1:1 영어 학습 회사 링글에서 기업교육팀을 이끌고 있습니다."],
    ["I joined as a marketing intern in 2017, and I've been there ever since.","2017년에 마케팅 인턴으로 들어와 지금까지 쭉 일하고 있습니다."],
    ["Along the way, I've changed roles five times and taken on three different markets: adult learners, teens and parents, and now enterprises.","그동안 역할이 다섯 번 바뀌었고, 성인 학습자, 청소년과 학부모, 지금은 기업까지 세 개의 시장을 맡았습니다."],
    ["Each time, the job was [[the same at its core]]: build a team, hire people, and redesign how we work from scratch.","매번 일의 본질은 같았습니다. 팀을 만들고, 사람을 뽑고, 일하는 방식을 처음부터 다시 짜는 일이었죠."],
    ["These days I'm focused on how companies can build learning programs that last, not just launch.","요즘은 회사가 프로그램을 시작하는 데서 끝나지 않고 오래 이어 가는 방법에 집중하고 있습니다."]]},
-  {id:'i120', t:'2분 · 나의 커리어 스토리', lines:[
-   ["I like to say my career has been [[one step at a time]].","제 커리어는 한 걸음씩 걸어온 길이라고 말하곤 합니다."],
-   ["I started at Ringle as a marketing intern in 2017, back when the company was still small.","2017년, 회사가 아직 작을 때 마케팅 인턴으로 링글에 들어왔습니다."],
+  {id:'i120', src:'About, 이력서', t:'2분 · 나의 커리어 스토리', lines:[
+   ["I've been at one company since 2017, and I've come this far [[one step at a time]].","2017년부터 한 회사에서, 한 걸음씩 여기까지 왔습니다."],
+   ["I joined Ringle as a marketing intern, back when there were eight of us.","여덟 명이던 시절에 마케팅 인턴으로 링글에 들어왔습니다."],
    ["Since then, I've taken on three markets in a row: adult learners, then teens and parents, and now corporate clients.","그 뒤로 성인 학습자, 청소년과 학부모, 지금은 기업 고객까지 세 시장을 차례로 맡았습니다."],
    ["Every move felt like starting over, but each one [[expanded my circle of competence]].","옮길 때마다 처음부터 다시 시작하는 느낌이었지만, 그때마다 제 능력의 범위가 넓어졌습니다."],
    ["One thing I've always believed is that the people who sell a product should use it first.","제가 늘 믿어 온 건, 파는 사람이 먼저 써 봐야 한다는 겁니다."],
@@ -508,8 +508,8 @@ const BIZ = [
    ["When I took over corporate learning again, I changed how we work. Instead of waiting for inquiries, we reached out first.","기업교육을 다시 맡으면서 일하는 방식을 바꿨습니다. 문의를 기다리는 대신 먼저 찾아갔죠."],
    ["And we spent our time designing deals where [[both sides come out ahead]], even when every company's conditions are different.","회사마다 조건이 달라도 양쪽이 모두 남는 구조를 짜는 데 시간을 썼습니다."],
    ["In my first year, our client base grew by about sixty percent, and our renewal rate on the one-on-one program is ninety-four percent.","첫해에 고객사가 약 60% 늘었고, 1:1 프로그램 재계약률은 94%입니다."],
-   ["But what I'm proudest of is that some of the people I met years ago are still working with us today.","하지만 가장 자랑스러운 건, 몇 년 전에 만난 분들과 지금도 함께 일하고 있다는 점입니다."],
-   ["Like Altos says, I'd rather [[get rich slow]] with partners who stay than chase quick wins that don't last.","알토스 말처럼, 오래가지 않는 빠른 성과를 쫓기보다 오래 함께하는 파트너와 천천히 부자가 되는 쪽을 택하겠습니다."]]}
+   ["And some of the people who run training at those companies, I've been meeting for years.","그리고 교육 담당자분들 중에는 몇 년째 이어서 뵙는 분들도 있습니다."],
+   ["What I like to talk about is how two companies can work together for a long time. Altos calls that kind of thinking [[get rich slow]].","제가 나누고 싶은 이야기는 회사와 회사가 오래 일하는 방식입니다. 알토스는 그런 생각을 천천히 부자 되기라고 부르죠."]]}
  ],
  groups:[
   {t:'이름과 역할', en:'Name & role', items:[
@@ -529,13 +529,13 @@ const BIZ = [
    ["I spend most of my time designing deals where [[both sides come out ahead]].","대부분의 시간을 양쪽이 모두 남는 구조를 짜는 데 씁니다.","win-win 대신 쓰면 훨씬 자연스럽습니다."],
    ["I can tell clients not just what works, but where people get stuck.","무엇이 좋은지뿐 아니라 어디서 막히는지도 말씀드릴 수 있습니다.","제품을 잘 안다는 걸 증명하는 한 문장."],
    ["Some of the clients I met years ago are still with us today.","몇 년 전에 만난 고객사 중 지금도 함께하는 곳들이 있습니다.","관계를 형용사가 아니라 시간으로 보여 주는 문장."],
-   ["I'm [[long-term greedy]]. I'd rather keep a client for five years than win a deal this quarter.","저는 장기적으로 욕심을 냅니다. 이번 분기 딜 하나보다 5년 가는 고객이 낫습니다.","long-term greedy: 알토스 핵심 개념."],
+   ["I'm [[long-term greedy]]. I'd rather keep a client for five years than win a deal this quarter.","저는 장기적으로 욕심을 냅니다. 이번 분기 딜 하나보다 5년 가는 고객이 낫습니다.","long-term greedy: 알토스 핵심 개념. 알토스 표현으로 만든 예시 문장입니다."],
    ["This year, I'm also helping roll out AI across the whole company.","올해는 회사 전체에 AI를 도입하는 일도 함께 맡고 있습니다.","roll out = 전사에 도입하다."]]},
   {t:'성과를 담백하게', en:'Results, modestly', items:[
    ["In my first year, our client base grew by about sixty percent.","첫해에 고객사가 약 60% 늘었습니다.","grew by = ~만큼 늘었다."],
    ["Our renewal rate on the one-on-one program is ninety-four percent.","1:1 프로그램 재계약률은 94%입니다.",""],
    ["Companies using our AI product went from ten to more than a hundred and thirty.","AI 상품 도입 기업이 10곳에서 130곳 이상으로 늘었습니다.","went from A to B: 변화 폭을 말하는 가장 쉬운 틀."],
-   ["The numbers [[looked flat in the early days]], and then they started to compound.","초반엔 숫자가 평평해 보였는데, 어느 순간 복리처럼 불어났습니다.","알토스 '복리 곡선' 비유를 내 성과에 적용."],
+   ["The numbers [[looked flat in the early days]], and then they started to compound.","초반엔 숫자가 평평해 보였는데, 어느 순간 복리처럼 불어났습니다.","알토스 '복리 곡선' 비유로 만든 예시 문장. 실제 추이와 맞을 때만 쓰세요."],
    ["I don't think of it as my result. It's what the team built.","제 성과라기보다 팀이 만든 결과라고 생각합니다.","성과 뒤에 붙이는 겸손한 마무리."]]},
   {t:'대화를 넘기기', en:'Handing it over', items:[
    ["That's a bit about me. I'd love to hear about your team.","제 소개는 이 정도입니다. 팀 이야기를 듣고 싶습니다.",""],
@@ -711,7 +711,7 @@ const BIZ = [
    ["I think about that a lot with corporate learning.","기업교육을 보면서 그 말을 자주 떠올립니다."],
    ["Most programs are designed for a quick win: a three-month course, a test score, a report.","대부분 프로그램은 빠른 성과용으로 설계됩니다. 3개월 과정, 시험 점수, 보고서."],
    ["But language ability [[compounds]]. It [[looks flat in the early days]], and then it takes off.","하지만 언어 능력은 복리처럼 쌓입니다. 초반엔 평평해 보이다가 어느 순간 치고 올라가죠."],
-   ["That's why most of our clients choose twelve months. The rate is lower, and the results actually show up.","그래서 대부분 고객사가 12개월을 택합니다. 단가는 낮고, 성과는 실제로 나타납니다."]]},
+   ["That's why I'd suggest twelve months. The rate is lower, and there's time for the results to show up.","그래서 12개월을 권해 드립니다. 단가가 낮고, 성과가 나타날 시간도 생깁니다."]]},
   {id:'s2', t:'"자본은 물과 같다"로 예산 배분 설득', lines:[
    ["One of the founders of Altos said something I really like: [[capital is like water]], and companies are like plants.","알토스 창업자가 한 말 중 제가 좋아하는 게 있습니다. 자본은 물이고 회사는 식물이라는 거죠."],
    ["If you don't water them, they die. But too much, too fast can kill them just as quickly.","물을 안 주면 죽지만, 너무 많이 너무 빨리 줘도 똑같이 죽습니다."],
@@ -739,7 +739,7 @@ const BIZ = [
    ["We don't do [[AI sprinkling]]. We use AI where it actually changes the result.","AI를 뿌리듯 얹지 않습니다. 결과를 실제로 바꾸는 곳에만 씁니다.","AI sprinkling: 알토스 표현. 겉치레 AI 비판."]]},
   {t:'신뢰와 원칙', en:'Trust & principles', items:[
    ["We'd rather lose a deal than [[trip over our standards]].","원칙을 어기느니 딜을 잃는 게 낫습니다.",""],
-   ["Our [[ethical northstar]] is simple: never charge for lessons nobody uses.","저희 원칙은 단순합니다. 아무도 듣지 않은 수업에 돈을 받지 않는다.","ethical northstar: 알토스 표현."],
+   ["Our [[ethical northstar]] is simple: never charge for lessons nobody uses.","저희 원칙은 단순합니다. 아무도 듣지 않은 수업에 돈을 받지 않는다.","ethical northstar: 알토스 표현으로 만든 예시 문장. 계약 조건과 맞을 때만 쓰세요."],
    ["When a client [[goes through a tough patch]], that's when we show up.","고객사가 힘든 시기를 겪을 때, 그때 저희가 나섭니다.",""],
    ["[[Trust is built over time]]. We just keep showing up and keeping our promises.","신뢰는 시간이 쌓아 줍니다. 저희는 계속 나타나 약속을 지킬 뿐입니다.","알토스 초창기 이야기의 교훈."]]},
   {t:'스토리 구조 틀', en:'Story frames', items:[
@@ -912,114 +912,140 @@ const FIX={id:'fix', name:'원어민 표현', en:'Sound Like a Native', desc:'�
  ]};
 BIZ.unshift(SMALL,FIX);
 /* ============ 나를 소개하는 다른 방법 ============
-   사실은 LinkedIn에 공개한 글과 About에 있는 것만 쓴다. 셋째 값 'q' = 상대방 질문(여성 음성) */
+   사실은 발행한 LinkedIn 글, About, 이력서, 실제로 보낸 메일에 있는 것만 쓴다. 발행 전 원고에서 온 것은 src에 '초안'이라고 적는다. 의견이나 경험을 지어내지 않는다. 셋째 값 'q' = 상대방 질문(여성 음성) */
 {const intro=BIZ.find(s=>s.id==='intro');
 intro.desc='격식 있는 첫인사부터 편한 자리, 내 이야기까지. 스크립트는 이어 듣기로 통째로 들을 수 있습니다';
 intro.scripts.forEach(s=>s.cat='업무 자리');
 intro.scripts.push(
- {id:'c1', cat:'편한 자리', t:'"무슨 일 하세요?"에 답하기', lines:[
+ {id:'c1', src:'LinkedIn 9/22 글, About', cat:'편한 자리', t:'"무슨 일 하세요?"에 답하기', lines:[
   ["So, what do you do?","무슨 일 하세요?",'q'],
   ["I help companies teach their people English. Mostly the kind you need in a meeting, not on a test.","회사가 직원들에게 영어를 가르치는 걸 도와요. 시험 영어 말고, 회의에서 쓰는 영어요."],
   ["Oh, nice. How long have you been doing that?","오, 좋네요. 그 일은 얼마나 하셨어요?",'q'],
   ["I've been at the same company for over nine years, believe it or not.","믿기 어려우시겠지만 같은 회사에 9년 넘게 있어요."],
   ["Nine years? Don't you get bored?","9년이요? 안 지루하세요?",'q'],
-  ["Not really. My job keeps changing on me. I'm on my fifth role change now.","별로요. 일이 계속 바뀌거든요. 역할이 벌써 다섯 번 바뀌었어요."],
-  ["It's like switching companies without ever changing my email address.","이메일 주소는 그대로인데 회사를 옮겨 다니는 기분이에요."],
+  ["I never changed companies, but it's felt like changing jobs every year.","회사를 옮기지 않았을 뿐, 매년 다른 회사로 이직하는 것 같았어요."],
+  ["Five role changes, three markets. I kept getting thrown into something new.","역할이 다섯 번 바뀌었고 시장이 세 개였어요. 계속 새로운 일에 던져졌죠."],
   ["Anyway, enough about me. What about you?","아무튼 제 얘기는 이쯤 하고요. 어떤 일 하세요?"]]},
- {id:'c2', cat:'편한 자리', t:'식사 자리에서 편하게', lines:[
+ {id:'c2', src:'LinkedIn 9/22, 9/24 글, About', cat:'편한 자리', t:'식사 자리에서 편하게', lines:[
   ["I'm Jinyoung. I work at Ringle. We do one-on-one English lessons, and I look after the corporate side.","진영이에요. 링글에서 일해요. 1:1 영어 수업을 하는 회사인데, 저는 기업 쪽을 맡고 있어요."],
-  ["I actually started there as an intern, writing blog posts.","사실 거기서 블로그 글 쓰는 인턴으로 시작했어요."],
-  ["I was terrible at it. I once spent days on a single post.","정말 못했어요. 글 하나를 며칠 동안 붙잡고 있었던 적도 있고요."],
-  ["But they kept giving me new things to do, and I kept saying yes.","그런데 회사가 계속 새로운 일을 줬고, 저는 계속 하겠다고 했어요."],
-  ["First adults, then teenagers and their parents, and now companies.","처음엔 성인, 그다음엔 청소년과 학부모, 지금은 기업이에요."],
-  ["Every move felt like joining a new company.","옮길 때마다 새 회사에 들어가는 기분이었어요."],
+  ["I started there as a marketing intern in 2017.","2017년에 마케팅 인턴으로 시작했어요."],
+  ["I'd never even used social media, and my first job was a blog post. I was stuck on it for days.","SNS도 해 본 적이 없었는데 첫 일이 블로그 글이었어요. 며칠을 끙끙댔죠."],
+  ["Since then, I've gone from adult learners to teenagers and their parents, and now companies.","그 뒤로 성인 학습자, 청소년과 학부모를 거쳐 지금은 기업을 맡고 있어요."],
+  ["The size and the stage were different every time, but I always started from the same place.","규모도 단계도 매번 달랐지만 시작점은 같았어요."],
+  ["Build a team, find the people, and work out how we do things.","팀을 만들고, 사람을 뽑고, 일하는 방식을 그리는 일이요."],
   ["And yes, I take the lessons too. More than six hundred so far.","네, 저도 수업 들어요. 지금까지 600번 넘게요."]]},
- {id:'c3', cat:'편한 자리', t:'자주 받는 질문 5개', lines:[
+ {id:'c3', src:'LinkedIn 9/22 글, About, 원고 시트 초안(AI)', cat:'편한 자리', t:'자주 받을 질문 5개', lines:[
   ["Why did you stay at one company for so long?","왜 한 회사에 그렇게 오래 계셨어요?",'q'],
-  ["Because it never felt like one company. Every couple of years, I was starting over.","한 회사 같지 않았거든요. 몇 년마다 처음부터 다시 시작했으니까요."],
-  ["What's the hardest part of your job?","일에서 제일 어려운 건 뭐예요?",'q'],
-  ["Getting four very different functions to work as one team. They each see a different side of the client.","성격이 아주 다른 네 파트를 한 팀으로 움직이게 하는 거요. 각자 고객의 다른 면을 보거든요."],
-  ["What do you like most about it?","제일 좋은 점은요?",'q'],
-  ["Some clients have been with us for years. You stop pitching and start talking.","몇 년째 함께하는 고객사들이 있어요. 그러면 제안이 아니라 대화를 하게 돼요."],
+  ["I didn't change companies, but the work kept changing. Every year I was thrown into something new.","회사는 안 옮겼는데 일이 계속 바뀌었어요. 매년 새로운 일에 던져졌거든요."],
+  ["What does your team look like?","팀은 어떻게 되어 있어요?",'q'],
+  ["Four functions with very different personalities: marketing, sales development, sales, and customer success. My job is to lead them as one team.","성격이 다른 네 파트예요. 마케팅, SDR, AE, CSM이요. 그 네 파트를 한 팀으로 이끄는 게 제 일이에요."],
+  ["Who do you usually meet?","주로 어떤 분들을 만나세요?",'q'],
+  ["People in charge of training, in manufacturing, finance, and IT. Some of them I've been meeting for years.","제조, 금융, IT 회사의 교육 담당자분들이요. 몇 년째 이어서 뵙는 분들도 있어요."],
   ["Do you really use your own product?","정말 자기 회사 서비스를 쓰세요?",'q'],
-  ["I do. If I've never been stuck in a lesson, how can I tell you where people get stuck?","써요. 제가 수업에서 막혀 본 적이 없다면, 어디서 막히는지 어떻게 말씀드리겠어요?"],
+  ["I do. I think the person selling it should try it first. That's how I can tell you where people get stuck.","써요. 파는 사람이 먼저 써 봐야 한다고 생각하거든요. 그래서 어디서 막히는지 말씀드릴 수 있어요."],
   ["What are you working on these days?","요즘은 어떤 일을 하세요?",'q'],
-  ["I'm helping bring AI into the whole company. The tools are the easy part. Changing how we work is harder.","회사 전체에 AI를 들이는 일을 돕고 있어요. 도구는 쉬운 편이고, 일하는 방식을 바꾸는 게 더 어려워요."]]},
- {id:'w1', cat:'업무 자리', t:'글로벌 회의에서 돌아가며 소개', lines:[
+  ["I'm helping bring AI into the whole company. Bringing it in is easy. Making it stick is hard.","회사 전체에 AI를 들이는 일을 함께 맡고 있어요. 도입은 쉽고 정착은 어려워요."]]},
+ {id:'w1', src:'소개는 About, 진행 멘트는 상황 예시', cat:'업무 자리', t:'글로벌 회의에서 돌아가며 소개', lines:[
   ["Hi everyone, I'm Jinyoung, joining from Seoul.","안녕하세요, 서울에서 참여하는 진영입니다."],
-  ["I lead corporate learning at Ringle, so I'm the one who hears from clients every day.","링글에서 기업교육을 맡고 있어서, 매일 고객사 목소리를 듣는 사람입니다."],
+  ["I lead corporate learning at Ringle, and I work directly with our enterprise clients here.","링글에서 기업교육을 맡고 있고, 이곳의 기업 고객사를 직접 담당하고 있습니다."],
   ["I'm here mainly to listen, and to share what we're seeing in the Korean market.","오늘은 주로 듣고, 한국 시장에서 보이는 것을 나누려고 합니다."],
   ["Happy to be here. Over to you, Alex.","함께하게 되어 기쁩니다. 알렉스, 이어서 부탁드려요."]]},
- {id:'w2', cat:'업무 자리', t:'새로 온 팀원에게', lines:[
+ {id:'w2', src:'LinkedIn 9/24 글', cat:'업무 자리', t:'새로 온 팀원에게, 첫날 하는 말', lines:[
   ["Welcome to the team. I'm Jinyoung, and I'll be working closely with you.","팀에 오신 걸 환영합니다. 진영이고, 가까이에서 함께 일하게 될 거예요."],
-  ["Let me tell you the one thing I tell everyone on day one.","첫날 모두에게 꼭 하는 말이 하나 있어요."],
-  ["Even if I look busy, please ask. That's my job.","제가 바빠 보여도 물어보세요. 그게 제 역할이에요."],
-  ["And ask in the open channel if you can. If you're stuck, someone else probably is too.","가능하면 모두가 보는 채널에서 물어봐 주세요. 한 사람이 막힌 곳에서 다른 사람도 막히는 경우가 많거든요."],
-  ["You don't have to figure everything out alone. I tried that once, and it was slower.","혼자 다 해결하지 않아도 돼요. 저도 그래 봤는데, 더 느렸어요."]]},
- {id:'w3', cat:'업무 자리', t:'웨비나 진행자로 여는 말', lines:[
+  ["There's one thing I say to everyone on day one.","첫날 모두에게 꼭 하는 말이 하나 있어요."],
+  ["Even if I look busy, ask me anytime.","바빠 보여도 언제든 물어보세요."],
+  ["That's my role. And it makes both you and the team faster.","그게 제 역할이고, 그래야 묻는 사람도 팀도 같이 빨라집니다."],
+  ["Please ask in a channel everyone can see. Where one person gets stuck, someone else gets stuck too.","질문은 모두가 보는 채널에서 해 주세요. 한 사람이 막히는 곳에서 다른 사람도 막히거든요."]]},
+ {id:'w3', src:'LinkedIn 9/23 웨비나 글', cat:'업무 자리', t:'웨비나 진행자로 여는 말', lines:[
   ["Good afternoon, and thank you for joining us. I'm Jinyoung Song from Ringle, and I'll be your host today.","안녕하세요, 함께해 주셔서 감사합니다. 오늘 진행을 맡은 링글의 송진영입니다."],
-  ["I spend most of my week talking with people who run learning programs at their companies.","저는 한 주의 대부분을 회사에서 교육을 운영하시는 분들과 이야기하며 보냅니다."],
-  ["Today's topic came straight out of those conversations.","오늘 주제도 바로 그 대화에서 나왔습니다."],
-  ["I'll keep my part short, because I'm here to learn as well.","저도 배우러 온 자리라, 제 말은 짧게 하겠습니다."],
-  ["Drop your questions in the chat anytime. We've saved the second half for them.","질문은 언제든 채팅창에 남겨 주세요. 후반부는 질문 시간으로 비워 두었습니다."]]},
- {id:'s1', cat:'내 이야기', t:'첫 사수의 한마디', lines:[
-  ["The best advice I ever got came in my first week as an intern.","제가 받은 최고의 조언은 인턴 첫 주에 들은 말이었습니다."],
-  ["It was August 2017. I'd been asked to write one blog post, and I'd never done anything like it.","2017년 8월이었어요. 블로그 글 하나를 맡았는데, 비슷한 일도 해 본 적이 없었습니다."],
-  ["I was stuck for days. And I didn't tell anyone.","며칠을 끙끙댔어요. 그런데 아무에게도 말하지 않았죠."],
-  ["I thought I was being considerate. My mentor looked so busy.","그게 배려라고 생각했어요. 사수가 너무 바빠 보였거든요."],
-  ["Then my mentor took me aside and asked why I hadn't said anything.","그러다 사수가 저를 따로 불러서 왜 말하지 않았는지 물었습니다."],
-  ["I said, you looked busy.","바빠 보이셔서요, 라고 했죠."],
-  ["And my mentor said, very calmly: that's what they pay me more for.","그러자 아주 담담하게 말했어요. 제가 월급을 더 받는 건 그걸 하라고 받는 겁니다."],
-  ["No lecture. No anger. Just that one line.","훈계도 없고 화도 없이, 딱 그 한마디였어요."],
-  ["From that day on, I asked right away. And everything got faster.","그날부터 바로바로 물었습니다. 그랬더니 모든 게 빨라졌어요."],
-  ["Now I'm the one in that chair. So on day one, I tell every new teammate the same thing.","이제는 제가 그 자리에 앉아 있습니다. 그래서 새로 온 팀원에게 첫날 같은 말을 해요."],
-  ["Even if I look busy, ask me. That's what I'm here for.","바빠 보여도 물어보세요. 제가 그러려고 있는 거니까요."]]},
- {id:'s2', cat:'내 이야기', t:'한 회사에서 9년', lines:[
-  ["For a long time, I didn't think my career was worth talking about.","오랫동안 제 커리어는 이야기할 거리가 못 된다고 생각했습니다."],
-  ["My résumé has one company on it. That's it.","이력서에 회사가 하나뿐이거든요. 그게 다예요."],
-  ["I'd read posts by people who'd worked at five or six places, and I'd think: what do I have to share?","대여섯 곳을 거친 분들의 글을 읽으면서 생각했죠. 내가 나눌 만한 게 있을까?"],
-  ["I assumed that what I knew only worked inside these walls.","제가 아는 건 이 회사 안에서만 통하는 거라고 여겼어요."],
-  ["Then one day, I actually counted.","그러다 어느 날 실제로 세어 봤습니다."],
-  ["Five role changes. Three completely different markets.","다섯 번의 역할 변화, 완전히 다른 세 개의 시장."],
-  ["I hadn't changed companies. But again and again, I'd been thrown into a new job.","회사를 옮기지 않았을 뿐, 몇 번이고 새로운 일에 던져지고 있었어요."],
-  ["And every time, something carried over. I never had to start from zero.","그리고 매번 그대로 가져가는 게 있었어요. 완전히 0에서 시작한 적은 없었죠."],
-  ["So when people ask why I never left, I tell them: I did. I just didn't have to pack.","그래서 왜 한 번도 안 떠났냐고 물으면 이렇게 말해요. 떠났어요. 짐을 안 쌌을 뿐이죠."]]},
- {id:'s3', cat:'내 이야기', t:'수업을 600번 들은 이유', lines:[
-  ["I've taken more than six hundred English lessons. On our own platform.","저는 영어 수업을 600번 넘게 들었습니다. 저희 회사 플랫폼에서요."],
-  ["People usually laugh when I say that. Then they ask why.","이 말을 하면 보통 웃으세요. 그다음에 이유를 묻죠."],
-  ["Here's why. I think the person selling something should be the first one to use it.","이유는 이래요. 파는 사람이 가장 먼저 써 봐야 한다고 생각하거든요."],
-  ["Anyone can tell you what's good about a product. It's on the website.","제품의 좋은 점은 누구나 말할 수 있어요. 홈페이지에 있으니까요."],
-  ["What clients really want to know is where it gets hard.","고객이 정말 알고 싶은 건 어디서 어려워지는가예요."],
-  ["Where do people get stuck? When do they want to quit?","어디서 막히는지, 언제 그만두고 싶어지는지."],
-  ["I can answer that, because I've been the learner.","저는 그 질문에 답할 수 있어요. 제가 학습자였으니까요."],
-  ["So when a client asks, I don't have to guess.","그래서 고객이 물으면 짐작으로 답하지 않아도 됩니다."]]},
- {id:'s4', cat:'내 이야기', t:'"그거 어떻게 되고 있어요?"', lines:[
-  ["There's one question I never want to hear at work: how's that going?","일하면서 듣고 싶지 않은 질문이 하나 있어요. 그거 어떻게 되고 있어요?"],
-  ["It sounds harmless. But when someone has to ask, it means I was late.","별말 아닌 것 같죠. 그런데 누가 물어봐야 했다면, 제가 늦었다는 뜻이에요."],
-  ["I should have told them first.","제가 먼저 말했어야 했던 거예요."],
-  ["Early in my career, a senior colleague gave me a short list of rules for reporting.","사회 초년생 때 선배가 보고의 원칙을 짧게 알려 줬습니다."],
-  ["Start with the conclusion. Bring a solution with the problem. Speak up before you're asked.","결론부터 말하기. 문제와 함께 내 안을 가져가기. 묻기 전에 먼저 말하기."],
-  ["I still run through them before I report anything.","지금도 보고하기 전에 하나씩 짚어 봅니다."],
-  ["And the last one is the one I still miss the most.","그리고 지금도 가장 자주 놓치는 게 마지막 원칙이에요."],
-  ["So if you ever have to ask me how it's going, go ahead. I probably deserve it.","그러니 저한테 어떻게 되고 있냐고 물으실 일이 있으면 편하게 물어보세요. 아마 제가 자초한 걸 거예요."]]},
- {id:'s5', cat:'내 이야기', t:'나를 소개하는 1분 스토리', lines:[
-  ["If you'd met me in 2017, you'd have met an intern who couldn't finish a blog post.","2017년에 저를 만나셨다면, 블로그 글 하나를 못 끝내는 인턴을 보셨을 거예요."],
-  ["Today, I lead the corporate learning team at the same company.","지금은 같은 회사에서 기업교육팀을 이끌고 있습니다."],
-  ["In between, I changed roles five times and learned three different markets.","그 사이 역할이 다섯 번 바뀌었고, 서로 다른 세 시장을 배웠습니다."],
-  ["It never felt like a straight line. It was just [[one step at a time]].","곧은 길 같았던 적은 없어요. 그냥 한 걸음씩이었죠."],
-  ["What stayed the same was the starting point. New team, new people, and a blank page.","변하지 않은 건 출발점이었어요. 새 팀, 새 사람들, 그리고 빈 종이."],
-  ["The only difference? Back then, I stared at it alone. Now, I ask.","다른 점은 하나예요. 그때는 혼자 들여다봤고, 지금은 물어봅니다."]]}
+  ["An HR manager with fifteen years of experience once said this to me.","HR 일을 15년째 하고 계신 담당자분이 이런 말씀을 하셨습니다."],
+  ["\"In the end, everything changes. So what should we hold on to?\"","\"결국 다 바뀌는데, 뭘 붙잡고 가야 하는 걸까요.\""],
+  ["The way we hire will change, and so will the tools we use to evaluate people.","채용 방식도, 평가 도구도 바뀔 겁니다."],
+  ["But I don't think we'll have to rebuild how we read people and earn trust every single time.","하지만 사람을 보는 눈과 신뢰를 얻는 방식까지 매번 새로 짜지는 않을 겁니다."],
+  ["I'll be listening from the front row too.","저도 제일 앞에서 듣겠습니다."],
+  ["We've kept the second half for your questions.","후반부는 질문 시간으로 비워 두었습니다."],
+  ["Meeting you at events like this is what I enjoy most. Please come and say hi.","이런 자리에서 담당자분들을 뵙는 게 제일 반갑습니다. 오시면 인사 나눠요."]]},
+ {id:'s1', src:'LinkedIn 9/24 글', cat:'내 이야기', t:'첫 사수의 한마디', lines:[
+  ["Over the Chuseok holiday, one sentence from my first week at work came back to me.","추석 연휴에 문득, 입사 첫 주에 들은 한마디가 떠올랐습니다."],
+  ["I was an intern. I'd never even used social media, and I had to write a blog post.","저는 인턴이었습니다. SNS도 해 본 적이 없었는데 블로그 글을 써야 했어요."],
+  ["I struggled with that one post for days.","그 글 한 편을 붙잡고 며칠을 끙끙댔습니다."],
+  ["I kept thinking: I'm not good enough yet, so I shouldn't eat into my mentor's time as well.","이렇게 생각했어요. 역량도 부족한 내가, 사수의 시간까지 갉아먹으면 안 된다."],
+  ["I believed that not asking was being considerate.","묻지 않는 게 배려라고 믿었습니다."],
+  ["Then my mentor took me aside and asked why I hadn't said anything.","그러다 사수가 저를 따로 불러 왜 말하지 않았는지 물었습니다."],
+  ["You looked busy, I said, so I couldn't ask.","바빠 보이셔서 여쭤보지 못했다고 했죠."],
+  ["My mentor said, very calmly: I get paid more than you because this is part of my job.","사수는 담담하게 말했어요. 제가 월급을 더 받는 건, 그걸 하라고 받는 겁니다."],
+  ["No anger. No lecture.","화내지도, 다그치지도 않았습니다."],
+  ["From that day on, I asked right away. The work got faster, and I learned a lot.","그날 이후로는 바로 여쭤봤습니다. 일이 빨라졌고, 많이 배웠어요."],
+  ["Now I'm the one in that seat. I only understood how much that meant after I had a team of my own.","지금은 제가 그 자리에 있습니다. 팀을 맡고 나서야 그 말이 얼마나 고마운 말이었는지 알았어요."],
+  ["So on day one, I tell people: even if I look busy, ask me anytime.","그래서 첫날 이렇게 말합니다. 바빠 보여도 언제든 물어보세요."]]},
+ {id:'s2', src:'LinkedIn 9/22 첫 글', cat:'내 이야기', t:'첫 글까지 9년 2개월', lines:[
+  ["It took me exactly nine years and two months to write my first post on LinkedIn.","링크드인 첫 글을 쓰기까지 정확히 9년 2개월이 걸렸습니다."],
+  ["I kept thinking: I've only worked at one company. Do I have anything worth sharing?","이 생각 때문이었어요. 한 회사만 다녔는데, 내가 나눌 만한 게 있을까?"],
+  ["Reading posts by people who'd been at several companies made me feel that even more.","여러 회사를 거친 분들의 글을 읽으면서 더 그랬습니다."],
+  ["I assumed that what I knew only worked inside this company.","제가 아는 건 이 회사 안에서만 통한다고 여겼어요."],
+  ["Then, not long ago, I counted.","그러다 얼마 전에 세어 봤습니다."],
+  ["I joined as a marketing intern in August 2017. Since then, my role has changed five times, across three markets.","2017년 8월에 마케팅 인턴으로 들어와서, 역할이 다섯 번 바뀌었고 시장은 세 개였어요."],
+  ["I hadn't changed companies. But every year I was thrown into something new, as if I'd changed jobs.","회사를 옮기지 않았을 뿐, 매년 다른 회사로 이직하듯 새로운 일에 던져지고 있었습니다."],
+  ["And when I talked with new teammates, I found myself explaining things I'd taken for granted.","새로 들어온 분들과 이야기하다 보면, 제가 당연하게 여기던 걸 한참 설명하고 있더라고요."],
+  ["If I don't bring those things out, I'll be the only one who ever knows them.","꺼내 놓지 않으면 저만 알고 지나갈 것들이었습니다."],
+  ["So I write mostly about where I got stuck, not what went well. I think those stories are more useful.","그래서 잘된 것보다 막혔던 것 위주로 씁니다. 막혀 본 이야기가 더 쓸모 있다고 생각해요."],
+  ["I'll share what I've been through, and I'd like to learn a lot from you too.","제가 겪은 걸 나누고, 저도 많이 배우고 싶습니다."]]},
+ {id:'s3', src:'About, 2023년 웨비나 소개', cat:'내 이야기', t:'수업을 600번 들은 이유', lines:[
+  ["I've taken more than six hundred one-on-one lessons on Ringle. That's the service I sell.","저는 링글 1:1 수업을 600회 넘게 들었습니다. 제가 파는 서비스예요."],
+  ["At one webinar, I was introduced as the person on the team with the most lessons.","한 웨비나에서는 팀에서 수업을 가장 많이 들은 사람으로 소개됐습니다."],
+  ["The reason is simple. I think the person selling something should try it first.","이유는 간단해요. 파는 사람이 먼저 써 봐야 한다고 생각하거든요."],
+  ["Early on, I ran orientations for new customers, so I had to work out how to use it from their side.","초기에 신규 고객 오리엔테이션을 맡으면서, 고객 입장에서 활용하는 방법을 치열하게 고민해야 했습니다."],
+  ["Today, this experience helps me most when I talk with people who run training.","지금은 교육 담당자분들과 이야기할 때 이 경험이 가장 많이 쓰입니다."],
+  ["I can talk about where people get stuck, not just what's good about it.","무엇이 좋은지보다 어디서 막히는지를 말할 수 있기 때문입니다."]]},
+ {id:'s4', src:'LinkedIn 9/25 글', cat:'내 이야기', t:'"그거 어떻게 되고 있어요?"', lines:[
+  ["Every time I hear \"How's that going?\", I know one letter was missing from my report.","\"그거 어떻게 되고 있어요?\" 이 말을 들을 때마다 보고에서 한 글자가 빠졌다는 걸 압니다."],
+  ["For years, I've gone through seven letters in my head before I report.","몇 년째 보고하기 전에 속으로 짚는 일곱 글자가 있어요."],
+  ["Early in my career, a senior colleague shared them with me. They come from a Korean book on reporting.","사회 초년생 때 선배가 건네준 것으로, 보고의 원칙을 다룬 책에서 온 겁니다."],
+  ["Think of the reader. Give it structure. Start with the conclusion. Look ahead.","고객지향, 구조적 사고, 두괄식, 미래지향."],
+  ["Bring a proposal. Speak up before you're asked. And be careful, because that's the brake.","건의형, 묻기 전에 먼저 말하는 적극성, 그리고 그 브레이크인 조심성."],
+  ["That question comes when I miss number six, speaking up first.","맨 앞의 질문은 여섯 번째, 먼저 말하기를 놓쳤을 때 나옵니다."],
+  ["Number six is still the one I miss the most.","지금도 가장 자주 놓치는 글자가 6번이에요."],
+  ["Memorizing them wasn't enough. They only stuck once I turned them into sentences.","외우는 것만으로는 못 썼어요. 문장으로 바꾸고 나서야 손에 익었습니다."],
+  ["Not \"What should we do?\" but \"Of the two options, I recommend A.\"","\"어떻게 할까요?\"가 아니라 \"두 가지 안 중 A를 권합니다.\"처럼요."],
+  ["Now we use them to onboard new people on the team.","지금은 팀 신입 온보딩에 쓰고 있습니다."]]},
+ {id:'s5', src:'About, LinkedIn 9/22, 9/24 글', cat:'내 이야기', t:'나를 소개하는 1분 스토리', lines:[
+  ["In 2017, I was a marketing intern, stuck for days on a single blog post.","2017년에 저는 블로그 글 한 편을 며칠째 붙잡고 있던 마케팅 인턴이었습니다."],
+  ["Today, I lead the corporate learning team at the same company.","지금은 같은 회사에서 기업교육팀을 맡고 있습니다."],
+  ["In between, my role changed five times, and I took on three markets, one after another.","그 사이 다섯 번 역할이 바뀌었고, 세 개의 시장을 차례로 맡았습니다."],
+  ["Adult learners, teenagers and their parents, and now companies.","성인 학습자, 청소년과 학부모, 그리고 지금은 기업입니다."],
+  ["All three were similar work. Build a new team, find the people, and redraw how we work from scratch.","세 번 다 비슷한 일이었습니다. 팀을 새로 만들고, 사람을 뽑고, 일하는 방식을 처음부터 다시 그리는 일."],
+  ["When I took on corporate learning again, we stopped waiting for inquiries and went out to meet clients first.","기업교육을 다시 맡으면서는 문의를 기다리는 대신 먼저 찾아갔습니다."],
+  ["How two companies can work together for a long time. That's what I like to talk about.","회사와 회사가 오래 일하는 방식. 제가 나누고 싶은 이야기입니다."]]},
+ {id:'s6', src:'원고 시트 초안(영어로 써 두신 글)', cat:'내 이야기', t:'책상은 서울에, 출장은 미국으로', lines:[
+  ["I've set up a Boston office, hosted meetups in San Mateo, and put up a thousand posters at Harvard. My desk is in Seoul.","보스턴 사무실을 차렸고, 샌머테이오에서 밋업을 열었고, 하버드에 포스터 천 장을 붙였습니다. 제 책상은 서울에 있습니다."],
+  ["Over three years, I ran three field trips to the U.S. for Ringle.","3년 동안 링글의 미국 출장을 세 번 운영했습니다."],
+  ["A month in San Francisco, two weeks back in the Bay Area the next year, then three weeks in Boston.","샌프란시스코에서 한 달, 이듬해 베이 에어리어에서 2주, 그리고 보스턴에서 3주였어요."],
+  ["Not as a traveler. As the person responsible for making each trip pay for itself.","여행자가 아니라, 출장마다 비용 이상의 결과를 내야 하는 책임자였습니다."],
+  ["Here's what I learned. The trip is won before the flight.","그때 배운 게 있습니다. 출장의 승부는 비행기를 타기 전에 납니다."],
+  ["Time on the ground is too expensive to spend on logistics. We spent it on people.","현지에서의 시간은 준비에 쓰기엔 너무 비쌉니다. 저희는 그 시간을 사람에게 썼어요."],
+  ["People I met at those meetups came back years later as speakers, partners, and customers.","그 밋업에서 만난 분들이 몇 년 뒤 연사로, 파트너로, 고객으로 돌아왔습니다."],
+  ["A field trip is not an event. It's a deposit.","출장은 행사가 아니라 적금입니다."]]},
+ {id:'s7', src:'원고 시트 초안', cat:'내 이야기', t:'B2C에서 B2B로, 버린 것과 가져온 것', lines:[
+  ["When I moved from consumers to companies, senior colleagues tried to talk me out of it. They said it was a different world.","B2C에서 B2B로 옮길 때 선배들이 말렸습니다. 완전히 다른 세계라고요."],
+  ["They were half right.","반은 맞고 반은 틀렸습니다."],
+  ["What I had to let go of was my sense of speed.","버려야 했던 건 속도의 감각이었습니다."],
+  ["With consumers, you change a pricing page today and see the numbers tomorrow.","B2C에서는 오늘 바꾼 가격 페이지가 내일 숫자로 돌아옵니다."],
+  ["With companies, a seed you plant today comes back as a contract six months later.","B2B는 오늘 심은 씨앗이 여섯 달 뒤에 계약서로 돌아옵니다."],
+  ["For the first three months, that silence felt like failure, and I got impatient.","처음 석 달은 그 침묵이 실패처럼 느껴져 조급했습니다."],
+  ["What I brought with me was the habit of meeting customers in person.","가져온 것은 고객을 직접 만나는 습관입니다."],
+  ["Once you know the person behind the contract, the renewal conversation is completely different.","계약서 뒤에 있는 담당자를 사람으로 만나면, 갱신 시즌의 대화가 완전히 달라집니다."],
+  ["What did you leave behind when you changed roles, and what did you take with you?","직무나 시장을 옮기실 때, 무엇을 버리고 무엇을 가져가셨나요?"]]}
 );
 intro.groups.push(
  {t:'한 줄 소개, 다섯 가지', en:'One-liners', items:[
   ["I help companies build English programs people actually finish.","직원들이 끝까지 하는 영어 프로그램을 회사와 함께 만듭니다.","가장 기본. 직함 대신 하는 일로 소개합니다."],
   ["You know how people study English for years and still freeze in meetings? I work on that.","영어를 몇 년씩 공부해도 회의에서 얼어붙잖아요? 저는 그걸 해결하는 일을 해요.","You know how...? I work on that. 상대가 공감하게 만드는 틀."],
-  ["I'm a former intern who never left.","인턴으로 들어와서 안 나간 사람이에요.","가볍게 웃음을 만드는 버전."],
+  ["I joined as an intern in 2017, and I'm still here.","2017년에 인턴으로 들어와서 아직 여기 있어요.","가볍게 말하면 상대가 이유를 물어봅니다."],
   ["Same company, five role changes, three markets.","한 회사, 다섯 번의 역할 변화, 세 개의 시장.","짧게 끊어 말하면 이력이 한 번에 들어옵니다."],
-  ["I sell English lessons, and I'm also one of our most regular students.","영어 수업을 파는데, 저도 꽤 열심히 듣는 학생이에요.","600회 수강 이야기로 자연스럽게 이어집니다."]]},
+  ["I sell English lessons, and I've taken more than six hundred of them myself.","영어 수업을 파는데, 저도 600번 넘게 들었어요.","수업 600번 이야기로 자연스럽게 이어집니다."]]},
  {t:'편하게 덧붙이기', en:'Casual add-ons', items:[
   ["Long story short, I ended up running the team.","짧게 말하면, 어쩌다 팀을 맡게 됐어요.","long story short = 긴 얘기 줄이면."],
-  ["I kind of fell into it, but I ended up loving it.","어쩌다 시작했는데 정말 좋아하게 됐어요.","fall into = 우연히 시작하게 되다."],
+  ["I never changed companies. The company kept changing my job.","회사를 옮긴 적은 없어요. 회사가 제 일을 계속 바꿨죠.","첫 글의 내용을 두 마디로 줄인 버전입니다."],
   ["I wear a lot of hats these days.","요즘 여러 역할을 맡고 있어요.","wear many hats = 여러 역할을 하다."],
   ["It's not as fancy as it sounds.","들리는 것만큼 거창하진 않아요.","칭찬받았을 때 가볍게 낮추기."],
   ["That's the short version, anyway.","아무튼 짧게 말하면 그래요.","소개를 끝내고 대화를 넘길 때."],
@@ -1027,7 +1053,7 @@ intro.groups.push(
  {t:'이야기 시작하고 끝내기', en:'Story openers & closers', items:[
   ["Can I tell you a quick story?","짧은 이야기 하나 해도 될까요?","허락을 구하면 상대가 들을 준비를 합니다."],
   ["This goes back to my first week on the job.","제가 일을 시작한 첫 주로 거슬러 올라가요.","go back to = ~때로 거슬러 올라가다."],
-  ["I'll never forget what my mentor said.","사수가 한 말을 잊을 수가 없어요.","바로 뒤에 인용 한 줄을 붙이면 가장 강합니다."],
+  ["I still remember what my first mentor said.","첫 사수가 한 말을 지금도 기억해요.","바로 뒤에 인용 한 줄을 붙이면 가장 강합니다."],
   ["And that's when it clicked.","그때 딱 깨달았어요.","click = 갑자기 이해되다. 이야기의 전환점."],
   ["Looking back, that changed how I work.","돌아보면, 그 일이 제가 일하는 방식을 바꿨어요.","과거 이야기를 지금으로 연결하는 문장."],
   ["That's why I do what I do.","그래서 제가 이 일을 하는 거예요.","이야기를 닫는 한 문장."]]}
@@ -1064,9 +1090,9 @@ const VOC=[
  ['lookafter','look after','look after','담당하다, 돌보다','담당 업무를 부드럽게 말할 때','I {look after} our clients in Japan.','저는 일본 고객사를 담당해요.'],
  ['reachout','reach out','reach(?:ed)? out','먼저 연락하다','아직 관계가 없는 상대에게 연락할 때','Feel free to {reach out} if anything comes up.','무슨 일 있으면 편하게 연락 주세요.'],
  ['endup','end up','ended up','결국 ~하게 되다','계획하지 않은 결과. 뒤에 -ing','We {ended up} changing the whole plan.','결국 계획을 전부 바꾸게 됐어요.'],
- ['fallinto','fall into','fell into it','어쩌다 ~을 시작하게 되다','직업을 갖게 된 계기를 말할 때','Most people {fall into} sales by accident.','영업은 대부분 어쩌다 시작하게 돼요.'],
+ ['struggle','struggle with','struggled with','~로 끙끙대다, 애를 먹다','쉽지 않았던 일을 솔직하게 말할 때','I {struggled with} the first version.','첫 번째 안에서 애를 먹었어요.'],
  ['carryover','carry over','carried over','이월하다, 그대로 이어지다','예산, 휴가, 경험이 넘어갈 때','Unused vacation days {carry over} to next year.','안 쓴 휴가는 내년으로 이월돼요.'],
- ['figureout','figure out','figure (?:everything )?out','알아내다, 해결하다','답을 찾아가는 과정','Let\'s {figure out} what went wrong first.','뭐가 잘못됐는지부터 알아보죠.'],
+ ['frontrow','front row','front row','맨 앞자리','가까이에서 직접 듣거나 본다고 말할 때','I had a {front row} seat to the whole change.','그 변화를 맨 앞자리에서 지켜봤어요.'],
  ['showup','show up','shows? up','나타나다, (결과가) 드러나다','사람의 참석과 성과 모두에 사용','The results won\'t {show up} right away.','결과가 바로 나타나지는 않을 거예요.'],
  ['rollout','roll out','roll out','(단계적으로) 도입하다','제도나 시스템을 전사에 펼칠 때','We\'ll {roll out} the new system team by team.','새 시스템을 팀별로 도입할 예정이에요.'],
  ['wrapup','wrap up','wrapped up','마무리하다','회의나 프로젝트를 끝낼 때','Let\'s {wrap up} in the next five minutes.','5분 안에 마무리하죠.'],
@@ -1086,8 +1112,8 @@ const VOC=[
  ['startover','start over','start(?:ing)? over','처음부터 다시 시작하다','새 역할이나 재작업에','The file was gone, so I had to {start over}.','파일이 없어져서 처음부터 다시 해야 했어요.'],
  ['inarow','in a row','in a row','연달아','숫자나 기간 뒤에','We\'ve hit our target three months {in a row}.','세 달 연달아 목표를 달성했어요.'],
  ['growwith','grow with the company','grown with the company','회사와 함께 성장하다','한 회사에 오래 있었던 것을 긍정적으로','We want people who will {grow with the company}.','회사와 함께 성장할 분을 찾고 있어요.'],
- ['proudest','what I\'m proudest of','what I\'m proudest of','제가 가장 뿌듯한 것','성과를 사람이나 관계로 연결할 때','{What I\'m proudest of} is how the team handled it.','가장 뿌듯한 건 팀이 그 일을 풀어낸 방식이에요.'],
- ['straightline','a straight line','a straight line','곧은 길','커리어가 계획대로만 되지 않았다고 말할 때 not과 함께','Growth is rarely {a straight line}.','성장이 곧은 길인 경우는 드물어요.'],
+ ['forgranted','take something for granted','taken for granted','당연하게 여기다','익숙해서 가치를 잊고 있을 때','Don\'t {take} good teammates {for granted}.','좋은 동료를 당연하게 여기지 마세요.'],
+ ['oneafter','one after another','one after another','차례로, 하나씩 이어서','여러 일을 순서대로 겪었을 때','The questions came {one after another}.','질문이 하나씩 이어졌어요.'],
  ['thrown','be thrown into','thrown into','(준비 없이) ~에 던져지다','갑자기 새 일을 맡게 됐을 때','I was {thrown into} the project on my second day.','둘째 날에 갑자기 그 프로젝트를 맡게 됐어요.'],
  ['oversee','oversee','oversee','총괄하다','manage보다 넓게 여러 팀을 볼 때','She {oversees} three teams across Asia.','그분은 아시아의 세 팀을 총괄해요.'],
  ['closely','work closely with','work(?:ing)? closely with','긴밀하게 함께 일하다','협업 관계를 소개할 때','I {work closely with} the product team.','저는 제품팀과 긴밀하게 일해요.'],
@@ -1102,10 +1128,10 @@ const VOC=[
  ['calmly','calmly','calmly','담담하게, 침착하게','대사 앞에 붙이면 장면이 살아남','She {calmly} explained what had happened.','그분은 무슨 일이 있었는지 침착하게 설명했어요.'],
  ['lecture','no lecture','No lecture','훈계 없이','꾸짖지 않았다는 뜻. lecture에는 잔소리라는 뜻도 있음','He just helped me fix it. {No lecture}.','훈계 없이 그냥 고치는 걸 도와주셨어요.'],
  ['assumed','I assumed that','I assumed that','~라고 여겼다','나중에 틀렸다고 밝혀질 생각을 말할 때','{I assumed that} everyone had read the email.','다들 메일을 읽은 줄 알았어요.'],
- ['harmless','harmless','harmless','별 뜻 없는, 해가 없는','대수롭지 않아 보이는 말이나 일','It was a {harmless} joke, but nobody laughed.','별 뜻 없는 농담이었는데 아무도 안 웃었어요.'],
- ['deserve','deserve it','deserve it','그럴 만하다','칭찬에도, 자초한 일에도 사용','Congratulations on the promotion. You {deserve it}.','승진 축하드려요. 그럴 만하세요.'],
- ['shouldhave','should have','should have told','~했어야 했다','지난 일의 아쉬움. 발음은 should\'ve','I {should have} checked the date.','날짜를 확인했어야 했어요.'],
- ['stareat','stare at','stared at','빤히 들여다보다','답 없이 붙잡고 있는 모습','I {stared at} the screen for an hour.','한 시간 동안 화면만 들여다봤어요.'],
+ ['makestick','make it stick','Making it stick','정착시키다','새 습관이나 제도가 자리 잡게 할 때','A new rule is easy to write. {Making it stick} takes time.','새 규칙을 쓰는 건 쉬워요. 정착시키는 데 시간이 걸리죠.'],
+ ['talkoutof','talk someone out of','talk me out of','설득해서 ~을 못 하게 하다','누가 말렸다고 말할 때','My friends tried to {talk me out of} it.','친구들이 저를 말리려고 했어요.'],
+ ['eatinto','eat into','eat into','(시간, 돈을) 갉아먹다','남의 시간이나 예산을 축낼 때','Long meetings {eat into} the day.','긴 회의가 하루를 갉아먹어요.'],
+ ['payitself','pay for itself','pay for itself','들인 비용만큼 값을 하다','투자한 비용을 회수한다고 말할 때','The new system will {pay for itself} in a year.','새 시스템은 1년이면 본전을 뽑을 거예요.'],
 ]},
 {t:'미팅과 협상',en:'Meetings & negotiation',items:[
  ['recap','recap','recap','요약해서 다시 말하다','회의를 닫기 전에','Let me {recap} the three action items.','할 일 세 가지를 다시 정리할게요.'],
@@ -1249,15 +1275,15 @@ const SIMS=[
 {id:'net',t:'컨퍼런스 네트워킹',who:'처음 만난 HR 리더',en:'Networking',goal:'짧게 소개하고 상대 이야기를 끌어내기',turns:[
  ["Hi there. Is this seat taken?","안녕하세요. 여기 자리 있나요?","권하고 말 트기","No, please. I'm Jinyoung, by the way.","아니요, 앉으세요. 저는 진영이에요.","It's all yours. I'm Jinyoung, by the way. What did you think of the last session?","편하게 앉으세요. 저는 진영이에요. 방금 세션은 어떠셨어요?"],
  ["It was good, but a bit too theoretical for me. What do you do?","좋았는데 저한테는 조금 이론적이었어요. 무슨 일 하세요?","직함 대신 하는 일로","I help companies teach their people English.","회사가 직원들에게 영어를 가르치는 걸 도와요.","You know how people study English for years and still freeze in meetings? I work on that.","영어를 몇 년씩 공부해도 회의에서 얼어붙잖아요? 제가 그걸 해결하는 일을 해요."],
- ["Ha, that's me. I freeze every single time.","하하, 제 얘기네요. 저도 매번 얼어요.","공감하고 내 경험 나누기","Me too. That's why I still take lessons.","저도 그래요. 그래서 지금도 수업을 들어요.","You're not alone. I've taken more than six hundred lessons, and I still get stuck sometimes.","혼자가 아니세요. 저는 수업을 600번 넘게 들었는데도 아직 가끔 막혀요."],
- ["Six hundred? Wow. How long have you been with your company?","600번이요? 와. 지금 회사에는 얼마나 계셨어요?","9년 이야기를 가볍게, 질문으로 넘기기","More than nine years. I started as an intern.","9년 넘었어요. 인턴으로 시작했죠.","More than nine years, believe it or not. I'm a former intern who never left. How about you?","믿기 어려우시겠지만 9년이 넘었어요. 인턴으로 들어와서 안 나간 사람이죠. 어떠세요?"],
+ ["Ha, that's me. I freeze every single time.","하하, 제 얘기네요. 저도 매번 얼어요.","공감하고 내 경험 나누기","Me too. That's why I still take lessons.","저도 그래요. 그래서 지금도 수업을 들어요.","You're not alone. I've taken more than six hundred lessons myself, so I know where people get stuck.","혼자가 아니세요. 저도 수업을 600번 넘게 들어서 어디서 막히는지 알아요."],
+ ["Six hundred? Wow. How long have you been with your company?","600번이요? 와. 지금 회사에는 얼마나 계셨어요?","9년 이야기를 가볍게, 질문으로 넘기기","More than nine years. I started as an intern.","9년 넘었어요. 인턴으로 시작했죠.","More than nine years, believe it or not. I joined as an intern in 2017. How about you?","믿기 어려우시겠지만 9년이 넘었어요. 2017년에 인턴으로 들어왔어요. 어떠세요?"],
  ["I just moved to a new team, actually. I'm building our training program from scratch.","사실 새 팀으로 막 옮겼어요. 교육 프로그램을 처음부터 만들고 있어요.","흥미를 보이고 어려운 점 묻기","That sounds exciting. What's the hardest part?","재미있겠네요. 가장 어려운 점은 뭐예요?","That's a big job. I've had to start from scratch a few times too. What's been the hardest part so far?","큰일을 맡으셨네요. 저도 몇 번 처음부터 시작해 봤어요. 지금까지 가장 어려운 점은 뭐예요?"],
  ["Getting managers on board. Anyway, I should get going.","관리자들을 설득하는 거요. 아무튼 이제 가 봐야겠어요.","연락처 받고 자연스럽게 마무리","It was great talking to you. Let's stay in touch.","이야기 즐거웠어요. 계속 연락해요.","It was great talking to you. Do you mind if I connect with you on LinkedIn? I'd love to hear how it goes.","이야기 즐거웠어요. LinkedIn으로 연결해도 될까요? 어떻게 되어 가는지 듣고 싶어요."]]},
 {id:'dinner',t:'저녁 자리 스몰토크',who:'한국에 출장 온 파트너',en:'Dinner with a partner',goal:'일 얘기를 벗어나 편하게 이어 가기',turns:[
  ["Thanks for picking this place. It smells amazing.","이 식당 골라 줘서 고마워요. 냄새가 정말 좋네요.","추천 이유와 못 먹는 음식 확인","I'm glad you like it. Is there anything you don't eat?","마음에 드신다니 다행이에요. 못 드시는 음식이 있나요?","I'm glad. I was hoping you'd like it. Do you have any dietary restrictions before I go wild with the menu?","다행이에요. 좋아하시길 바랐거든요. 제가 신나게 주문하기 전에, 못 드시는 음식이 있나요?"],
  ["No, I eat everything. What do you recommend?","아니요, 다 먹어요. 뭘 추천하세요?","하나 추천하고 이유 붙이기 (내 취향으로 바꿔 말하기)","Try the grilled pork. It's my favorite.","삼겹살 드셔 보세요. 제가 제일 좋아해요.","You can't go wrong with the grilled pork. It's what I order every time.","삼겹살이면 실패가 없어요. 저는 올 때마다 시켜요."],
- ["So, how did you get into this business?","그런데 이 일은 어떻게 시작하셨어요?","인턴 시절 이야기 짧게","I started as an intern, writing blog posts.","블로그 글 쓰는 인턴으로 시작했어요.","I kind of fell into it. I joined as an intern, spent days stuck on one blog post, and somehow I'm still here.","어쩌다 시작했어요. 인턴으로 들어와서 블로그 글 하나를 며칠씩 붙잡고 있었는데, 어쩌다 보니 아직도 있네요."],
- ["Ha! What made you stay that long?","하하! 왜 그렇게 오래 계셨어요?","일이 계속 바뀌었다고 답하기","My job kept changing, so I never got bored.","일이 계속 바뀌어서 지루할 틈이 없었어요.","It never felt like one company. Every couple of years, I was starting over with a new team.","한 회사 같지 않았거든요. 몇 년마다 새 팀과 처음부터 시작했어요."],
+ ["So, how did you get into this business?","그런데 이 일은 어떻게 시작하셨어요?","인턴 시절 이야기 짧게","I started as an intern, writing blog posts.","블로그 글 쓰는 인턴으로 시작했어요.","I joined as a marketing intern in 2017. I'd never even used social media, and I spent days stuck on one blog post.","2017년에 마케팅 인턴으로 들어왔어요. SNS도 해 본 적이 없어서 블로그 글 하나를 며칠씩 붙잡고 있었죠."],
+ ["Ha! What made you stay that long?","하하! 왜 그렇게 오래 계셨어요?","일이 계속 바뀌었다고 답하기","My job kept changing. Five times, actually.","일이 계속 바뀌었거든요. 다섯 번이나요.","I never changed companies, but every year I was thrown into something new. It felt like changing jobs.","회사를 안 옮겼을 뿐, 매년 새로운 일에 던져졌어요. 이직하는 기분이었죠."],
  ["I get that. What do you do when you're not working?","이해돼요. 일 안 할 때는 뭐 하세요?","짧게 답하고 되묻기 (내 취미로 바꿔 말하기)","I like to take it easy. How about you?","편하게 쉬는 걸 좋아해요. 어떠세요?","Honestly, I just try to catch my breath on weekends. How about you? Did you get to see much of Seoul?","솔직히 주말에는 한숨 돌리려고 해요. 어떠세요? 서울은 좀 둘러보셨어요?"],
  ["A little. I'm still jet-lagged, so I should head back soon.","조금요. 아직 시차 적응이 안 돼서 곧 들어가야겠어요.","붙잡지 않고 따뜻하게 마무리","Of course. Let's call it a night.","그럼요. 오늘은 여기까지 하죠.","Of course, you must be tired. Let's call it a night. This is on me, and next time you can show me around your city.","그럼요, 피곤하시겠어요. 오늘은 여기까지 하죠. 여긴 제가 낼게요. 다음엔 그쪽 도시를 안내해 주세요."]]},
 {id:'global',t:'글로벌 화상회의',who:'해외 동료',en:'Global team call',goal:'못 알아들었을 때, 반대할 때, 정리할 때',turns:[
@@ -1269,63 +1295,63 @@ const SIMS=[
  ["Great. Anything else before we wrap up?","좋아요. 마치기 전에 더 있을까요?","합의한 내용 한 번 정리","Just a quick recap. Two clients first, then the rest.","짧게 정리할게요. 고객사 두 곳 먼저, 그다음 나머지입니다.","Let me quickly recap so we're on the same page. Two clients first, the plan by Thursday, and a check-in after two weeks.","같은 이해인지 짧게 정리할게요. 고객사 두 곳 먼저, 계획은 목요일까지, 2주 뒤에 점검입니다."]]}
 ];
 /* ============ 보고·발표 ============
-   내 이야기의 사실은 공개한 About과 글에 있는 것만 쓴다. 보고 대본의 숫자와 상황은 예시다 */
+   내 이야기의 사실은 발행한 글, About, 이력서에 있는 것만 쓴다. 발행 전 원고에서 온 것은 src에 '초안'이라고 적는다 */
 BIZ.splice(1,0,{id:'pres', name:'보고·발표', en:'Reporting & Presenting', desc:'결론부터 말하는 보고, 내 이야기 발표, 질문에 답하는 말. 보고 대본의 숫자는 예시라서 실제 숫자로 바꿔 말하세요',
  scripts:[
-  {id:'t1', cat:'발표', t:'2분 발표 · 한 회사에서 다섯 번 이직하기', lines:[
-   ["Let me start with a confession. My résumé has exactly one company on it.","고백으로 시작할게요. 제 이력서에는 회사가 딱 하나뿐입니다."],
-   ["For years, I was a little embarrassed about that.","몇 년 동안은 그게 조금 부끄러웠습니다."],
-   ["Today I want to tell you why I'm not anymore.","오늘은 왜 이제 그렇지 않은지 말씀드리려고 합니다."],
-   ["I joined Ringle in 2017 as a marketing intern.","저는 2017년에 마케팅 인턴으로 링글에 들어왔습니다."],
-   ["My first task was one blog post. I couldn't finish it, and I didn't tell anyone.","첫 업무는 블로그 글 한 편이었어요. 끝내지 못했는데 아무에게도 말하지 않았습니다."],
-   ["My mentor found out and told me something I still repeat today.","사수가 알게 됐고, 제가 지금도 되풀이하는 말을 해 줬습니다."],
-   ["Helping you with this is what they pay me more for.","제가 월급을 더 받는 건 이걸 도우라고 받는 겁니다."],
-   ["Since then, my role has changed five times, across three different markets.","그 뒤로 역할이 다섯 번 바뀌었고, 세 개의 다른 시장을 거쳤습니다."],
-   ["First, adult learners. Then teenagers and their parents. And now, companies.","처음엔 성인 학습자, 그다음엔 청소년과 학부모, 지금은 기업입니다."],
-   ["On paper, those look like three different careers.","서류로 보면 서로 다른 커리어 세 개 같죠."],
-   ["But each time, the job was the same. Build a team, find the right people, and redraw how we work.","하지만 매번 하는 일은 같았습니다. 팀을 만들고, 맞는 사람을 찾고, 일하는 방식을 다시 그리는 일이요."],
-   ["So what have I learned from starting over so many times?","그렇게 여러 번 새로 시작하면서 무엇을 배웠을까요?"],
-   ["Two things. The first is to use what you sell.","두 가지입니다. 첫째는 내가 파는 것을 직접 써 보는 겁니다."],
-   ["I've taken over six hundred lessons on our own platform, so I know exactly where people get stuck.","저는 저희 플랫폼에서 수업을 600번 넘게 들었습니다. 그래서 사람들이 어디서 막히는지 정확히 압니다."],
-   ["The second is to ask early. Every time I waited, it cost me days.","둘째는 일찍 물어보는 겁니다. 기다릴 때마다 며칠씩 잃었거든요."],
-   ["So if you're thinking about leaving in order to grow, let me offer you one question.","그러니 성장하려고 떠날까 고민 중이시라면, 질문 하나를 드리고 싶습니다."],
-   ["Is it the company you've outgrown, or just the role?","회사가 작아진 걸까요, 아니면 지금 역할이 작아진 걸까요?"],
-   ["For me, it was always the role. Thank you.","제 경우엔 늘 역할이었습니다. 감사합니다."]]},
-  {id:'t2', cat:'발표', t:'80초 발표 · AI를 팀에 들이면서 배운 것', lines:[
-   ["When people hear that I'm helping bring AI into our company, they ask which tool we use.","제가 회사에 AI를 들이는 일을 돕는다고 하면, 다들 어떤 도구를 쓰는지 물어보세요."],
-   ["I think that's the wrong first question.","저는 그게 첫 질문으로는 맞지 않다고 생각합니다."],
-   ["Buying a tool takes a day. Changing how people work takes much longer.","도구를 사는 데는 하루면 됩니다. 일하는 방식을 바꾸는 데는 훨씬 오래 걸려요."],
-   ["So we started somewhere else. We looked at one ordinary week and asked where the time goes.","그래서 다른 데서 시작했습니다. 평범한 한 주를 들여다보고 시간이 어디로 가는지 물었어요."],
-   ["Then we picked the small tasks that repeat, and wrote down how a good version looks.","그다음 반복되는 작은 일을 고르고, 잘된 결과물이 어떤 모습인지 적었습니다."],
-   ["That second step mattered the most. If you can't describe good work, no tool can do it for you.","두 번째 단계가 가장 중요했습니다. 좋은 결과물을 설명할 수 없으면 어떤 도구도 대신해 주지 못하거든요."],
-   ["What changed? We spend less time preparing and more time talking with clients.","무엇이 바뀌었을까요? 준비하는 시간이 줄고, 고객과 이야기하는 시간이 늘었습니다."],
-   ["But a person still checks everything that goes out. That part hasn't changed, and it shouldn't.","그래도 밖으로 나가는 건 모두 사람이 확인합니다. 그건 바뀌지 않았고, 바뀌어서도 안 됩니다."],
-   ["If you remember one thing from today, start with the work, not the tool.","오늘 하나만 기억하신다면, 도구가 아니라 일에서 시작하세요."]]},
-  {id:'t3', cat:'발표', t:'50초 발표 · 우리 팀을 소개하기', lines:[
-   ["Let me introduce the team behind our corporate programs.","저희 기업 프로그램을 만드는 팀을 소개하겠습니다."],
-   ["We have four functions: marketing, sales development, sales, and customer success.","파트는 네 개입니다. 마케팅, 영업 개발, 영업, 고객 성공이에요."],
-   ["Think of it as a relay. Each of them carries the client for one part of the race.","이어달리기라고 생각해 보세요. 각 파트가 한 구간씩 고객을 맡아 달립니다."],
-   ["In a relay, races are lost at the handover, not in the sprint.","이어달리기에서 지는 건 달리는 구간이 아니라 바통을 넘기는 순간입니다."],
-   ["So that's where I spend my time. I make sure nothing gets dropped between teams.","그래서 저는 거기에 시간을 씁니다. 파트 사이에서 빠지는 게 없도록 챙기는 거죠."],
-   ["For our clients, it should feel like talking to one person who remembers everything.","고객 입장에서는 모든 걸 기억하는 한 사람과 이야기하는 느낌이어야 합니다."]]},
-  {id:'r1', cat:'보고', t:'1분 보고 · 이번 주 현황', lines:[
-   ["I'll start with the bottom line. We're on track for this month.","결론부터 말씀드리겠습니다. 이번 달은 계획대로 가고 있습니다."],
-   ["Three things to share: what closed, what slipped, and what I need from you.","공유할 것은 세 가지입니다. 확정된 것, 밀린 것, 그리고 부탁드릴 것이에요."],
-   ["First, two renewals came through this week, both on the same terms as last year.","첫째, 이번 주에 재계약 두 건이 확정됐고 둘 다 작년과 같은 조건입니다."],
-   ["Second, one deal slipped to next month. Their budget review was pushed back.","둘째, 한 건은 다음 달로 밀렸습니다. 그쪽 예산 검토가 연기됐어요."],
-   ["I spoke with them yesterday, and the interest is still there.","어제 통화했고, 관심은 그대로입니다."],
-   ["Last, I need a decision on the new pricing by Thursday.","마지막으로, 새 가격안에 대한 결정이 목요일까지 필요합니다."],
-   ["That's it from me. Any questions?","제 공유는 여기까지입니다. 질문 있으신가요?"]]},
-  {id:'r2', cat:'보고', t:'1분 보고 · 나쁜 소식 먼저 말하기', lines:[
-   ["I have some bad news, and I wanted you to hear it from me first.","좋지 않은 소식이 있습니다. 저에게서 먼저 들으셨으면 해서요."],
-   ["One of our clients is cutting next year's program in half.","고객사 한 곳이 내년 프로그램을 절반으로 줄입니다."],
-   ["The reason is budget, not quality. Their learners rated us well.","이유는 품질이 아니라 예산입니다. 학습자 평가는 좋았어요."],
-   ["The impact is limited to one account, and nothing changes this quarter.","영향은 한 곳에 그치고, 이번 분기에는 달라지는 게 없습니다."],
-   ["Here's what I've done so far. I've asked for a meeting with the person who owns the budget.","지금까지 한 일은 이렇습니다. 예산을 가진 분과 미팅을 요청해 두었어요."],
-   ["I see two options: keep the headcount and shorten the program, or keep the length and start smaller.","두 가지 안이 있습니다. 인원은 유지하고 기간을 줄이거나, 기간은 유지하고 작게 시작하는 거예요."],
-   ["I'd go with the first one, because it keeps the habit alive for everyone.","저는 첫 번째를 권합니다. 모두의 학습 습관이 이어지니까요."],
-   ["I'll update you again on Friday, with or without an answer.","답이 오든 안 오든 금요일에 다시 말씀드리겠습니다."]]},
-  {id:'r3', cat:'보고', t:'1분 보고 · 결정을 받아 내기', lines:[
+  {id:'t1', src:'LinkedIn 9/22, 9/24 글, 이력서, 원고 시트 초안', cat:'발표', t:'2분 발표 · 한 회사, 세 개의 시장', lines:[
+   ["I joined an eight-person company as a marketing intern. More than nine years later, I'm still there.","8명짜리 회사에 인턴으로 들어갔습니다. 9년이 넘은 지금도 거기에 있습니다."],
+   ["When you stay at one company for a long time, people warn you. Your market value drops. You become a frog in a well.","한 회사에 오래 있으면 흔히 듣는 말이 있습니다. 시장 가치가 떨어진다, 우물 안 개구리가 된다."],
+   ["There was a time when those words scared me too.","저도 그 말이 무섭던 시기가 있었습니다."],
+   ["Then I counted. Five role changes, and three different markets.","그러다 세어 봤습니다. 역할이 다섯 번 바뀌었고, 시장은 세 개였습니다."],
+   ["I started with adult learners. I met customers one-on-one, about eighteen hundred times.","성인 학습자로 시작했습니다. 고객을 1:1로 약 1,800번 만났어요."],
+   ["Next came teenagers and their parents. We took a program piloted in the U.S. and rebuilt it for Korea.","다음은 청소년과 학부모였습니다. 미국에서 파일럿한 사업을 한국에 맞게 다시 설계했습니다."],
+   ["I pulled together seven people from inside the company, and that was our team.","사내에서 일곱 명을 모아 팀을 만들었습니다."],
+   ["Now it's companies. I lead four functions with very different personalities as one team.","지금은 기업입니다. 성격이 다른 네 파트를 한 팀으로 이끌고 있습니다."],
+   ["The customers were different, and so was the way we sold. Every time, it was my first time.","고객도, 파는 방식도 달랐습니다. 매번 처음이었습니다."],
+   ["But I didn't have to learn everything again from zero. Some things still worked in a new seat.","그래도 매번 처음부터 다시 배우지는 않았습니다. 자리가 바뀌어도 그대로 쓰이는 게 있었어요."],
+   ["One is asking. In my first week, I didn't ask, because my mentor looked busy.","하나는 묻는 일입니다. 입사 첫 주, 사수가 바빠 보여서 저는 묻지 않았습니다."],
+   ["My mentor told me: I get paid more than you because this is part of my job.","사수는 말했습니다. 제가 월급을 더 받는 건, 그걸 하라고 받는 겁니다."],
+   ["The other is using what we sell. After more than six hundred lessons, I can tell clients where people get stuck.","다른 하나는 파는 것을 직접 써 보는 일입니다. 600번 넘게 수업을 듣고 나니, 어디서 막히는지 말씀드릴 수 있게 됐습니다."],
+   ["So let me leave you with a question.","질문 하나를 남기고 마치겠습니다."],
+   ["Staying at one company for a long time, or growing by moving. Which one taught you more?","한 회사에 오래 남는 것과 옮기며 크는 것. 여러분은 어느 쪽에서 더 많이 배우셨나요?"]]},
+  {id:'t2', src:'원고 시트 초안(AI 질문 다섯 개), About', cat:'발표', t:'90초 발표 · AI를 들이며 가장 많이 들은 질문', lines:[
+   ["This year, I'm helping bring AI into our whole company.","올해 회사 전체에 AI를 들이는 일을 함께 맡고 있습니다."],
+   ["The questions I heard most weren't technical questions.","가장 많이 받은 질문은 기술 질문이 아니었습니다."],
+   ["The most honest one was this: \"So, is my job going away?\"","가장 솔직한 질문은 이거였어요. \"그래서 제 일이 없어지나요?\""],
+   ["Our answer was that the job doesn't go away. The unit of work changes.","저희 답은 일이 없어지는 게 아니라 일의 단위가 바뀐다는 것이었습니다."],
+   ["If two hours of sorting leads disappear, those two hours go to meeting clients.","리드 정리에 쓰던 두 시간이 사라지면, 그 두 시간은 고객을 만나는 데 씁니다."],
+   ["The next one: \"How far can I trust it?\"","다음 질문은 \"어디까지 믿어도 되나요?\"였습니다."],
+   ["A person checks every number and every fact. And a person always presses the send button.","숫자와 사실은 반드시 사람이 검증합니다. 발송 버튼은 언제나 사람이 누릅니다."],
+   ["Then: \"What should I hand over first?\"","그다음은 \"뭐부터 시켜야 하나요?\""],
+   ["Start with work that repeats, follows rules, and can be fixed if it goes wrong. Not the fancy work. The boring work.","반복되고, 규칙이 있고, 틀려도 복구되는 일부터입니다. 화려한 일이 아니라 지겨운 일부터요."],
+   ["And finally: \"What if this is just a trend?\" I don't know.","마지막으로 \"이거 유행 지나면 어떡하죠?\" 모르겠습니다."],
+   ["But a team that can answer clients faster and more accurately has no reason to slow down again.","다만 고객의 질문에 더 빨리, 더 정확하게 답하게 된 팀이 다시 느려질 이유는 없다고 생각합니다."],
+   ["Bringing it in is easy. Making it stick is hard. We're still right in the middle of that.","도입은 쉽고 정착은 어렵습니다. 저희도 아직 정착의 한가운데에 있습니다."],
+   ["Which question comes up most in your company?","여러분 조직에서는 어떤 질문이 가장 많이 나왔나요?"]]},
+  {id:'t3', src:'About, 리캐치 인터뷰(검색 요약), 공개 수치', cat:'발표', t:'1분 발표 · 우리 팀과 일하는 방식', lines:[
+   ["Let me introduce the corporate learning team at Ringle.","링글 기업교육팀을 소개하겠습니다."],
+   ["We have four functions: marketing, sales development, sales, and customer success.","파트는 네 개입니다. 마케팅, SDR, AE, CSM이에요."],
+   ["We used to wait for companies to contact us.","예전에는 문의를 기다렸습니다."],
+   ["Now we also go to them first, while taking good care of the ones who come to us.","지금은 찾아오는 고객을 놓치지 않으면서, 저희가 먼저 찾아가기도 합니다."],
+   ["Inside the team, we call this all-bound.","팀에서는 이걸 올바운드라고 부릅니다."],
+   ["In one year, the number of client companies grew by about sixty percent.","1년 동안 고객사가 약 60% 늘었습니다."],
+   ["Every company has different conditions, so we spend our time finding a structure that works for both sides.","회사마다 조건이 달라서, 양쪽이 남는 구조를 짜는 데 시간을 씁니다."]]},
+  {id:'r1', src:'데일리 리뷰 형식 + 상황 예시', cat:'보고', t:'1분 보고 · 이번 주 현황', lines:[
+   ["Here's the summary first. Two renewals closed, one deal moved, and I need one decision.","요약부터 말씀드리겠습니다. 재계약 2건 확정, 1건 이월, 결정 요청 1건입니다."],
+   ["Green: both renewals came through on the same terms as last year.","초록불: 재계약 두 건은 작년과 같은 조건으로 확정됐습니다."],
+   ["Yellow: one deal will slip to next month, because their budget review was pushed back.","노란불: 한 건은 그쪽 예산 검토가 연기돼 다음 달로 밀립니다."],
+   ["I spoke with them yesterday, and they said they'd contact us once the review is done.","어제 통화했고, 검토가 끝나면 연락 주시기로 했습니다."],
+   ["Red: we don't have an answer on pricing for one client, and they're waiting.","빨간불: 한 고객사 가격에 대한 답이 아직 없고, 고객사가 기다리고 있습니다."],
+   ["Of the two options I sent you, I recommend A. Could you confirm by Thursday?","보내 드린 두 가지 안 중 A를 권합니다. 목요일까지 확인해 주실 수 있을까요?"],
+   ["Next step: I'll reply to the client as soon as you decide.","다음 단계로, 결정해 주시면 바로 고객사에 회신하겠습니다."]]},
+  {id:'r2', src:'데일리 리뷰의 회고 바탕, 고객사 정보 제외', cat:'보고', t:'1분 보고 · 놓친 딜을 보고하기', lines:[
+   ["I have some bad news. We lost a deal we expected to win.","좋지 않은 소식입니다. 될 거라고 본 딜을 놓쳤습니다."],
+   ["Their people loved the trial. But it was settled differently inside their company.","체험 반응은 아주 좋았습니다. 하지만 내부 보고 라인에서 다르게 정리됐습니다."],
+   ["Here's what we missed. We didn't check who makes the final decision, or whether they were already talking with another vendor.","저희가 놓친 건 이겁니다. 최종 의사결정 라인과 기존 업체와의 협의 여부를 확인하지 않았습니다."],
+   ["From the next deal, we'll check both during the trial.","다음 딜부터는 체험 단계에서 두 가지를 함께 확인하겠습니다."],
+   ["We also started too late. For a January launch, the trial has to start three to four months earlier.","시작도 늦었습니다. 연초 도입이면 3~4개월 전부터 체험을 시작해야 합니다."],
+   ["They promised to contact us first next time. We'll still reach out a month before that.","다음에는 먼저 연락 주시기로 했습니다. 그래도 저희가 한 달 먼저 연락드리겠습니다."]]},
+  {id:'r3', src:'상황 예시', cat:'보고', t:'1분 보고 · 결정을 받아 내기', lines:[
    ["I need one decision from you today, and it should take five minutes.","오늘 결정 하나가 필요하고, 5분이면 됩니다."],
    ["The question is whether we open the pilot in January or wait until March.","파일럿을 1월에 열지, 3월까지 기다릴지입니다."],
    ["January gives us results before the next budget cycle. The downside is a tight schedule.","1월이면 다음 예산 편성 전에 결과가 나옵니다. 단점은 일정이 빠듯하다는 거예요."],
@@ -1333,7 +1359,7 @@ BIZ.splice(1,0,{id:'pres', name:'보고·발표', en:'Reporting & Presenting', d
    ["My recommendation is January, with a smaller group.","제 추천은 인원을 줄여서 1월에 여는 겁니다."],
    ["If it doesn't work, we stop after four weeks, and we've lost very little.","잘 안 되면 4주 뒤에 멈추면 되고, 잃는 건 거의 없습니다."],
    ["Are you comfortable with that?","그렇게 진행해도 괜찮을까요?"]]},
-  {id:'r4', cat:'보고', t:'80초 보고 · 고객사 임원에게 성과 발표', lines:[
+  {id:'r4', src:'상황 예시', cat:'보고', t:'80초 보고 · 고객사 임원에게 성과 발표', lines:[
    ["Thank you for having me. I'll keep this to ten minutes and leave time for questions.","초대해 주셔서 감사합니다. 10분 안에 마치고 질문 시간을 남기겠습니다."],
    ["Let me begin with the question you asked us six months ago: will people actually use it?","6개월 전에 주신 질문으로 시작하겠습니다. 직원들이 정말 쓸까요?"],
    ["The short answer is yes. Nine out of ten people finished the program.","짧게 답하면 그렇습니다. 열 명 중 아홉 명이 과정을 마쳤습니다."],
@@ -1397,234 +1423,97 @@ BIZ.splice(1,0,{id:'pres', name:'보고·발표', en:'Reporting & Presenting', d
 /* ============ 발표 연습: 대본에서 손을 떼는 3단계 ============
    parts: [시작 문장 번호, 이 부분에서 할 말, 영어 키워드] / sec: 목표 시간(초) */
 const TALKS=[
- {id:'t1',s:'pres.t1',t:'한 회사에서 다섯 번 이직하기',who:'컨퍼런스, 사내 발표',sec:130,tip:'회사 이름은 하나, 역할은 다섯이라는 대비가 핵심입니다. 마지막 질문 뒤에 2초 쉬세요.',parts:[[0,'고백으로 열기','confession · one company'],[3,'인턴 첫 주와 사수의 말','2017 · blog post · what they pay me more for'],[7,'역할 다섯, 시장 셋, 같은 일','five roles · three markets · redraw how we work'],[11,'배운 것 두 가지','use what you sell · ask early'],[15,'질문 하나로 닫기','outgrown · the role']]},
- {id:'t2',s:'pres.t2',t:'AI를 팀에 들이면서 배운 것',who:'외부 강연, 고객사 대화',sec:80,tip:'"wrong first question"에서 한 번 멈추면 듣는 사람이 고개를 듭니다.',parts:[[0,'도구 질문을 뒤집기','which tool · wrong first question'],[3,'평범한 한 주에서 시작','where the time goes · what good looks like'],[6,'바뀐 것과 바뀌지 않은 것','more time with clients · a person checks'],[8,'한 줄로 닫기','the work, not the tool']]},
- {id:'t3',s:'pres.t3',t:'우리 팀 소개',who:'고객사, 새 동료',sec:50,tip:'relay와 handover에 힘을 주세요. 비유 하나면 충분합니다.',parts:[[0,'네 파트','four functions'],[2,'이어달리기 비유','relay · handover'],[4,'내 역할과 고객이 느낄 것','nothing gets dropped · one person who remembers']]},
- {id:'r1',s:'pres.r1',t:'이번 주 현황 보고',who:'대표, 팀장',sec:45,tip:'첫 문장에서 결론이 나와야 합니다. 숫자는 실제 값으로 바꿔 말하세요.',parts:[[0,'결론과 예고','bottom line · three things'],[2,'확정된 것과 밀린 것','two renewals · slipped'],[5,'부탁할 것','decision · Thursday']]},
- {id:'r2',s:'pres.r2',t:'나쁜 소식 보고',who:'대표, 팀장',sec:60,tip:'빠르게 말하지 마세요. 사실, 영향, 대응 사이에 한 박자씩 쉽니다.',parts:[[0,'먼저 알리기와 사실','hear it from me · cut in half'],[2,'이유와 영향','budget, not quality · one account'],[4,'한 일, 두 가지 안, 추천','asked for a meeting · two options · the first one'],[7,'다음 보고','Friday · with or without']]},
+ {id:'t1',s:'pres.t1',t:'한 회사, 세 개의 시장',who:'컨퍼런스, 사내 발표',sec:145,tip:'마지막 질문은 첫 원고를 닫은 질문 그대로입니다. 묻고 나서 2초 쉬세요.',parts:[[0,'8명 회사의 인턴, 흔히 듣는 말','eight people · market value · frog in a well'],[3,'세어 보니','five role changes · three markets'],[4,'성인, 청소년, 기업','1,800 meetings · seven people · four functions'],[8,'매번 처음, 그래도 그대로 쓰인 것','first time · still worked in a new seat'],[10,'묻는 일, 써 보는 일','looked busy · six hundred lessons'],[13,'질문으로 닫기','staying · moving · which one']]},
+ {id:'t2',s:'pres.t2',t:'AI를 들이며 가장 많이 들은 질문',who:'외부 강연, 고객사 대화',sec:95,tip:'"I don\'t know."를 짧고 담백하게 말하세요. 바로 다음 문장이 답입니다.',parts:[[0,'기술 질문이 아니었다','bring AI in · not technical'],[2,'제 일이 없어지나요','unit of work · two hours'],[5,'어디까지 믿어도 되나요','a person checks · send button'],[7,'뭐부터 시켜야 하나요','repeats, rules, fixable · boring work'],[9,'유행이 지나면','I don\'t know · no reason to slow down'],[11,'정착의 한가운데, 질문','easy to bring in · hard to make it stick']]},
+ {id:'t3',s:'pres.t3',t:'우리 팀과 일하는 방식',who:'고객사, 새 동료',sec:50,tip:'used to wait와 go to them first를 대비해서 말하세요.',parts:[[0,'네 파트','four functions'],[2,'기다리다가 먼저 찾아가기','used to wait · go to them first · all-bound'],[5,'결과와 시간을 쓰는 곳','sixty percent · works for both sides']]},
+ {id:'r1',s:'pres.r1',t:'이번 주 현황 보고',who:'대표, 팀장',sec:55,tip:'요약 한 줄 다음에 초록, 노랑, 빨강 순서입니다. 숫자는 실제 값으로 바꿔 말하세요.',parts:[[0,'요약 한 줄','two closed · one moved · one decision'],[1,'초록과 노랑','same terms · slip to next month'],[4,'빨강과 추천','pricing · I recommend A · Thursday'],[6,'다음 단계','reply to the client']]},
+ {id:'r2',s:'pres.r2',t:'놓친 딜 보고',who:'대표, 팀장',sec:60,tip:'빠르게 말하지 마세요. 사실, 놓친 것, 바꿀 것 사이에 한 박자씩 쉽니다.',parts:[[0,'사실','lost a deal · loved the trial'],[2,'놓친 것','final decision · another vendor'],[3,'바꿀 것','check during the trial · three to four months earlier'],[5,'다시 여는 날','a month before']]},
  {id:'r3',s:'pres.r3',t:'결정 받아 내기',who:'대표, 임원',sec:45,tip:'추천을 말한 뒤에는 말을 더 붙이지 말고 기다리세요.',parts:[[0,'결정할 것 하나','one decision · January or March'],[2,'장단점','before the budget cycle · miss that window'],[4,'추천과 확인','smaller group · stop after four weeks · comfortable']]},
  {id:'r4',s:'pres.r4',t:'고객사 임원에게 성과 발표',who:'고객사 임원',sec:75,tip:'잘 안 된 점을 말하는 문장이 가장 신뢰를 줍니다. 작게 말하지 마세요.',parts:[[0,'상대의 질문으로 열기','six months ago · will people use it'],[2,'결과와 차트','nine out of ten · first month · manager'],[5,'의미, 아쉬운 점, 제안','what it means · too late · two changes'],[8,'상대에게 넘기기','your side']]},
  {id:'i120',s:'intro.i120',t:'나의 커리어 스토리',who:'첫 미팅, 네트워킹',sec:0,tip:'이력을 설명하지 말고 장면을 하나씩 보여 주세요.',parts:null},
- {id:'s1',s:'intro.s1',t:'첫 사수의 한마디',who:'강연, 새 팀원',sec:0,tip:'대사 앞에서 1초 쉬고, 대사는 낮고 천천히 말합니다.',parts:[[0,'인턴 첫 주, 블로그 글','August 2017 · stuck for days'],[4,'사수의 질문과 대사','you looked busy · what they pay me for'],[8,'그 뒤로 바뀐 것','asked right away'],[9,'이제는 내가 하는 말','day one · ask me']]},
- {id:'s2',s:'intro.s2',t:'한 회사에서 9년',who:'강연, 인터뷰',sec:0,tip:'마지막 문장이 웃음 포인트입니다. "pack" 뒤에 바로 말하지 마세요.',parts:[[0,'이야깃거리가 없다고 생각','one company · what do I have to share'],[4,'세어 보니','five role changes · three markets'],[7,'가져간 것','carried over'],[8,'마지막 한마디','I did · didn\'t have to pack']]},
- {id:'s3',s:'intro.s3',t:'수업을 600번 들은 이유',who:'고객사 미팅',sec:0,tip:'고객이 "직접 써 보셨어요?"라고 물을 때 바로 꺼내세요.',parts:[[0,'600번, 웃음, 이유','six hundred · why'],[2,'파는 사람이 먼저','first one to use it · website'],[4,'고객이 궁금한 것','where it gets hard'],[6,'짐작하지 않는다','been the learner · don\'t have to guess']]},
- {id:'s5',s:'intro.s5',t:'나를 소개하는 1분 스토리',who:'어디서나',sec:0,tip:'가장 자주 쓸 이야기입니다. 이것부터 큐카드 단계까지 가세요.',parts:[[0,'2017년과 지금','an intern who couldn\'t · lead the team'],[2,'그 사이','five times · one step at a time'],[4,'같은 출발점, 다른 점','blank page · now, I ask']]}
+ {id:'s1',s:'intro.s1',t:'첫 사수의 한마디',who:'강연, 새 팀원',sec:0,tip:'대사 앞에서 1초 쉬고, 대사는 낮고 천천히 말합니다.',parts:[[0,'인턴 첫 주, 블로그 글','Chuseok · blog post · struggled for days'],[3,'묻지 않은 이유','my mentor\'s time · considerate'],[5,'사수의 질문과 대사','looked busy · part of my job'],[9,'그 뒤로 바뀐 것','asked right away'],[10,'이제는 내가 하는 말','that seat · ask me anytime']]},
+ {id:'s2',s:'intro.s2',t:'첫 글까지 9년 2개월',who:'강연, 인터뷰',sec:0,tip:'"Then, not long ago, I counted." 뒤에 한 번 쉬세요.',parts:[[0,'9년 2개월과 망설임','nine years and two months · one company'],[4,'세어 보니','August 2017 · five · three'],[6,'매년 새로운 일','thrown into something new'],[7,'꺼내 놓기로 한 이유','taken for granted · only one who knows'],[9,'막혔던 이야기부터','where I got stuck · learn from you']]},
+ {id:'s3',s:'intro.s3',t:'수업을 600번 들은 이유',who:'고객사 미팅',sec:0,tip:'고객이 "직접 써 보셨어요?"라고 물을 때 바로 꺼내세요.',parts:[[0,'600번, 가장 많이 들은 팀원','six hundred · most lessons'],[2,'파는 사람이 먼저','try it first · orientations'],[4,'지금 쓰이는 곳','where people get stuck']]},
+ {id:'s4',s:'intro.s4',t:'"그거 어떻게 되고 있어요?"',who:'팀 온보딩, 강연',sec:0,tip:'여섯 번째에 힘을 주세요. 이 이야기의 약점이자 웃음 포인트입니다.',parts:[[0,'빠진 한 글자','How\'s that going · seven letters'],[2,'일곱 글자','reader · structure · conclusion · ahead · proposal · first · careful'],[5,'6번을 놓쳤을 때','number six · miss the most'],[7,'문장으로 바꾸기','I recommend A · onboarding']]},
+ {id:'s6',s:'intro.s6',t:'책상은 서울에, 출장은 미국으로',who:'해외 파트너, 네트워킹',sec:0,tip:'영어로 써 두신 원고를 말하기 좋게 줄였습니다. 첫 문장 뒤에 쉬었다가 "My desk is in Seoul."',parts:[[0,'보스턴, 샌머테이오, 하버드','office · meetups · posters · desk in Seoul'],[1,'세 번의 출장','a month · two weeks · three weeks'],[4,'비행기 타기 전에','won before the flight · spent it on people'],[6,'적금','came back years later · a deposit']]},
+ {id:'s7',s:'intro.s7',t:'B2C에서 B2B로',who:'인터뷰, 같은 업계 사람',sec:0,tip:'"They were half right."를 짧게 끊어 말하세요.',parts:[[0,'선배들이 말렸다','a different world · half right'],[2,'버린 것, 속도','tomorrow · six months · silence'],[6,'가져온 것, 만나는 습관','in person · behind the contract'],[8,'질문','left behind · take with you']]},
+ {id:'s5',s:'intro.s5',t:'나를 소개하는 1분 스토리',who:'어디서나',sec:0,tip:'가장 자주 쓸 이야기입니다. 이것부터 큐카드 단계까지 가세요.',parts:[[0,'2017년과 지금','stuck on a blog post · lead the team'],[2,'다섯 번, 세 시장','five times · adults, teens, companies'],[4,'비슷한 일','team · people · redraw'],[5,'일하는 방식과 관심사','went out first · for a long time']]}
 ];
-{const o=['s5','s1','t1','s3','s2','i120','t3','t2','r1','r2','r3','r4'];TALKS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
+{const o=['s5','s1','s2','t1','s4','s3','s6','t2','t3','s7','i120','r1','r2','r3','r4'];TALKS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 
 SIMS.push(
-{id:'ceo',t:'대표에게 보고한 뒤 질문',who:'영어로 일하는 대표',en:'Reporting to the CEO',goal:'결론, 근거, 내 안으로 짧게 답하기',turns:[
+{id:'ceo',t:'대표에게 보고한 뒤 질문',who:'영어로 일하는 대표',en:'Reporting to the CEO',goal:'결론, 근거, 내 안으로 짧게 답하기 (상황 예시)',turns:[
  ["I've got five minutes. How are we doing this month?","5분 있어요. 이번 달 어떻게 되고 있나요?","결론 먼저, 변수 하나","We're on track. One deal is still open.","계획대로 가고 있어요. 한 건은 아직 열려 있습니다.","Short version: we're on track, with one open question. I'll know by Friday whether the last deal lands this month.","짧게 말씀드리면 계획대로 가고 있고 남은 변수는 하나입니다. 마지막 건이 이번 달에 확정될지는 금요일이면 압니다."],
  ["What's holding that last deal up?","마지막 건은 뭐 때문에 막혀 있나요?","원인과 내가 한 일","Their finance team is still reviewing it.","그쪽 재무팀이 아직 검토 중입니다.","It's sitting with their finance team. I've sent a one-page summary they can forward, and I'm calling them tomorrow.","그쪽 재무팀에 있습니다. 그대로 전달할 수 있는 한 장 요약을 보냈고, 내일 전화할 예정입니다."],
  ["And if it doesn't close this month?","이번 달에 안 되면요?","영향과 대비책","Then it moves to next month. We won't lose it.","그러면 다음 달로 넘어갑니다. 놓치는 건 아니에요.","Then it slips to next month, but it isn't lost. In the meantime, I have two smaller renewals that could cover part of the gap.","그러면 다음 달로 밀리지만 놓치는 건 아닙니다. 그동안 작은 재계약 두 건으로 일부를 메울 수 있어요."],
  ["Why are we losing people after the first month?","왜 첫 달이 지나면 사람들이 빠지나요?","아는 것과 모르는 것 나누기","We have a guess, but we haven't confirmed it yet.","짐작 가는 건 있지만 아직 확인하지 못했습니다.","I have a theory, not an answer yet. I think it's workload, and I'm checking with three clients this week.","아직 답이 아니라 가설입니다. 업무량 때문인 것 같은데, 이번 주에 고객사 세 곳에 확인하고 있어요."],
  ["What do you need from me?","제가 뭘 해 드리면 될까요?","부탁 하나만 분명하게","I need your approval on one thing.","한 가지 승인이 필요합니다.","Just one thing. If you could join the first ten minutes of Thursday's call, it would show them we're serious.","하나만요. 목요일 통화의 첫 10분에 함께해 주시면 저희가 진지하다는 걸 보여 줄 수 있습니다."],
  ["Okay, I can do that. Anything else I should know?","좋아요, 할게요. 더 알아야 할 게 있나요?","위험 신호 하나, 다음 보고 시점","Nothing urgent. I'll update you on Friday.","급한 건 없습니다. 금요일에 다시 말씀드릴게요.","One early flag, nothing urgent yet. A client changed their contact person, so I'll keep an eye on it and update you Friday.","아직 급하진 않지만 미리 하나 말씀드리면, 한 고객사 담당자가 바뀌었습니다. 지켜보고 금요일에 말씀드리겠습니다."]]},
-{id:'qa',t:'내 이야기 발표 뒤 질문',who:'컨퍼런스 청중',en:'Q&A after my talk',goal:'당황하지 않고 짧은 이야기로 답하기',turns:[
- ["Thanks for sharing. Did you ever think about leaving?","이야기 감사해요. 떠날 생각을 한 적은 없으세요?","솔직하게 인정하고 이유","Of course. But a new role always came first.","물론이죠. 그런데 늘 새 역할이 먼저 왔어요.","Of course I did. But every time I felt ready to leave, what I really wanted was a new problem, and I found one here.","물론 있었죠. 그런데 떠나고 싶을 때마다 제가 정말 원한 건 새로운 문제였고, 그걸 여기서 찾았어요."],
- ["Isn't it risky to know only one company?","한 회사만 아는 건 위험하지 않나요?","맞는 점 인정, 내 생각 더하기","It can be. So I talk to a lot of people outside.","그럴 수 있어요. 그래서 바깥 사람들과 많이 이야기합니다.","It can be, and I worry about that too. What helps is that I talk with clients in very different industries every week.","그럴 수 있고, 저도 걱정해요. 도움이 되는 건 매주 아주 다른 업계의 고객들과 이야기한다는 점이에요."],
- ["What was the hardest of your five role changes?","다섯 번의 역할 변화 중 가장 어려웠던 건요?","하나 골라 이유 하나만","The first one, because I didn't know how to ask for help.","첫 번째요. 도와달라고 말할 줄 몰랐거든요.","Honestly, the first one. The work wasn't hard. Admitting that I was stuck was.","솔직히 첫 번째요. 일이 어려웠던 게 아니라, 막혔다고 인정하는 게 어려웠어요."],
- ["How do you get people to actually ask questions?","사람들이 정말 질문하게 하려면 어떻게 하나요?","내가 실제로 하는 행동","I tell them on their first day. And I ask questions too.","첫날에 말해 줍니다. 그리고 저도 물어봐요.","I say it on day one, but words aren't enough. I ask my own questions in the open channel, so they see me not knowing things.","첫날에 말하지만 말만으로는 부족해요. 저도 모두가 보는 채널에서 질문해서, 제가 모르는 모습을 보게 합니다."],
- ["Six hundred lessons? How do you find the time?","수업을 600번이요? 시간을 어떻게 내세요?","습관을 구체적으로","It adds up over the years. One lesson at a time.","몇 년에 걸쳐 쌓인 거예요. 한 번에 하나씩이요.","It sounds like a lot, but it's spread over many years. I stopped looking for free time and just put it on my calendar.","많아 보이지만 여러 해에 걸친 거예요. 빈 시간을 찾는 대신 그냥 일정에 넣었어요."],
- ["Last question. What would you tell someone in their first year?","마지막 질문이에요. 입사 1년 차에게 무슨 말을 해 주고 싶으세요?","한 문장 조언과 이유","Ask early. It's cheaper than you think.","일찍 물어보세요. 생각보다 대가가 작아요.","Ask on day one, not day four. Nobody remembers a simple question, but everyone remembers a missed deadline.","나흘째가 아니라 첫날 물어보세요. 쉬운 질문은 아무도 기억 못 하지만, 놓친 마감은 모두가 기억하거든요."]]},
-{id:'intv',t:'인터뷰, 팟캐스트',who:'진행자',en:'Podcast interview',goal:'질문마다 장면 하나로 답하기',turns:[
- ["Welcome to the show. How would you describe what you do to a ten-year-old?","나와 주셔서 감사해요. 하시는 일을 열 살 아이에게 설명한다면요?","쉬운 말로 한 문장","I help grown-ups get better at speaking English at work.","어른들이 회사에서 영어를 더 잘 말하게 도와줘요.","You know how it feels when the teacher calls on you? Grown-ups feel that in English meetings. I help them raise their hand.","선생님이 이름을 부를 때 기분 알지? 어른들은 영어 회의에서 그렇게 느껴. 나는 그 사람들이 손을 들게 도와줘."],
- ["I love that. How did you end up in this field?","좋네요. 어떻게 이 분야에 오게 되셨어요?","2017년 장면으로 시작","I joined as a marketing intern in 2017, and I stayed.","2017년에 마케팅 인턴으로 들어왔고, 계속 있었어요.","By accident, really. I came in as an intern to write blog posts, wasn't very good at it, and somehow never left.","사실 우연이에요. 블로그 글을 쓰는 인턴으로 들어왔는데, 잘하지도 못했고, 어쩌다 보니 안 떠났어요."],
- ["What do companies usually get wrong about English training?","회사들은 영어 교육에서 보통 뭘 잘못 생각하나요?","단정하지 말고 본 것으로","They often look at attendance, not at what people can do.","무엇을 할 수 있게 됐는지보다 출석을 보는 경우가 많아요.","I wouldn't say wrong, but many of them measure attendance. The better question is what people can do now that they couldn't do before.","잘못이라고 하긴 어렵지만 출석을 재는 곳이 많아요. 전에는 못 했는데 지금은 할 수 있는 게 무엇인지가 더 좋은 질문이죠."],
- ["Will AI replace English lessons?","AI가 영어 수업을 대체할까요?","둘 다 인정하고 역할 나누기","Not completely. AI is good for practice, and people are good for real conversation.","완전히는 아니에요. AI는 연습에 좋고, 사람은 실제 대화에 좋죠.","I think it changes the mix. AI is great for practice at midnight. But you still need a person who looks confused when you're not clear.","비중이 달라질 것 같아요. 밤 12시에 연습하기엔 AI가 아주 좋죠. 그래도 내 말이 분명하지 않을 때 갸우뚱하는 사람은 필요해요."],
- ["What's something you've changed your mind about?","생각이 바뀐 게 있다면요?","전에는, 지금은","I used to think asking was a weakness. Now I think it's a skill.","전에는 묻는 게 약점이라고 생각했어요. 지금은 실력이라고 생각해요.","I used to think staying quiet was considerate. Now I think it just makes the problem more expensive.","전에는 조용히 있는 게 배려라고 생각했어요. 지금은 문제를 키울 뿐이라고 생각해요."],
- ["Before we go, where can people find you?","마치기 전에, 어디서 만나 뵐 수 있을까요?","연결 방법과 초대","I'm on LinkedIn. Feel free to say hi.","링크드인에 있어요. 편하게 인사해 주세요.","LinkedIn is the best place. If you run a learning program and something isn't working, tell me about it. Those are my favorite messages.","링크드인이 제일 좋아요. 교육을 운영하시는데 잘 안 되는 게 있으면 알려 주세요. 제가 제일 좋아하는 메시지예요."]]}
+{id:'qa',t:'내 이야기 발표 뒤 질문',who:'컨퍼런스 청중',en:'Q&A after my talk',goal:'발행한 글과 원고에 있는 내용으로 답하기',turns:[
+ ["Thanks for sharing. They say staying at one company hurts your market value. Did that worry you?","이야기 감사해요. 한 회사에 오래 있으면 시장 가치가 떨어진다고들 하는데, 걱정되지 않으셨어요?","무섭던 시기 인정, 세어 본 이야기","There was a time when that scared me.","그 말이 무섭던 시기가 있었어요.","There was a time when that scared me. Then I counted: five role changes and three markets. It was like changing jobs every year.","그 말이 무섭던 시기가 있었어요. 그러다 세어 봤더니 역할이 다섯 번, 시장이 세 번 바뀌었더라고요. 매년 이직하는 것 같았어요."],
+ ["Do you think what you know works outside your company?","아시는 것이 회사 밖에서도 통한다고 생각하세요?","전에는 아니라고 여겼다, 생각이 바뀐 계기","I used to think it didn't.","전에는 안 통한다고 여겼어요.","I used to think it didn't. Then I noticed how much I was explaining to new teammates, things I'd always taken for granted.","전에는 안 통한다고 여겼어요. 그런데 새로 온 분들에게 제가 당연하게 여기던 걸 한참 설명하고 있더라고요."],
+ ["What was your first week like?","입사 첫 주는 어땠어요?","블로그 글, 며칠, 묻지 않은 이유","I spent days stuck on one blog post, and I didn't ask anyone.","블로그 글 하나에 며칠을 막혀 있었는데 아무에게도 묻지 않았어요.","I'd never even used social media, and I spent days on one blog post. I believed that not asking was being considerate.","SNS도 해 본 적이 없었는데 블로그 글 하나에 며칠을 썼어요. 묻지 않는 게 배려라고 믿었거든요."],
+ ["How do you get people on your team to ask questions?","팀원들이 질문하게 하려면 어떻게 하세요?","첫날 하는 말, 모두가 보는 채널","I tell them on day one: even if I look busy, ask me.","첫날 말해요. 바빠 보여도 물어보라고요.","On day one I say, even if I look busy, ask me anytime. And we ask where everyone can see, because if one person is stuck, someone else is too.","첫날 바빠 보여도 언제든 물어보라고 말해요. 그리고 모두가 보는 곳에서 묻습니다. 한 사람이 막히면 다른 사람도 막히니까요."],
+ ["Six hundred lessons? Why so many?","수업을 600번이요? 왜 그렇게 많이요?","파는 사람이 먼저, 어디서 막히는지","I think the person who sells it should try it first.","파는 사람이 먼저 써 봐야 한다고 생각해요.","I think the person who sells it should try it first. It means I can tell clients where people get stuck, not just what's good.","파는 사람이 먼저 써 봐야 한다고 생각해요. 그래서 무엇이 좋은지만이 아니라 어디서 막히는지 말씀드릴 수 있어요."],
+ ["Last question. What would you tell someone in their first year?","마지막 질문이에요. 입사 1년 차에게 무슨 말을 해 주고 싶으세요?","사수의 한마디를 그대로","Ask, even if they look busy.","바빠 보여도 물어보세요.","Ask, even if they look busy. My first mentor told me, I get paid more than you because this is part of my job.","바빠 보여도 물어보세요. 제 첫 사수가 그랬어요. 제가 월급을 더 받는 건 그걸 하라고 받는 거라고요."]]},
+{id:'intv',t:'인터뷰, 팟캐스트',who:'진행자',en:'Podcast interview',goal:'발행한 글과 원고에 있는 내용으로 답하기',turns:[
+ ["Welcome to the show. How would you describe what you do?","나와 주셔서 감사해요. 어떤 일을 하시는지 소개해 주세요.","기업교육팀, 양쪽이 남는 구조","I lead the corporate learning team at Ringle, and we work with training managers.","링글에서 기업교육팀을 맡고 있고, 교육 담당자분들과 일해요.","I lead corporate learning at Ringle. Every company has different conditions, so I spend my time finding a structure that works for both sides.","링글에서 기업교육을 맡고 있어요. 회사마다 조건이 달라서, 양쪽이 남는 구조를 짜는 데 시간을 씁니다."],
+ ["And how did you end up there?","어떻게 거기까지 오게 되셨어요?","8명 회사, 인턴, 역할 다섯 번","I joined as a marketing intern in 2017, and I stayed.","2017년에 마케팅 인턴으로 들어왔고, 계속 있었어요.","I joined as a marketing intern in 2017, when there were eight people. I became full-time after six months, and I've been there ever since.","8명이던 2017년에 마케팅 인턴으로 들어왔어요. 6개월 만에 정규직이 됐고, 지금까지 있습니다."],
+ ["You changed the way your team works last year. What was different?","작년에 팀이 일하는 방식을 바꾸셨죠. 무엇이 달라졌나요?","기다리는 대신 먼저 찾아가기","We used to wait for inquiries. Now we go to clients first.","예전엔 문의를 기다렸어요. 지금은 먼저 찾아갑니다.","We used to wait for inquiries. We still take good care of the companies that come to us, but now we also go to them first.","예전엔 문의를 기다렸어요. 찾아오는 고객도 놓치지 않지만, 이제는 저희가 먼저 찾아가기도 합니다."],
+ ["You're also bringing AI into the company. What do people ask you most?","회사에 AI를 들이는 일도 하시죠. 가장 많이 받는 질문이 뭔가요?","제 일이 없어지나요, 일의 단위","They ask, \"Is my job going away?\"","\"제 일이 없어지나요?\"라고 물어요.","\"So, is my job going away?\" We tell them the job doesn't disappear, but the unit of work changes. It's the most honest question I get.","\"그래서 제 일이 없어지나요?\"요. 저희는 일이 없어지는 게 아니라 일의 단위가 바뀐다고 답해요. 가장 솔직한 질문이죠."],
+ ["What's something you've changed your mind about?","생각이 바뀐 게 있다면요?","묻지 않는 게 배려라는 믿음","I used to think that not asking was being considerate.","전에는 묻지 않는 게 배려라고 생각했어요.","I used to believe that not asking was being considerate. One calm sentence from my first mentor changed that.","전에는 묻지 않는 게 배려라고 믿었어요. 첫 사수의 담담한 한마디가 그걸 바꿨습니다."],
+ ["Before we go, where can people find you?","마치기 전에, 어디서 만나 뵐 수 있을까요?","링크드인, 막혔던 이야기","I'm on LinkedIn. Feel free to say hi.","링크드인에 있어요. 편하게 인사해 주세요.","On LinkedIn. I write mostly about where I got stuck, not what went well, and I'd like to learn from you too.","링크드인이요. 잘된 것보다 막혔던 것 위주로 쓰고 있고, 저도 많이 배우고 싶어요."]]}
 );
 /* ============ 글쓰기: 이메일, Slack, LinkedIn ============
    say = 말로 할 때. topic이 같은 글은 한 소식을 채널마다 바꾼 것
    ps: 문단[[영어, 한국어], ...] / todo: 직접 쓸 때 담을 내용 / fix: [흔한 표현, 바꾼 표현, 이유]
-   사람 이름, 날짜, 숫자는 예시다 */
+   src: 출처. 사람 이름, 날짜, 숫자는 예시다. 고객사와 동료 이름은 넣지 않는다 */
 const WCH={mail:['이메일','Email'],slack:['Slack','Slack'],li:['LinkedIn','LinkedIn'],say:['말로 할 때','Out loud']};
 const WTOP={good:['좋은 결과를 알릴 때','파일럿이 잘 끝났다'],late:['일정이 밀렸을 때','리포트가 사흘 늦어진다'],story:['내 이야기를 꺼낼 때','첫 사수의 한마디']};
 const WR=[
-/* ---- 이메일 ---- */
-{id:'e1',ch:'mail',t:'답이 없을 때 다시 연락하기',sit:'견적이나 제안을 보내고 일주일 넘게 조용할 때',sub:'Checking in on the proposal',todo:['지난번에 보낸 것이 무엇인지','재촉하지 않는다는 말','상대가 고르기 쉬운 선택지 두 개'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["I hope your week is going well.","이번 주도 잘 보내고 계시길 바랍니다."],["I wanted to check in on the proposal I sent last Tuesday.","지난 화요일에 보내 드린 제안서와 관련해 연락드렸습니다."]],
- [["There's no rush on our side.","저희는 급하지 않습니다."],["If it's still under review, just let me know when would be a good time to follow up.","아직 검토 중이시라면 언제쯤 다시 연락드리면 좋을지만 알려 주세요."],["If priorities have changed, that's completely fine too, and a quick note would help me plan.","우선순위가 바뀌었더라도 괜찮습니다. 짧게 알려 주시면 저도 계획을 세우는 데 도움이 됩니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Please reply as soon as possible.","Just let me know when would be a good time to follow up.","답을 재촉하는 대신 다음 연락 시점을 묻습니다."],["I am writing this email to ask about...","I wanted to check in on...","첫 문장이 짧아지고 부드러워집니다."]]},
-{id:'e2',ch:'mail',t:'미팅 뒤 정리 메일',sit:'미팅 당일, 합의한 내용과 다음 할 일을 남길 때',sub:'Recap and next steps',todo:['감사 한 줄과 기억에 남은 말','합의한 내용','누가 무엇을 언제까지','틀린 점은 고쳐 달라는 말'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["Thank you for your time today.","오늘 시간 내 주셔서 감사합니다."],["What you said about people going quiet in global meetings really stayed with me.","글로벌 회의에서 직원들이 조용해진다는 말씀이 특히 기억에 남습니다."]],
- [["Here's a quick recap of what we agreed on.","합의한 내용을 짧게 정리했습니다."],["We'll start with one team of twenty and review the results after three months.","20명 한 팀으로 시작하고 석 달 뒤 결과를 함께 봅니다."],["I'll send two options by Thursday, and you'll share them with your finance team.","제가 목요일까지 두 가지 안을 보내 드리면, 알렉스 님께서 재무팀에 공유해 주시기로 했습니다."]],
- [["If I missed anything, please correct me.","빠뜨린 내용이 있으면 고쳐 주세요."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Thank you for your precious time.","Thank you for your time today.","precious time은 영어로는 과하게 들립니다."],["We discussed about the schedule.","We discussed the schedule.","discuss 뒤에는 about을 쓰지 않습니다."]]},
-{id:'e3',ch:'mail',t:'필요한 정보 요청하기',sit:'새 학습자 명단처럼 상대가 보내 줘야 일이 진행될 때',sub:'Quick question on the new learners',todo:['받은 것에 대한 감사','필요한 것 하나','왜 필요한지','언제까지, 받으면 무엇을 할지'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["Thank you for sending the updated list.","최신 명단을 보내 주셔서 감사합니다."],["To set up the accounts, I just need one more thing: which group each person belongs to.","계정을 만들려면 하나만 더 필요합니다. 각자 어느 그룹에 속하는지요."]],
- [["The number of lessons depends on the group, so I want to get it right the first time.","그룹에 따라 수업 횟수가 달라서 처음부터 정확히 하려고 합니다."],["If you can send it by Wednesday, everyone will be ready to start on Friday.","수요일까지 보내 주시면 모두 금요일에 시작할 수 있습니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Please send me the information immediately.","If you can send it by Wednesday, everyone will be ready on Friday.","명령 대신 날짜와 그 날짜의 이유를 줍니다."],["I need some informations.","I need one more thing.","information은 셀 수 없는 명사라 s를 붙이지 않습니다."]]},
-{id:'e4',ch:'mail',t:'일정 변경 사과하기',sit:'수업이나 미팅을 갑자기 바꿔야 할 때',sub:'A change to Thursday\'s session',todo:['바뀐 사실부터','짧은 사과','이유는 한 줄','대안 두 개와 상대가 할 일'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["I'm sorry, but we need to move Thursday's session.","죄송합니다만 목요일 수업을 옮겨야 합니다."],["The instructor has a health issue, and I didn't want to send a last-minute replacement.","강사에게 건강 문제가 생겼는데, 급하게 다른 사람을 보내고 싶지 않았습니다."]],
- [["We can offer the same time next Tuesday or Thursday.","다음 주 화요일이나 목요일 같은 시간에 가능합니다."],["Whichever works better for your team, I'll update the invitation and let the learners know.","팀에 더 편한 날을 알려 주시면 제가 초대장을 고치고 학습자분들께 안내하겠습니다."]],
- [["I know this affects people's schedules, and I appreciate your understanding.","여러분의 일정에 영향을 드리는 일이라 이해해 주셔서 감사합니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["I am so so sorry for the inconvenience.","I'm sorry, but we need to move Thursday's session.","사과를 키우기보다 무엇이 바뀌는지를 먼저 씁니다."],["Please understand.","I appreciate your understanding.","Please understand는 명령처럼 읽힙니다."]]},
-{id:'e5',ch:'mail',t:'내부 검토를 기다려 주기',sit:'고객사 보안팀, 법무팀 검토가 길어질 때',sub:'No rush on the internal review',todo:['괜찮다는 말 먼저','우리 쪽에서 잡아 둔 것','검토에 도움이 될 것','준비되면 할 일'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["That sounds completely fine.","전혀 문제없습니다."],["Please take all the time you need for the internal review.","내부 검토에 필요한 만큼 시간을 쓰세요."]],
- [["We'll keep the accounts on hold until then, so nothing will start without your go-ahead.","그때까지 계정은 보류해 두겠습니다. 승인 없이 시작되는 일은 없습니다."],["If your security team has questions, I'm happy to answer them in writing or join a short call.","보안팀에서 궁금한 점이 있으면 서면으로 답하거나 짧은 통화에 참여하겠습니다."]],
- [["Whenever you're ready, just reply to this email and we can be up and running within two days.","준비되시면 이 메일에 회신만 주세요. 이틀 안에 시작할 수 있습니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["When will the review be finished?","Please take all the time you need.","기다릴 수 있다는 말이 오히려 답을 빨리 받게 합니다."],["Please feel free to contact me anytime if you have any inquiries.","I'm happy to answer them in writing or join a short call.","정해진 문구 대신 실제로 해 줄 일을 씁니다."]]},
-{id:'e6',ch:'mail',t:'소개받은 담당자에게 첫 메일',sit:'소개로 연결된 새 담당자에게 처음 인사할 때',sub:'Introduction from Sam',todo:['누구 소개인지 첫 줄에','상대가 신경 쓸 만한 것 하나','나는 누구인지 한 문장','부담 없는 부탁 하나'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["Sam suggested I reach out to you.","샘 님이 알렉스 님께 연락해 보라고 권해 주셨습니다."],["I heard your team now runs meetings in English with three other offices.","팀에서 다른 세 개 사무소와 영어로 회의를 하신다고 들었습니다."]],
- [["I lead the corporate learning team at Ringle, and we help people speak up in exactly that kind of meeting.","저는 링글에서 기업교육팀을 맡고 있고, 바로 그런 회의에서 말할 수 있도록 돕고 있습니다."],["I don't know yet if we're a good fit, so I'd rather start by listening.","아직 저희가 잘 맞을지 모르기 때문에 먼저 들어 보고 싶습니다."]],
- [["Would you be open to a twenty-minute call next week?","다음 주에 20분 정도 통화가 괜찮으실까요?"]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Our company is the No.1 leading platform.","I don't know yet if we're a good fit.","첫 메일의 자랑은 넘겨 읽습니다. 솔직한 한 줄이 답을 부릅니다."],["I want to have a meeting with you.","Would you be open to a twenty-minute call?","Would you be open to가 훨씬 정중합니다."]]},
-{id:'e7',ch:'mail',t:'제안서 보내기',sit:'미팅 뒤 두 가지 안을 담은 제안서를 보낼 때',sub:'Two options for your team',todo:['첨부가 무엇인지','두 가지 안의 차이 한 줄씩','내 추천과 이유','다음 단계'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["As promised, I've attached our proposal with two options.","약속드린 대로 두 가지 안을 담은 제안서를 첨부합니다."]],
- [["Option A gives more lessons to a smaller group.","A안은 더 적은 인원에게 더 많은 수업을 드립니다."],["Option B covers the whole team at a lighter pace.","B안은 팀 전체가 조금 가벼운 속도로 진행합니다."],["Based on what you told me about the March deadline, I'd start with Option A.","3월 일정에 대해 말씀해 주신 점을 생각하면 저는 A안으로 시작하는 걸 권합니다."]],
- [["The first page is written so that you can forward it as is.","첫 장은 그대로 전달하실 수 있게 작성했습니다."],["Shall we go over it together on Friday?","금요일에 함께 살펴볼까요?"]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Please find the attached file.","I've attached our proposal with two options.","무엇을 첨부했는지 말하면 열어 볼 이유가 생깁니다."],["Please choose one.","Based on what you told me, I'd start with Option A.","고르라고 하지 말고 추천과 이유를 주세요."]]},
-{id:'e8',ch:'mail',t:'청구서 안내',sit:'청구서를 보내거나 지급 일정을 확인할 때',sub:'Invoice for the December program',todo:['무엇에 대한 청구서인지','상대가 확인할 것','지급일을 부드럽게 묻기'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["I've attached the invoice for the December program.","12월 과정 청구서를 첨부합니다."],["The amount matches the final headcount we confirmed last week.","금액은 지난주에 확정한 최종 인원과 일치합니다."]],
- [["Could you let me know if you need anything else to process it, such as a purchase order number?","구매 주문 번호처럼 처리에 더 필요한 것이 있으면 알려 주시겠어요?"],["It would also help to know your expected payment date.","예상 지급일도 알려 주시면 도움이 되겠습니다."]],
- [["Thank you as always for your support.","늘 도와주셔서 감사합니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["When will you pay?","It would also help to know your expected payment date.","돈 이야기는 '알면 도움이 된다'로 돌려 말합니다."],["Please check the invoice and confirm.","Could you let me know if you need anything else to process it?","상대 쪽 절차를 돕는 질문으로 바꿉니다."]]},
-/* ---- Slack ---- */
-{id:'s1',ch:'slack',t:'결정 요청하기',sit:'대표나 팀장에게 빠른 결정을 받아야 할 때',todo:['첫 줄에 필요한 결정과 기한','두 가지 안을 한 줄씩','내 추천','답이 없으면 어떻게 할지'],ps:[
- [["Decision needed by Thursday: which plan do we offer for the January pilot?","목요일까지 결정이 필요합니다. 1월 파일럿에 어떤 안을 제안할까요?"]],
- [["Option A: twenty people for three months.","A안: 20명, 석 달."],["Option B: forty people for six weeks.","B안: 40명, 6주."]],
- [["I'd go with A, because three months is long enough to see a real change.","저는 A안을 추천합니다. 석 달이면 실제 변화를 볼 수 있으니까요."],["If I don't hear back by then, I'll move forward with A.","그때까지 의견이 없으시면 A안으로 진행하겠습니다."]]],
- fix:[["What should we do?","I'd go with A, because...","질문만 던지지 말고 내 안을 붙입니다."],["Please confirm ASAP.","Decision needed by Thursday.","ASAP보다 요일이 빨리 답을 받습니다."]]},
-{id:'s2',ch:'slack',t:'다른 팀에 작업 요청하기',sit:'개발팀, 디자인팀에 기한 있는 일을 부탁할 때',todo:['부탁 하나를 첫 줄에','왜 지금인지','기한과 가능 여부 묻기','꼭 필요한 것과 있으면 좋은 것'],ps:[
- [["Hi team, could you add one line to the client dashboard?","안녕하세요, 고객사 대시보드에 한 줄을 추가해 주실 수 있을까요?"]],
- [["The client counts two kinds of lessons together, but our screen shows them separately.","고객사는 두 가지 수업을 합쳐서 세는데, 저희 화면은 따로 보여 줍니다."],["The must-have is the combined total.","꼭 필요한 건 합계입니다."],["Changing the colors would be nice to have, but it can wait.","색을 바꾸는 건 있으면 좋지만 나중에 해도 됩니다."]],
- [["I told the client I'd get back to them on Friday.","고객사에는 금요일에 답을 드리기로 했습니다."],["Is that realistic on your side? If not, what date would work?","일정이 가능할까요? 어렵다면 언제가 좋을까요?"]]],
- fix:[["Can you do this quickly?","Is that realistic on your side? If not, what date would work?","상대가 거절 대신 날짜를 답할 수 있게 묻습니다."],["We need many things.","The must-have is... would be nice to have.","우선순위를 나눠 주면 일이 바로 시작됩니다."]]},
-{id:'s3',ch:'slack',t:'막혔을 때 도움 청하기',sit:'혼자 붙잡고 있지 말고 공개 채널에서 물을 때',todo:['하려던 것','시도한 것','막힌 지점 하나','필요한 도움의 크기'],ps:[
- [["Quick question for anyone who has done this before.","전에 해 보신 분께 짧은 질문이 있습니다."]],
- [["I'm trying to export the attendance report, but the last two weeks are missing.","출석 리포트를 내려받으려는데 최근 2주가 빠져 있습니다."],["I've already refreshed the page and checked the date filter.","페이지를 새로 고치고 날짜 조건도 확인했습니다."]],
- [["Am I missing something obvious?","제가 놓친 게 있을까요?"],["Even a pointer to the right person would help.","맞는 분만 알려 주셔도 큰 도움이 됩니다."]]],
- fix:[["It doesn't work. Please help.","I've already refreshed the page and checked the date filter.","해 본 것을 적으면 답이 한 번에 옵니다."],["Sorry to bother you, but...","Quick question for anyone who has done this before.","사과로 시작하지 않아도 됩니다."]]},
-{id:'s4',ch:'slack',t:'칭찬과 감사 전하기',sit:'동료가 도와준 일을 모두가 보는 곳에서 알릴 때',todo:['누구에게','구체적으로 무엇을','그래서 무엇이 좋아졌는지'],ps:[
- [["Big thanks to Sam and the product team.","샘과 제품팀에 정말 감사합니다."]],
- [["They turned our request around in a single day.","저희 요청을 하루 만에 처리해 주셨어요."],["Because of that, we could show the client a working screen instead of a promise.","덕분에 고객사에 약속이 아니라 실제로 돌아가는 화면을 보여 드릴 수 있었습니다."]],
- [["I owe you a coffee.","커피 한 잔 살게요."]]],
- fix:[["Good job!","They turned our request around in a single day.","무엇이 좋았는지 적으면 칭찬이 오래 남습니다."]]},
-{id:'s5',ch:'slack',t:'긴 스레드 정리하기',sit:'논의가 길어져 결론이 안 보일 때',todo:['정해진 것','아직 열려 있는 것','누가 언제까지'],ps:[
- [["This thread is getting long, so let me sum up where we are.","스레드가 길어져서 현재 상황을 정리하겠습니다."]],
- [["What's settled: we launch on the seventh.","정해진 것: 7일에 시작합니다."],["What's still open: how we score short answers.","아직 열린 것: 짧은 답변을 어떻게 채점할지."]],
- [["Sam, could you share your view by tomorrow morning?","샘, 내일 오전까지 의견을 주실 수 있을까요?"],["I'll tell the client once we've agreed on that.","그게 정해지면 제가 고객사에 안내하겠습니다."]]],
- fix:[["Please read the thread above.","Let me sum up where we are.","읽으라고 하지 말고 세 줄로 줄여 줍니다."]]},
-{id:'s6',ch:'slack',t:'자리를 비울 때 넘기기',sit:'휴가나 외근 전에 할 일을 넘길 때',todo:['언제부터 언제까지','누가 대신하는지','급할 때 연락 방법'],ps:[
- [["I'll be out from Thursday and back on Monday.","목요일부터 자리를 비우고 월요일에 돌아옵니다."]],
- [["Sam is covering for me, and I've handed over everything that's due this week.","샘이 대신 맡아 주고, 이번 주가 기한인 일은 모두 넘겼습니다."],["The only thing to watch is the contract, which should come back on Friday.","챙겨 볼 것은 금요일에 돌아올 계약서 하나입니다."]],
- [["If it's urgent, call me. Otherwise, I'll catch up on Monday.","급하면 전화 주세요. 아니면 월요일에 확인하겠습니다."]]],
- fix:[["I will take a rest from Thursday.","I'll be out from Thursday.","쉬는 이유까지 말할 필요 없이 out이면 됩니다."]]},
-/* ---- LinkedIn ---- */
-{id:'l1',ch:'li',t:'About, 영어판',sit:'프로필 소개 글',todo:['지금 하는 일 한 줄','인턴에서 지금까지, 공통점','600번 수업이 주는 힘','연결되고 싶은 사람'],ps:[
- [["I lead the corporate learning team at Ringle.","링글에서 기업교육팀을 맡고 있습니다."]],
- [["I joined as a marketing intern in 2017, and I've been at the same company ever since.","2017년에 마케팅 인턴으로 들어와 지금까지 같은 회사에 있습니다."],["Along the way, my role has changed five times, and I've worked in three markets, one after another.","그동안 다섯 번 역할이 바뀌었고, 세 개의 시장을 차례로 맡았습니다."],["Adult learners, teenagers and their parents, and now companies.","성인 학습자, 청소년과 학부모, 그리고 지금은 기업입니다."]],
- [["All three turned out to be similar work.","세 번 다 비슷한 일이었습니다."],["Build a new team, bring in the right people, and draw up how we work from scratch.","팀을 새로 만들고, 사람을 뽑고, 일하는 방식을 처음부터 그리는 일."]],
- [["I believe whoever sells something should use it first, so I've taken more than 600 one-on-one lessons on Ringle.","파는 사람이 먼저 써 봐야 한다고 생각해서 링글 1:1 수업을 600회 넘게 들었습니다."],["It helps me most when I talk with clients, because I can tell them where people get stuck, not just what works.","고객과 이야기할 때 가장 도움이 됩니다. 무엇이 좋은지만이 아니라 어디서 막히는지를 말할 수 있으니까요."]],
- [["Corporate learning, building teams, and how two companies work together for the long run.","기업 교육, 팀 운영, 회사와 회사가 오래 일하는 방식."],["If you enjoy talking about any of these, I'd love to connect.","이런 이야기를 좋아하신다면 연결되고 싶습니다."]]],
- fix:[["I am a passionate and dynamic leader.","I've taken more than 600 one-on-one lessons on Ringle.","형용사 대신 셀 수 있는 사실 하나를 씁니다."],["10+ years of experience","My role has changed five times.","연차보다 바뀐 횟수가 이야기를 만듭니다."]]},
-{id:'l3',ch:'li',t:'글 · 한 회사에서 9년',sit:'한 회사 경력이 고민인 사람에게 닿는 글',todo:['망설임을 대사로 열기','세어 본 숫자','독자의 말로 바꾸기','질문으로 닫기'],ps:[
- [["\"I've only worked at one company. What could I possibly share?\"","\"한 회사만 다녔는데, 내가 나눌 만한 게 있을까.\""],["That thought kept me quiet on LinkedIn for years.","그 생각 때문에 몇 년 동안 링크드인에서 조용히 있었습니다."]],
- [["Then I counted.","그러다 세어 봤습니다."],["Five role changes. Three markets. One email address.","역할 변화 다섯 번, 시장 세 개, 이메일 주소 하나."]],
- [["I hadn't changed jobs, but I'd been dropped into a new one again and again.","이직은 안 했지만, 몇 번이고 새 일에 던져졌더라고요."],["Different customers, different teammates, and the same blank page on day one.","다른 고객, 다른 동료, 그리고 첫날의 똑같은 빈 종이."]],
- [["Maybe we count careers the wrong way.","어쩌면 우리는 커리어를 잘못 세고 있는지도 모릅니다."],["If you counted fresh starts instead of companies, what would your number be?","회사 수 대신 새로 시작한 횟수를 세면, 여러분은 몇 번인가요?"]]],
- fix:[["I'm thrilled to announce...","\"I've only worked at one company.\"","발표문 대신 머릿속 말 한마디로 시작합니다."]]},
-{id:'l4',ch:'li',t:'글 · 수업을 600번 들은 이유',sit:'고객이 될 수도 있는 독자에게 일하는 방식을 보여 줄 때',todo:['숫자로 열기','사람들의 반응','고객이 정말 묻는 것','내가 지금 하는 일로 닫기'],ps:[
- [["I've taken more than 600 English lessons from the company I work for.","저는 제가 다니는 회사의 영어 수업을 600번 넘게 들었습니다."],["Yes, I still get stuck.","네, 아직도 막힙니다."]],
- [["Clients rarely ask me what's good about our product.","고객은 저에게 제품의 좋은 점을 거의 묻지 않습니다."],["They ask, \"Where do people give up?\"","이렇게 묻죠. \"사람들이 어디서 포기하나요?\""]],
- [["You can't find that answer in a brochure.","그 답은 소개 자료에 없습니다."],["You find it on a tired Wednesday night, when you almost cancel and then don't.","피곤한 수요일 밤, 취소할까 하다가 안 했을 때 알게 됩니다."]],
- [["So before I explain anything, I try to be the learner first.","그래서 무엇을 설명하기 전에 먼저 학습자가 되어 봅니다."],["What have you learned from being your own customer?","여러분은 스스로 고객이 되어 보고 무엇을 배우셨나요?"]]],
- fix:[["Our product is the best solution for...","Yes, I still get stuck.","제품 자랑보다 솔직한 한 줄이 더 많이 읽힙니다."]]},
-{id:'l5',ch:'li',t:'연결 신청 메모',sit:'행사에서 만났거나 글을 읽고 연결을 신청할 때',todo:['어디서 만났는지','기억나는 말 하나','부탁 없이 끝내기'],ps:[
- [["Hi Alex, I really enjoyed your session on learning culture today.","알렉스 님, 오늘 학습 문화 세션 정말 잘 들었습니다."],["Your point about managers going first stuck with me.","관리자가 먼저 해야 한다는 말씀이 기억에 남습니다."],["I work on corporate learning in Seoul, and I'd love to stay in touch.","저는 서울에서 기업 교육 일을 하고 있고, 계속 연락하며 지내고 싶습니다."]]],
- fix:[["I'd like to add you to my professional network.","Your point about managers going first stuck with me.","기본 문구 대신 그 사람만 아는 한 줄을 넣습니다."]]},
-{id:'l6',ch:'li',t:'댓글 세 가지',sit:'다른 사람 글에 의미 있는 댓글을 남길 때',todo:['공감에 내 경험 한 줄 붙이기','질문 하나 하기','부드럽게 다른 생각 더하기'],ps:[
- [["This matches what I see too. The first month decides almost everything.","저도 똑같이 느낍니다. 첫 달이 거의 모든 걸 결정하죠."]],
- [["Thank you for sharing this. How did you get the managers on board?","나눠 주셔서 감사합니다. 관리자들은 어떻게 설득하셨나요?"]],
- [["I'd add one thing. It also depends on who asks the first question in the room.","하나 보태고 싶습니다. 그 자리에서 누가 첫 질문을 하느냐도 중요하더라고요."]]],
- fix:[["Great post! Thanks for sharing!","This matches what I see too.","짧은 칭찬에 내가 본 것 하나를 붙이면 대화가 됩니다."]]},
-{id:'l7',ch:'li',t:'DM에 답하기, 커피챗 잡기',sit:'글을 보고 연락 온 사람에게 답할 때',todo:['연락에 대한 감사','상대 메시지에서 하나 짚기','짧은 통화 제안과 선택권'],ps:[
- [["Hi Alex, thank you for reaching out.","알렉스 님, 연락 주셔서 감사합니다."],["I'm glad the post made you think of your own first week.","제 글을 보고 본인의 첫 주를 떠올리셨다니 기쁩니다."]],
- [["I'd be happy to share what worked for us, and what didn't.","저희에게 잘된 것과 잘 안된 것을 기꺼이 나누겠습니다."],["Would a short call next week suit you, or would you rather keep it to messages?","다음 주에 짧게 통화하실까요, 아니면 메시지가 더 편하실까요?"]]],
- fix:[["Let's have a meeting.","Would a short call suit you, or would you rather keep it to messages?","편한 방법을 고르게 해 주면 부담이 줄어듭니다."]]},
-/* ---- 같은 이야기 네 가지 ---- */
-{id:'g1',ch:'say',topic:'good',t:'파일럿 결과, 말로 보고',sit:'회의에서 30초 안에 좋은 결과를 알릴 때',todo:['결과 한 문장','숫자 하나와 비교 기준','왜 잘됐는지','다음 제안'],ps:[
- [["Good news on the pilot. It worked, and I think I know why.","파일럿 좋은 소식입니다. 잘됐고, 이유도 알 것 같습니다."],["Eighteen out of twenty people finished, and the client wants to talk about the next step.","20명 중 18명이 마쳤고, 고객사가 다음 단계를 이야기하고 싶어 합니다."],["What made the difference was a weekly nudge from their team lead.","차이를 만든 건 팀 리드의 주간 독려였습니다."],["So I'd like to build that into every program from now on.","그래서 앞으로 모든 과정에 이걸 넣고 싶습니다."]]],
- fix:[["We did our best and the result was good.","Eighteen out of twenty people finished.","노력보다 숫자 하나가 먼저입니다."]]},
-{id:'g2',ch:'slack',topic:'good',t:'파일럿 결과, 팀에 공유',sit:'채널에 결과와 다음 할 일을 남길 때',todo:['첫 줄에 결과','배운 것 하나','고마운 사람','다음 할 일과 날짜'],ps:[
- [["The pilot is done: 18 out of 20 finished.","파일럿 종료, 20명 중 18명 수료했습니다."]],
- [["What worked: a weekly nudge from the team lead.","잘된 점: 팀 리드의 주간 독려."],["What didn't: two people joined late and never caught up.","아쉬운 점: 두 명이 늦게 합류해 끝내 따라잡지 못했습니다."]],
- [["Next step: I'm meeting the client on Tuesday to talk about expanding.","다음 단계: 화요일에 고객사와 확대를 논의합니다."],["Thanks to Sam for chasing every single login issue.","로그인 문제를 하나하나 챙겨 준 샘에게 감사합니다."]]],
- fix:[["FYI.","Next step: I'm meeting the client on Tuesday.","공유의 끝에는 다음 행동을 적습니다."]]},
-{id:'g3',ch:'mail',topic:'good',t:'파일럿 결과, 고객사에 메일',sit:'담당자가 그대로 윗선에 전달할 수 있게 쓸 때',sub:'Pilot results: 18 of 20 finished',todo:['결과를 상대의 성과로','숫자와 이유','담당자가 쓸 수 있는 자료','다음 만남'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["I'm happy to share that eighteen of your twenty learners finished the pilot.","학습자 20명 중 18명이 파일럿을 마쳤다는 소식을 전하게 되어 기쁩니다."],["Your weekly reminders made a real difference.","알렉스 님의 주간 안내가 큰 역할을 했습니다."]],
- [["I've put the results on one page, in case you'd like to share them with your leadership.","경영진에 공유하실 수 있도록 결과를 한 장으로 정리했습니다."],["I also added two things we should improve before the next round.","다음 차수 전에 고쳐야 할 점 두 가지도 넣었습니다."]],
- [["Could we find thirty minutes next week to talk about what comes next?","다음 주에 30분 정도 다음 단계를 이야기할 수 있을까요?"]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["We achieved a great result.","Your weekly reminders made a real difference.","주어를 우리에서 상대로 바꿉니다."]]},
-{id:'g4',ch:'li',topic:'good',t:'파일럿에서 배운 것, LinkedIn 글',sit:'고객사가 드러나지 않게 배운 점만 나눌 때',todo:['독자가 궁금할 질문','발견 하나','내가 틀렸던 것','질문으로 닫기'],ps:[
- [["What keeps people in a training program?","무엇이 사람들을 교육에 남게 할까요?"],["I used to think it was the content.","저는 콘텐츠라고 생각했습니다."]],
- [["Then I watched a small group finish almost together.","그러다 작은 그룹이 거의 다 함께 마치는 걸 봤습니다."],["Same lessons, same schedule as everyone else.","다른 그룹과 수업도 일정도 같았습니다."]],
- [["The difference was one short message a week from their team lead.","차이는 팀 리드가 일주일에 한 번 보낸 짧은 메시지였습니다."],["\"How did it go?\"","\"어땠어요?\""]],
- [["Four words did more than any feature we'd built.","그 짧은 한마디가 저희가 만든 어떤 기능보다 많은 일을 했습니다."],["Who's asking your team that question?","여러분의 팀에는 누가 그 질문을 하고 있나요?"]]],
- fix:[["We successfully completed a project with a client.","What keeps people in a training program?","우리 성과가 아니라 독자의 질문으로 엽니다. 고객사는 드러내지 않습니다."]]},
-{id:'d1',ch:'say',topic:'late',t:'지연, 전화로 먼저 알리기',sit:'메일을 보내기 전에 짧게 전화할 때',todo:['늦는다는 사실 먼저','새 날짜','이유 한 줄','지금 줄 수 있는 것'],ps:[
- [["Hi Alex, I'm calling because I want you to hear this from me.","알렉스 님, 직접 말씀드리고 싶어 전화드렸습니다."],["The report will be three days late. You'll have it on Friday instead of Tuesday.","리포트가 사흘 늦어집니다. 화요일이 아니라 금요일에 받으실 거예요."],["We found an error in the data, and I'd rather be late than wrong.","데이터에서 오류를 발견했는데, 틀리는 것보다 늦는 게 낫다고 판단했습니다."],["I can send you the parts we've already checked today, if that helps.","도움이 된다면 확인을 마친 부분은 오늘 보내 드릴 수 있습니다."]]],
- fix:[["There is a little bit of a problem.","The report will be three days late.","돌려 말하면 더 크게 들립니다. 날짜부터 말하세요."]]},
-{id:'d2',ch:'slack',topic:'late',t:'지연, 팀에 알리기',sit:'내부에 상황과 할 일을 나눌 때',todo:['첫 줄에 무엇이 며칠','원인','누가 무엇을','다음 업데이트 시각'],ps:[
- [["Heads-up: the client report is moving from Tuesday to Friday.","미리 알립니다. 고객사 리포트가 화요일에서 금요일로 옮겨집니다."]],
- [["We found duplicate records in the attendance data.","출석 데이터에서 중복 기록을 발견했습니다."],["I've already called the client, and they're okay with Friday.","고객사에는 이미 전화했고, 금요일도 괜찮다고 합니다."]],
- [["Sam is cleaning up the data, and I'm rewriting the summary.","샘이 데이터를 정리하고, 제가 요약을 다시 쓰고 있습니다."],["Next update tomorrow at noon.","다음 업데이트는 내일 정오입니다."]]],
- fix:[["Sorry, we have a big issue!!!","Heads-up: the client report is moving from Tuesday to Friday.","놀라게 하지 말고 바뀐 내용을 바로 씁니다."]]},
-{id:'d3',ch:'mail',topic:'late',t:'지연, 고객사에 메일',sit:'통화한 내용을 글로 남길 때',sub:'Report moving to Friday',todo:['통화 내용 확인','새 날짜와 이유','다시 안 생기게 할 방법','첨부한 것'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["Thank you for taking my call earlier.","아까 전화 받아 주셔서 감사합니다."],["As I mentioned, the report will reach you on Friday, three days later than planned.","말씀드린 대로 리포트는 예정보다 사흘 늦은 금요일에 보내 드리겠습니다."]],
- [["We found duplicate records during our final check, and I want the numbers to be right before you present them.","마지막 점검에서 중복 기록이 나왔는데, 발표하시기 전에 숫자를 바로잡고 싶습니다."],["From next month, we'll run that check a week earlier.","다음 달부터는 그 점검을 일주일 먼저 하겠습니다."]],
- [["I've attached the sections that are already final.","확정된 부분은 첨부해 두었습니다."]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["Due to some internal circumstances...","We found duplicate records during our final check.","'내부 사정'은 불안하게 합니다. 짧고 구체적으로 씁니다."]]},
-{id:'d4',ch:'li',topic:'late',t:'늦은 보고에서 배운 것, LinkedIn 글',sit:'실수를 독자에게 쓸모 있는 이야기로 바꿀 때',todo:['듣고 싶지 않은 질문으로 열기','왜 불편한지','지금 지키는 원칙','솔직한 마무리'],ps:[
- [["\"How's that going?\"","\"그거 어떻게 되고 있어요?\""],["It's a harmless question. I still don't like hearing it.","별 뜻 없는 질문이죠. 그래도 저는 듣고 싶지 않습니다."]],
- [["If someone has to ask, I've already waited too long to tell them.","누군가 물어야 했다면, 이미 제가 너무 늦게 말한 거니까요."]],
- [["So I try to follow three rules when I report.","그래서 보고할 때 세 가지를 지키려고 합니다."],["Lead with the conclusion. Bring a suggestion, not just a problem. Speak before anyone asks.","결론부터 말하기. 문제만 말고 제안을 가져가기. 누가 묻기 전에 말하기."]],
- [["The third one is the shortest, and it's the one I still miss.","세 번째가 가장 짧은데, 아직도 놓치는 건 그겁니다."],["Which one is hardest for you?","여러분은 어떤 게 가장 어려우신가요?"]]],
- fix:[["Here are 3 tips for better reporting.","\"How's that going?\"","조언 목록 대신 누구나 들어 본 한마디로 엽니다."]]},
-{id:'y1',ch:'say',topic:'story',t:'첫 사수 이야기, 말로 30초',sit:'회의나 식사 자리에서 짧게 꺼낼 때',todo:['언제','무엇이 막혔는지','대사 한 줄','그래서 지금'],ps:[
- [["My first week as an intern, I got stuck on one blog post and told nobody.","인턴 첫 주에 블로그 글 하나에 막혔는데 아무에게도 말하지 않았어요."],["When my mentor asked why, I said, \"You looked busy.\"","사수가 이유를 묻길래 \"바빠 보이셔서요\"라고 했죠."],["And I heard, \"That's what they pay me more for.\"","그랬더니 이러는 거예요. \"제가 돈을 더 받는 게 그것 때문이에요.\""],["I've been asking early ever since.","그 뒤로는 일찍 물어봅니다."]]],
- fix:[["I learned a very important lesson.","That's what they pay me more for.","교훈을 설명하지 말고 대사를 들려주세요."]]},
-{id:'y2',ch:'slack',topic:'story',t:'첫 사수 이야기, 새 팀원에게',sit:'첫날 채널이나 DM으로 환영할 때',todo:['환영','이야기 두 줄','어디서 어떻게 물을지'],ps:[
- [["Welcome aboard! One thing before you dive in.","합류를 환영합니다! 시작하기 전에 하나만요."]],
- [["In my first week here, I stayed stuck for days because everyone looked busy.","저는 여기 온 첫 주에 모두 바빠 보여서 며칠을 막힌 채로 있었어요."],["Please don't do that.","그러지 마세요."]],
- [["Ask in this channel, even if it feels small.","작은 것 같아도 이 채널에서 물어보세요."],["If I look busy, ask me anyway.","제가 바빠 보여도 그냥 물어보세요."]]],
- fix:[["If you have any questions, please feel free to ask.","If I look busy, ask me anyway.","누구나 하는 말 대신 진짜 물어봐도 된다는 신호를 줍니다."]]},
-{id:'y3',ch:'mail',topic:'story',t:'첫 사수 이야기, 발표 제안에 답하기',sit:'행사 주최 측에 발표 주제를 제안할 때',sub:'A talk idea for your event',todo:['초대 감사','주제 한 줄','청중이 가져갈 것','길이와 필요한 것'],ps:[
- [["Hi Alex,","알렉스 님, 안녕하세요."]],
- [["Thank you for inviting me to speak.","발표에 초대해 주셔서 감사합니다."],["I'd like to talk about the most expensive sentence at work: \"You looked busy.\"","직장에서 가장 비싼 한마디인 \"바빠 보이셔서요\"에 대해 이야기하고 싶습니다."]],
- [["It starts with my first week as an intern and ends with how our team asks questions today.","인턴 첫 주에서 시작해 지금 저희 팀이 질문하는 방식으로 끝납니다."],["People will leave with one habit they can try the next morning.","듣는 분들은 다음 날 아침에 해 볼 수 있는 습관 하나를 가져가실 거예요."]],
- [["Ten minutes would be ideal, and I won't need slides.","10분이면 적당하고, 슬라이드는 필요 없습니다."],["Would that suit your audience?","청중에게 잘 맞을까요?"]],
- [["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],
- fix:[["I will talk about communication.","The most expensive sentence at work: \"You looked busy.\"","큰 단어 대신 한 장면을 제목으로 씁니다."]]},
-{id:'y4',ch:'li',topic:'story',t:'첫 사수 이야기, LinkedIn 글',sit:'가장 진영다운 글을 영어로 쓸 때',todo:['장면으로 열기','대사 두 마디','짧은 판정','지금의 나와 다짐'],ps:[
- [["In my first week at work, I couldn't finish a single blog post.","입사 첫 주에 블로그 글 한 편을 끝내지 못했습니다."],["I sat on it for days and told no one.","며칠을 붙잡고 있으면서 아무에게도 말하지 않았습니다."]],
- [["\"Why didn't you say something?\" my mentor asked.","\"왜 말하지 않았어요?\" 사수가 물었습니다."],["\"You looked busy.\"","\"바빠 보이셔서요.\""],["\"Helping you is the reason they pay me more.\"","\"제가 월급을 더 받는 이유가 그거예요.\""]],
- [["It wasn't consideration. It was fear with good manners.","배려가 아니었습니다. 예의 바른 두려움이었죠."]],
- [["Today I sit where my mentor sat.","이제는 제가 사수의 자리에 앉아 있습니다."],["On day one, I tell every new teammate the same thing: ask me, especially when I look busy.","첫날마다 새 팀원에게 같은 말을 합니다. 물어보세요, 제가 바빠 보일 때 특히요."]],
- [["I'm still working on looking less busy.","덜 바빠 보이는 연습은 아직 하는 중입니다."]]],
- fix:[["Communication is very important in the workplace.","I couldn't finish a single blog post.","주장으로 열지 말고 가장 구체적인 장면으로 엽니다."]]}
+{"id":"e10","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"동료 대신 답하고 일정 변경 받기","sit":"담당 동료가 자리를 비운 사이 고객사가 일정을 바꾸자고 할 때","sub":"Re: Proposed schedule for next year","todo":["누구 대신 답하는지","요청에 대한 답부터","상대가 다음에 할 일","우리가 할 일"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Thank you for reaching out.","연락 주셔서 감사합니다."],["I'm replying for Sam, who is out of the office this morning.","오전에 자리를 비운 샘을 대신해 답장드립니다."]],[["Starting in the second week of January works well for us, and we're happy to run the program through March.","1월 둘째 주에 시작하는 일정은 저희도 좋고, 3월까지 기꺼이 운영하겠습니다."],["Please send over the registration list whenever you're ready, and we'll set everything up.","준비되시면 언제든 명단을 보내 주세요. 나머지는 저희가 준비하겠습니다."]],[["If anything else comes up, just let me know.","다른 일이 생기면 편하게 알려 주세요."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["I am writing on behalf of Sam, who is currently out of the office for the morning.","I'm replying for Sam, who is out of the office this morning.","보내신 문장은 정확하지만 격식이 높습니다. 이미 아는 고객사에는 이 정도가 편합니다.","보낸 문장"],["We would be more than happy to accommodate your request.","Starting in the second week of January works well for us.","\"맞춰 드리겠다\"보다 무엇이 되는지를 바로 말하면 상대가 한 번에 확인합니다.","보낸 문장"]]},
+{"id":"e3","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"명단을 받고 빠진 정보 묻기","sit":"신규 입과 명단을 받았는데 확인할 것이 있을 때","sub":"New hire registration","todo":["명단에 대한 감사","이미 처리된 것","물어볼 것 하나와 참고할 기준","받으면 언제까지 처리할지"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Thank you for sending the new hire list.","신규 입사자 명단을 보내 주셔서 감사합니다."],["Two of them are already registered, so there's nothing you need to do for them.","두 분은 이미 등록되어 있어서 따로 하실 일은 없습니다."]],[["Before we set up the other accounts, could you let us know how many sessions each person should receive?","나머지 계정을 만들기 전에, 한 분당 수업을 몇 회 드리면 될지 알려 주시겠어요?"],["With about a month left in the current term, eight sessions would keep the same weekly pace.","이번 기간이 한 달쯤 남아서, 8회면 지금과 같은 주간 속도가 됩니다."]],[["Once we hear back, the accounts will be ready within one business day.","회신 주시면 영업일 하루 안에 계정을 준비하겠습니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["No action is needed for them.","There's nothing you need to do for them.","보내신 문장은 공지문 느낌입니다. 사람에게 쓰는 메일은 이쪽이 부드럽습니다.","보낸 문장"],["I need some informations.","Could you let us know how many sessions each person should receive?","information은 s를 붙이지 않습니다. 무엇이 필요한지 바로 물으세요."]]},
+{"id":"e1","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"답이 없을 때 다시 묻기","sit":"보낸 메일에 답이 없어 일이 멈춰 있을 때","sub":"Following up on the new learners","todo":["앞서 보낸 메일이 무엇인지","필요한 것 하나","짧게 답하는 방법","받으면 언제까지 처리할지"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["I'm following up on my note below about the six new learners.","신규 학습자 여섯 분과 관련해 아래 메일에 이어 연락드립니다."],["To set up their accounts, could you let us know which group each person belongs to?","계정을 만들 수 있도록 각자 어느 그룹에 속하는지 알려 주시겠어요?"]],[["A short reply such as \"Sam, Group A\" for each person is all we need.","한 분씩 \"샘, A그룹\"처럼 짧게만 답해 주시면 충분합니다."],["If anyone should not be included, please let us know as well.","빠져야 할 분이 있다면 함께 알려 주세요."]],[["Once we hear back, we'll register everyone within one business day.","회신 주시면 영업일 하루 안에 모두 등록하겠습니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Once we receive the grouping, we will register all of them.","Once we hear back, we'll register everyone.","보내신 문장도 맞습니다. hear back과 everyone이 더 가볍게 읽힙니다.","보낸 문장"],["Please reply as soon as possible.","A short reply such as \"Sam, Group A\" is all we need.","보내신 메일에서 가장 좋은 문장입니다. 재촉 대신 답하기 쉽게 만들어 줍니다."]]},
+{"id":"e9","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"확정 내용 정리해서 알리기","sit":"명단이 확정되어 처리할 내용을 확인받을 때","sub":"Registration confirmed","todo":["받은 것에 대한 감사","누구에게 무엇을","언제까지, 다음에 올 메일","고칠 점이 있으면 알려 달라는 말"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Thank you for the updated list with the groups.","그룹까지 넣어 명단을 보내 주셔서 감사합니다."],["We'll register the seven new learners as follows.","신규 학습자 일곱 분을 아래와 같이 등록하겠습니다."]],[["Group A: one person, eight sessions.","A그룹: 한 분, 8회."],["Group B: six people, two sessions each.","B그룹: 여섯 분, 각 2회."]],[["The accounts will be ready within one business day, and all sessions can be used through December 31.","계정은 영업일 하루 안에 준비되고, 수업은 12월 31일까지 쓰실 수 있습니다."],["Everyone will get a welcome email with a guide, so they can book their first session right away.","모두 안내서가 담긴 환영 메일을 받으시고, 바로 첫 수업을 예약하실 수 있습니다."]],[["Please let me know if anything should be adjusted.","고칠 점이 있으면 알려 주세요."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Each new learner will receive a welcome email.","Everyone will get a welcome email.","보내신 문장도 맞습니다. 이쪽이 더 짧고 말하듯 읽힙니다.","보낸 문장"],["Please check and confirm.","Please let me know if anything should be adjusted.","확인을 시키는 말 대신, 틀린 게 있을 때만 답하면 되게 합니다."]]},
+{"id":"e12","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"학습자 환영 메일","sit":"계정이 준비되어 학습자에게 직접 안내할 때","sub":"Welcome to your English program","todo":["환영과 계정이 준비됐다는 것","수업 횟수와 기한","시작하는 세 단계","질문할 곳"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Welcome to the Ringle English Program!","링글 영어 프로그램에 오신 걸 환영합니다!"],["Your account is ready, and four sessions have been added to it.","계정이 준비됐고, 수업 4회가 들어 있습니다."]],[["Each session is a 40-minute one-on-one lesson, and you can use them through December 31.","수업은 1:1로 40분씩이고, 12월 31일까지 쓰실 수 있습니다."]],[["First, log in on the website or the app.","먼저 웹사이트나 앱에서 로그인하세요."],["Next, pick a time and a tutor, then choose a topic or upload your own work documents.","그다음 시간과 튜터를 고르고, 교재를 고르거나 업무 문서를 올리세요."],["After each lesson, check the feedback report to see what to work on next.","수업이 끝나면 피드백 리포트에서 다음에 연습할 점을 확인하세요."]],[["If you have any questions, just reply to this email.","궁금한 점이 있으면 이 메일에 바로 답장 주세요."],["We look forward to your first lesson.","첫 수업을 기대하겠습니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["If you have any inquiries, please feel free to contact us.","If you have any questions, just reply to this email.","보내신 문장이 더 좋습니다. 할 일이 하나로 분명합니다."]]},
+{"id":"e11","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"체험 안내하기","sit":"파트너나 새 고객사가 먼저 써 보기로 했을 때","sub":"Free trial for your team","todo":["반가운 말 한 줄","체험에 들어 있는 것","끝나고 받을 것","필요한 정보와 다음 순서"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["This is Jinyoung Song, Head of B2B at Ringle.","링글 B2B 총괄 송진영입니다."],["We're glad your team will try Ringle first.","먼저 링글을 써 보기로 하셔서 반갑습니다."]],[["Each person gets one 20-minute lesson with a tutor and two weeks of full access to our AI app.","한 분당 튜터와의 20분 수업 1회와 AI 앱 2주 전체 이용권을 드립니다."],["At the end of the trial, we'll share a summary of how each person used it.","체험이 끝나면 각자 어떻게 썼는지 요약해서 공유드리겠습니다."]],[["Please reply with the name and email address of each person who would like to join.","참여하실 분들의 이름과 이메일 주소를 회신해 주세요."],["We'll set up the accounts and send everyone a guide to booking their first lesson.","저희가 계정을 만들고 첫 수업 예약 안내를 보내 드리겠습니다."]],[["Let's come back to the partnership terms after the trial.","제휴 조건은 체험이 끝난 뒤에 다시 이야기하시죠."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Agreed on revisiting the partnership terms after the trial.","Let's come back to the partnership terms after the trial.","보내신 문장은 메모처럼 짧습니다. Let's로 열면 함께 정하는 느낌이 납니다.","보낸 문장"],["each participant's lesson and AI app usage","how each person used it","명사를 쌓는 대신 동사로 풀면 읽기 쉽습니다.","보낸 문장"]]},
+{"id":"e8","ch":"mail","src":"실제로 보낸 영어 메일 바탕, 이름과 숫자는 바꿈","t":"청구 전에 PO 번호 요청하기","sit":"청구서를 낼 준비가 됐는데 상대 쪽 번호를 기다릴 때","sub":"PO number for the additional participants","todo":["어떤 건의 이어지는 연락인지","우리는 준비됐다는 것","필요한 것 하나","상대 절차를 돕겠다는 말"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["I hope you're doing well.","잘 지내고 계시길 바랍니다."],["I'm following up on Sam's note from earlier this month.","이번 달 초에 샘이 보낸 메일에 이어 연락드립니다."]],[["We're ready to issue the separate invoice for the additional participants as soon as we receive the PO number.","추가 참여자에 대한 별도 청구서는 PO 번호를 받는 대로 바로 발행할 수 있습니다."],["Could you share it once it's available?","번호가 나오면 공유해 주시겠어요?"]],[["If your team needs anything from us to raise the PO, such as a vendor form or a draft invoice, just let us know.","PO를 만드는 데 공급사 양식이나 청구서 초안 같은 자료가 필요하시면 편하게 알려 주세요."],["We'll send it right away.","바로 보내 드리겠습니다."]],[["Thank you again for your support this year.","올해도 도와주셔서 다시 한번 감사드립니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["When will you pay?","Could you share it once it's available?","돈이 아니라 다음 절차를 묻습니다. 보내신 문장 그대로입니다."],["just let us know and we'll send it right away","Just let us know. We'll send it right away.","보내신 한 문장이 길어서 둘로 나눴습니다.","보낸 문장"]]},
+{"id":"y3","ch":"mail","src":"실제 미팅에서 제안하신 주제(600회 수강 활용 팁), 메일은 예시","t":"강연 주제 제안하기","sit":"고객사나 행사 주최 측에 강연을 제안할 때","sub":"A talk idea for your learners","todo":["무엇을 이야기할지","왜 내가 할 수 있는지","듣는 분이 가져갈 것","상대에게 묻기"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["I'd be happy to give a short talk for your learners.","학습자분들을 위해 짧은 강연을 해 드리고 싶습니다."],["I've taken more than 600 lessons on Ringle myself, so I know where people get stuck.","저도 링글 수업을 600회 넘게 들어서 어디서 막히는지 압니다."]],[["I'd cover how to get the most out of each lesson, and how to practice with AI in between.","수업을 잘 활용하는 방법과, 수업 사이에 AI로 연습하는 방법을 다루겠습니다."]],[["Would that be useful for your team?","팀에 도움이 될까요?"]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["I will talk about how to study English.","I've taken more than 600 lessons on Ringle myself.","주제보다 이야기할 자격을 먼저 보여 주세요."]]},
+{"id":"e2","ch":"mail","t":"미팅 뒤 정리 메일","sit":"미팅 당일, 합의한 내용과 다음 할 일을 남길 때","sub":"Recap and next steps","todo":["감사 한 줄과 기억에 남은 말","합의한 내용","누가 무엇을 언제까지","틀린 점은 고쳐 달라는 말"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Thank you for your time today.","오늘 시간 내 주셔서 감사합니다."],["What you said about people going quiet in global meetings really stayed with me.","글로벌 회의에서 직원들이 조용해진다는 말씀이 특히 기억에 남습니다."]],[["Here's a quick recap of what we agreed on.","합의한 내용을 짧게 정리했습니다."],["We'll start with one team of twenty and review the results after three months.","20명 한 팀으로 시작하고 석 달 뒤 결과를 함께 봅니다."],["I'll send two options by Thursday, and you'll share them with your finance team.","제가 목요일까지 두 가지 안을 보내 드리면, 알렉스 님께서 재무팀에 공유해 주시기로 했습니다."]],[["If I missed anything, please correct me.","빠뜨린 내용이 있으면 고쳐 주세요."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Thank you for your precious time.","Thank you for your time today.","precious time은 영어로는 과하게 들립니다."],["We discussed about the schedule.","We discussed the schedule.","discuss 뒤에는 about을 쓰지 않습니다."]],"src":"상황 예시"},
+{"id":"e4","ch":"mail","t":"일정 변경 사과하기","sit":"수업이나 미팅을 갑자기 바꿔야 할 때","sub":"A change to Thursday's session","todo":["바뀐 사실부터","짧은 사과","이유는 한 줄","대안 두 개와 상대가 할 일"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["I'm sorry, but we need to move Thursday's session.","죄송합니다만 목요일 수업을 옮겨야 합니다."],["The instructor has a health issue, and I didn't want to send a last-minute replacement.","강사에게 건강 문제가 생겼는데, 급하게 다른 사람을 보내고 싶지 않았습니다."]],[["We can offer the same time next Tuesday or Thursday.","다음 주 화요일이나 목요일 같은 시간에 가능합니다."],["Whichever works better for your team, I'll update the invitation and let the learners know.","팀에 더 편한 날을 알려 주시면 제가 초대장을 고치고 학습자분들께 안내하겠습니다."]],[["I know this affects people's schedules, and I appreciate your understanding.","여러분의 일정에 영향을 드리는 일이라 이해해 주셔서 감사합니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["I am so so sorry for the inconvenience.","I'm sorry, but we need to move Thursday's session.","사과를 키우기보다 무엇이 바뀌는지를 먼저 씁니다."],["Please understand.","I appreciate your understanding.","Please understand는 명령처럼 읽힙니다."]],"src":"상황 예시"},
+{"id":"e5","ch":"mail","t":"내부 검토를 기다려 주기","sit":"고객사 보안팀, 법무팀 검토가 길어질 때","sub":"No rush on the internal review","todo":["괜찮다는 말 먼저","우리 쪽에서 잡아 둔 것","검토에 도움이 될 것","준비되면 할 일"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["That sounds completely fine.","전혀 문제없습니다."],["Please take all the time you need for the internal review.","내부 검토에 필요한 만큼 시간을 쓰세요."]],[["We'll keep the accounts on hold until then, so nothing will start without your go-ahead.","그때까지 계정은 보류해 두겠습니다. 승인 없이 시작되는 일은 없습니다."],["If your security team has questions, I'm happy to answer them in writing or join a short call.","보안팀에서 궁금한 점이 있으면 서면으로 답하거나 짧은 통화에 참여하겠습니다."]],[["Whenever you're ready, just reply to this email and we can be up and running within two days.","준비되시면 이 메일에 회신만 주세요. 이틀 안에 시작할 수 있습니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["When will the review be finished?","Please take all the time you need.","기다릴 수 있다는 말이 오히려 답을 빨리 받게 합니다."],["Please feel free to contact me anytime if you have any inquiries.","I'm happy to answer them in writing or join a short call.","정해진 문구 대신 실제로 해 줄 일을 씁니다."]],"src":"상황 예시"},
+{"id":"e6","ch":"mail","t":"소개받은 담당자에게 첫 메일","sit":"소개로 연결된 새 담당자에게 처음 인사할 때","sub":"Introduction from Sam","todo":["누구 소개인지 첫 줄에","상대가 신경 쓸 만한 것 하나","나는 누구인지 한 문장","부담 없는 부탁 하나"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Sam suggested I reach out to you.","샘 님이 알렉스 님께 연락해 보라고 권해 주셨습니다."],["I heard your team now runs meetings in English with three other offices.","팀에서 다른 세 개 사무소와 영어로 회의를 하신다고 들었습니다."]],[["I lead the corporate learning team at Ringle, and we help people speak up in exactly that kind of meeting.","저는 링글에서 기업교육팀을 맡고 있고, 바로 그런 회의에서 말할 수 있도록 돕고 있습니다."],["I don't know yet if we're a good fit, so I'd rather start by listening.","아직 저희가 잘 맞을지 모르기 때문에 먼저 들어 보고 싶습니다."]],[["Would you be open to a twenty-minute call next week?","다음 주에 20분 정도 통화가 괜찮으실까요?"]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Our company is the No.1 leading platform.","I don't know yet if we're a good fit.","첫 메일의 자랑은 넘겨 읽습니다. 솔직한 한 줄이 답을 부릅니다."],["I want to have a meeting with you.","Would you be open to a twenty-minute call?","Would you be open to가 훨씬 정중합니다."]],"src":"상황 예시"},
+{"id":"e7","ch":"mail","t":"제안서 보내기","sit":"미팅 뒤 두 가지 안을 담은 제안서를 보낼 때","sub":"Two options for your team","todo":["첨부가 무엇인지","두 가지 안의 차이 한 줄씩","내 추천과 이유","다음 단계"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["As promised, I've attached our proposal with two options.","약속드린 대로 두 가지 안을 담은 제안서를 첨부합니다."]],[["Option A gives more lessons to a smaller group.","A안은 더 적은 인원에게 더 많은 수업을 드립니다."],["Option B covers the whole team at a lighter pace.","B안은 팀 전체가 조금 가벼운 속도로 진행합니다."],["Based on what you told me about the March deadline, I'd start with Option A.","3월 일정에 대해 말씀해 주신 점을 생각하면 저는 A안으로 시작하는 걸 권합니다."]],[["The first page is written so that you can forward it as is.","첫 장은 그대로 전달하실 수 있게 작성했습니다."],["Shall we go over it together on Friday?","금요일에 함께 살펴볼까요?"]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Please find the attached file.","I've attached our proposal with two options.","무엇을 첨부했는지 말하면 열어 볼 이유가 생깁니다."],["Please choose one.","Based on what you told me, I'd start with Option A.","고르라고 하지 말고 추천과 이유를 주세요."]],"src":"상황 예시"},
+{"id":"g3","ch":"mail","topic":"good","t":"파일럿 결과, 고객사에 메일","sit":"담당자가 그대로 윗선에 전달할 수 있게 쓸 때","sub":"Pilot results: 18 of 20 finished","todo":["결과를 상대의 성과로","숫자와 이유","담당자가 쓸 수 있는 자료","다음 만남"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["I'm happy to share that eighteen of your twenty learners finished the pilot.","학습자 20명 중 18명이 파일럿을 마쳤다는 소식을 전하게 되어 기쁩니다."],["Your weekly reminders made a real difference.","알렉스 님의 주간 안내가 큰 역할을 했습니다."]],[["I've put the results on one page, in case you'd like to share them with your leadership.","경영진에 공유하실 수 있도록 결과를 한 장으로 정리했습니다."],["I also added two things we should improve before the next round.","다음 차수 전에 고쳐야 할 점 두 가지도 넣었습니다."]],[["Could we find thirty minutes next week to talk about what comes next?","다음 주에 30분 정도 다음 단계를 이야기할 수 있을까요?"]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["We achieved a great result.","Your weekly reminders made a real difference.","주어를 우리에서 상대로 바꿉니다."]],"src":"상황 예시"},
+{"id":"d3","ch":"mail","topic":"late","t":"지연, 고객사에 메일","sit":"통화한 내용을 글로 남길 때","sub":"Report moving to Friday","todo":["통화 내용 확인","새 날짜와 이유","다시 안 생기게 할 방법","첨부한 것"],"ps":[[["Hi Alex,","알렉스 님, 안녕하세요."]],[["Thank you for taking my call earlier.","아까 전화 받아 주셔서 감사합니다."],["As I mentioned, the report will reach you on Friday, three days later than planned.","말씀드린 대로 리포트는 예정보다 사흘 늦은 금요일에 보내 드리겠습니다."]],[["We found duplicate records during our final check, and I want the numbers to be right before you present them.","마지막 점검에서 중복 기록이 나왔는데, 발표하시기 전에 숫자를 바로잡고 싶습니다."],["From next month, we'll run that check a week earlier.","다음 달부터는 그 점검을 일주일 먼저 하겠습니다."]],[["I've attached the sections that are already final.","확정된 부분은 첨부해 두었습니다."]],[["Best regards,","감사합니다."],["Jinyoung","진영 드림"]]],"fix":[["Due to some internal circumstances...","We found duplicate records during our final check.","'내부 사정'은 불안하게 합니다. 짧고 구체적으로 씁니다."]],"src":"상황 예시"},
+{"id":"s7","ch":"slack","src":"실제 팀 공지(1차 답장 원칙)","t":"첫 답장 원칙 강조하기","sit":"고객 메일에 첫 답이 늦어 팀에 원칙을 다시 알릴 때","todo":["무엇이 빠졌는지","얼마나 짧아도 되는지","왜 강조하는지","부탁"],"ps":[[["It looks like this one hasn't had a first reply yet. Could you send one quickly?","1차 답장이 안 된 것 같은데, 빠르게 먼저 해 주세요."]],[["It can be as short as \"I'll look into it and get back to you.\"","\"알아보고 다시 연락드리겠습니다\" 정도도 괜찮습니다."],["I keep coming back to first replies because they matter.","1차 답장은 제가 계속 많이 강조드리고 있는 건입니다."]],[["Let's make this a working rule from today. Thank you!","오늘부터 업무 원칙으로 반영해 주시면 좋겠습니다. 감사합니다!"]]],"fix":[["Please respond to the customer immediately!!","It can be as short as \"I'll look into it and get back to you.\"","명령보다 얼마나 쉬운 일인지 보여 주면 바로 움직입니다."]]},
+{"id":"s2","ch":"slack","src":"실제 Slack의 검토 요청 방식, 상황은 예시","t":"개발팀에 가능한지 먼저 묻기","sit":"개발 요청이 아니라 가능 범위부터 알고 싶을 때","todo":["요청이 아니라 검토라는 것","상황 두 줄","질문은 하나, 맨 아래","감사"],"ps":[[["This isn't a development request. I'd just like to check what's possible.","개발 요청이 아니라 가능 범위 검토 요청입니다."],["I have only one question, and it's at the bottom.","여쭐 것은 맨 아래 하나입니다."]],[["The client counts two kinds of lessons together, but our screen shows them separately.","고객사는 두 가지 수업을 합쳐서 세는데, 저희 화면은 따로 보여 줍니다."],["They'd like to see the combined total.","고객사는 합계를 보고 싶어 합니다."]],[["Is that possible with what we have now, or would it need new work?","지금 있는 기능으로 가능할까요, 아니면 새로 만들어야 할까요?"],["Thank you, as always, for getting back to me so quickly.","늘 빠르게 확인해 주셔서 감사합니다."]]],"fix":[["Can you do this quickly?","Is that possible with what we have now, or would it need new work?","재촉이 아니라 범위를 묻습니다. 상대가 부담 없이 답합니다."]]},
+{"id":"s9","ch":"slack","src":"실제 Slack의 일정 조정 문안, 시간은 바꿈","t":"겹친 일정 옮기기","sit":"같은 시간에 외부 미팅이 잡혀 시간을 바꿔야 할 때","todo":["왜 안 되는지 한 줄","가능한 시간 두 개","부탁과 감사"],"ps":[[["I have an in-person client meeting at the same time.","같은 시간에 외부 대면 미팅이 잡혀 있어서요."],["Could we move it to one of these?","아래 시간 중 하나로 조정해 주실 수 있을까요?"]],[["Tuesday at two, or Wednesday after four.","화요일 2시, 또는 수요일 4시 이후입니다."],["Thank you!","감사합니다!"]]],"fix":[["I can't that time.","I have an in-person client meeting at the same time.","can't 뒤에는 동사가 와야 합니다. 이유를 말하면 can't도 필요 없습니다."]]},
+{"id":"s8","ch":"slack","src":"실제 팀 공지(10월 회고)","t":"첫 회고에 초대하기","sit":"팀 회고를 처음 열면서 부담을 덜어 줄 때","todo":["숫자 리뷰가 아니라는 것","무엇을 나누는지","부담 없이 오라는 말","결과를 어디에 쓸지"],"ps":[[["We're trying our first team retro.","한 번도 못 했던 회고를 한번 시도해 보려고 합니다."],["It's not about the numbers. It's about sharing our experiences and the calls we made.","숫자보다 경험과 판단을 나누는 정성 회고입니다."]],[["We'll use the four Ls: liked, learned, lacked, and longed for.","좋았던 것, 배운 것, 부족했던 것, 바라는 것, 4L로 진행합니다."]],[["No pressure at all, just come and join us!","여러분, 부담 없이 들어오세요!"],["I'll gather what you say and use it for the rest of the year.","의견을 잘 모아서 남은 한 해에 반영해 보겠습니다."]]],"fix":[["Attendance is mandatory.","No pressure at all, just come and join us!","\"부담없이 들어오시어요!!\"의 느낌을 살린 문장입니다."]]},
+{"id":"s10","ch":"slack","src":"실제 Slack 메시지, 이름과 연도는 뺌","t":"발표를 듣고 응원하기","sit":"동료의 발표를 온라인으로 듣고 인사할 때","todo":["아쉬웠던 점","인상 깊었다는 말","한 해 수고와 응원"],"ps":[[["I was sorry I could only join online, but your talk really stayed with me!","온라인으로 들어서 아쉬웠지만 내용 너무 인상 깊게 들었습니다!"]],[["You've worked so hard this year.","올해 너무 고생 많으셨습니다."],["Stay healthy, and let's have an even better year!","새해엔 건강히, 더 파이팅입니다!"]]],"fix":[["Fighting!","Let's have an even better year!","파이팅은 영어로 싸우자는 말이 됩니다. 상황에 맞는 응원으로 바꾸세요."]]},
+{"id":"y2","ch":"slack","src":"LinkedIn 9/24 글","topic":"story","t":"첫 사수 이야기, 새 팀원에게","sit":"첫날 채널이나 DM으로 환영할 때","todo":["환영","첫날 하는 말","어디서 물을지와 이유"],"ps":[[["Welcome to the team! There's one thing I say to everyone on day one.","팀에 오신 걸 환영합니다! 첫날 모두에게 하는 말이 하나 있어요."]],[["Even if I look busy, ask me anytime. That's my role.","바빠 보여도 언제든 물어보세요. 그게 제 역할입니다."],["It makes both you and the team faster.","그래야 묻는 사람도 팀도 같이 빨라집니다."]],[["Please ask in a channel everyone can see.","질문은 모두가 보는 채널에서 해 주세요."],["Where one person gets stuck, someone else gets stuck too.","한 사람이 막히는 곳에서 다른 사람도 막히거든요."]]],"fix":[["If you have any questions, please feel free to ask.","Even if I look busy, ask me anytime.","누구나 하는 말 대신, 바쁠 때도 괜찮다는 신호를 줍니다."]]},
+{"id":"s1","ch":"slack","t":"결정 요청하기","sit":"대표나 팀장에게 빠른 결정을 받아야 할 때","todo":["첫 줄에 필요한 결정과 기한","두 가지 안을 한 줄씩","내 추천","답이 없으면 어떻게 할지"],"ps":[[["Decision needed by Thursday: which plan do we offer for the January pilot?","목요일까지 결정이 필요합니다. 1월 파일럿에 어떤 안을 제안할까요?"]],[["Option A: twenty people for three months.","A안: 20명, 석 달."],["Option B: forty people for six weeks.","B안: 40명, 6주."]],[["I'd go with A, because three months is long enough to see a real change.","저는 A안을 추천합니다. 석 달이면 실제 변화를 볼 수 있으니까요."],["If I don't hear back by then, I'll move forward with A.","그때까지 의견이 없으시면 A안으로 진행하겠습니다."]]],"fix":[["What should we do?","I'd go with A, because...","질문만 던지지 말고 내 안을 붙입니다."],["Please confirm ASAP.","Decision needed by Thursday.","ASAP보다 요일이 빨리 답을 받습니다."]],"src":"상황 예시"},
+{"id":"s3","ch":"slack","t":"막혔을 때 도움 청하기","sit":"혼자 붙잡고 있지 말고 공개 채널에서 물을 때","todo":["하려던 것","시도한 것","막힌 지점 하나","필요한 도움의 크기"],"ps":[[["Quick question for anyone who has done this before.","전에 해 보신 분께 짧은 질문이 있습니다."]],[["I'm trying to export the attendance report, but the last two weeks are missing.","출석 리포트를 내려받으려는데 최근 2주가 빠져 있습니다."],["I've already refreshed the page and checked the date filter.","페이지를 새로 고치고 날짜 조건도 확인했습니다."]],[["Am I missing something obvious?","제가 놓친 게 있을까요?"],["Even a pointer to the right person would help.","맞는 분만 알려 주셔도 큰 도움이 됩니다."]]],"fix":[["It doesn't work. Please help.","I've already refreshed the page and checked the date filter.","해 본 것을 적으면 답이 한 번에 옵니다."],["Sorry to bother you, but...","Quick question for anyone who has done this before.","사과로 시작하지 않아도 됩니다."]],"src":"상황 예시"},
+{"id":"s4","ch":"slack","t":"칭찬과 감사 전하기","sit":"동료가 도와준 일을 모두가 보는 곳에서 알릴 때","todo":["누구에게","구체적으로 무엇을","그래서 무엇이 좋아졌는지"],"ps":[[["Big thanks to Sam and the product team.","샘과 제품팀에 정말 감사합니다."]],[["They turned our request around in a single day.","저희 요청을 하루 만에 처리해 주셨어요."],["Because of that, we could show the client a working screen instead of a promise.","덕분에 고객사에 약속이 아니라 실제로 돌아가는 화면을 보여 드릴 수 있었습니다."]],[["I owe you a coffee.","커피 한 잔 살게요."]]],"fix":[["Good job!","They turned our request around in a single day.","무엇이 좋았는지 적으면 칭찬이 오래 남습니다."]],"src":"상황 예시"},
+{"id":"s5","ch":"slack","t":"긴 스레드 정리하기","sit":"논의가 길어져 결론이 안 보일 때","todo":["정해진 것","아직 열려 있는 것","누가 언제까지"],"ps":[[["This thread is getting long, so let me sum up where we are.","스레드가 길어져서 현재 상황을 정리하겠습니다."]],[["What's settled: we launch on the seventh.","정해진 것: 7일에 시작합니다."],["What's still open: how we score short answers.","아직 열린 것: 짧은 답변을 어떻게 채점할지."]],[["Sam, could you share your view by tomorrow morning?","샘, 내일 오전까지 의견을 주실 수 있을까요?"],["I'll tell the client once we've agreed on that.","그게 정해지면 제가 고객사에 안내하겠습니다."]]],"fix":[["Please read the thread above.","Let me sum up where we are.","읽으라고 하지 말고 세 줄로 줄여 줍니다."]],"src":"상황 예시"},
+{"id":"s6","ch":"slack","t":"자리를 비울 때 넘기기","sit":"휴가나 외근 전에 할 일을 넘길 때","todo":["언제부터 언제까지","누가 대신하는지","급할 때 연락 방법"],"ps":[[["I'll be out from Thursday and back on Monday.","목요일부터 자리를 비우고 월요일에 돌아옵니다."]],[["Sam is covering for me, and I've handed over everything that's due this week.","샘이 대신 맡아 주고, 이번 주가 기한인 일은 모두 넘겼습니다."],["The only thing to watch is the contract, which should come back on Friday.","챙겨 볼 것은 금요일에 돌아올 계약서 하나입니다."]],[["If it's urgent, call me. Otherwise, I'll catch up on Monday.","급하면 전화 주세요. 아니면 월요일에 확인하겠습니다."]]],"fix":[["I will take a rest from Thursday.","I'll be out from Thursday.","쉬는 이유까지 말할 필요 없이 out이면 됩니다."]],"src":"상황 예시"},
+{"id":"g2","ch":"slack","topic":"good","t":"파일럿 결과, 팀에 공유","sit":"채널에 결과와 다음 할 일을 남길 때","todo":["첫 줄에 결과","배운 것 하나","고마운 사람","다음 할 일과 날짜"],"ps":[[["The pilot is done: 18 out of 20 finished.","파일럿 종료, 20명 중 18명 수료했습니다."]],[["What worked: a weekly nudge from the team lead.","잘된 점: 팀 리드의 주간 독려."],["What didn't: two people joined late and never caught up.","아쉬운 점: 두 명이 늦게 합류해 끝내 따라잡지 못했습니다."]],[["Next step: I'm meeting the client on Tuesday to talk about expanding.","다음 단계: 화요일에 고객사와 확대를 논의합니다."],["Thanks to Sam for chasing every single login issue.","로그인 문제를 하나하나 챙겨 준 샘에게 감사합니다."]]],"fix":[["FYI.","Next step: I'm meeting the client on Tuesday.","공유의 끝에는 다음 행동을 적습니다."]],"src":"상황 예시"},
+{"id":"d2","ch":"slack","topic":"late","t":"지연, 팀에 알리기","sit":"내부에 상황과 할 일을 나눌 때","todo":["첫 줄에 무엇이 며칠","원인","누가 무엇을","다음 업데이트 시각"],"ps":[[["Heads-up: the client report is moving from Tuesday to Friday.","미리 알립니다. 고객사 리포트가 화요일에서 금요일로 옮겨집니다."]],[["We found duplicate records in the attendance data.","출석 데이터에서 중복 기록을 발견했습니다."],["I've already called the client, and they're okay with Friday.","고객사에는 이미 전화했고, 금요일도 괜찮다고 합니다."]],[["Sam is cleaning up the data, and I'm rewriting the summary.","샘이 데이터를 정리하고, 제가 요약을 다시 쓰고 있습니다."],["Next update tomorrow at noon.","다음 업데이트는 내일 정오입니다."]]],"fix":[["Sorry, we have a big issue!!!","Heads-up: the client report is moving from Tuesday to Friday.","놀라게 하지 말고 바뀐 내용을 바로 씁니다."]],"src":"상황 예시"},
+{"id":"l1","ch":"li","t":"About, 영어판","sit":"프로필 소개 글","todo":["지금 하는 일 한 줄","인턴에서 지금까지, 공통점","600번 수업이 주는 힘","연결되고 싶은 사람"],"ps":[[["I lead the corporate learning team at Ringle.","링글에서 기업교육팀을 맡고 있습니다."]],[["I joined as a marketing intern in 2017, and I've been at the same company ever since.","2017년에 마케팅 인턴으로 들어와 지금까지 같은 회사에 있습니다."],["Along the way, my role has changed five times, and I've worked in three markets, one after another.","그동안 다섯 번 역할이 바뀌었고, 세 개의 시장을 차례로 맡았습니다."],["Adult learners, teenagers and their parents, and now companies.","성인 학습자, 청소년과 학부모, 그리고 지금은 기업입니다."]],[["All three turned out to be similar work.","세 번 다 비슷한 일이었습니다."],["Build a new team, bring in the right people, and draw up how we work from scratch.","팀을 새로 만들고, 사람을 뽑고, 일하는 방식을 처음부터 그리는 일."]],[["I believe whoever sells something should use it first, so I've taken more than 600 one-on-one lessons on Ringle.","파는 사람이 먼저 써 봐야 한다고 생각해서 링글 1:1 수업을 600회 넘게 들었습니다."],["It helps me most when I talk with clients, because I can tell them where people get stuck, not just what works.","고객과 이야기할 때 가장 도움이 됩니다. 무엇이 좋은지만이 아니라 어디서 막히는지를 말할 수 있으니까요."]],[["Corporate learning, building teams, and how two companies work together for the long run.","기업 교육, 팀 운영, 회사와 회사가 오래 일하는 방식."],["If you enjoy talking about any of these, I'd love to connect.","이런 이야기를 좋아하신다면 연결되고 싶습니다."]]],"fix":[["I am a passionate and dynamic leader.","I've taken more than 600 one-on-one lessons on Ringle.","형용사 대신 셀 수 있는 사실 하나를 씁니다."],["10+ years of experience","My role has changed five times.","연차보다 바뀐 횟수가 이야기를 만듭니다."]],"src":"LinkedIn About을 영어로"},
+{"id":"l3","ch":"li","src":"LinkedIn 9/22 첫 글을 영어로","t":"첫 글 · 9년 2개월","sit":"처음 글을 쓴 이유를 영어로 소개할 때","todo":["걸린 시간으로 열기","망설인 생각을 그대로","세어 본 숫자","무엇을 쓸지"],"ps":[[["It took me exactly nine years and two months to write my first post here.","링크드인 첫 글을 쓰기까지 정확히 9년 2개월이 걸렸습니다."],["\"I've only worked at one company. Do I have anything worth sharing?\"","\"한 회사만 다녔는데, 내가 나눌 만한 게 있을까?\""]],[["Not long ago, I counted.","얼마 전에 세어 봤습니다."],["Since joining as a marketing intern in August 2017, my role has changed five times, across three markets.","2017년 8월 마케팅 인턴으로 시작해 역할이 다섯 번 바뀌었고, 시장은 세 개였습니다."],["I hadn't changed companies, but every year I was thrown into something new, as if I had.","회사를 옮기지 않았을 뿐, 매년 다른 회사로 이직하듯 새로운 일에 던져지고 있었습니다."]],[["Talking with new teammates, I kept explaining things I'd taken for granted.","새로 들어온 분들과 이야기하다 보면, 당연하게 여기던 걸 한참 설명하고 있었습니다."],["If I don't bring them out, I'll be the only one who ever knows them.","꺼내 놓지 않으면 저만 알고 지나갈 것들입니다."]],[["So I'll write mostly about where I got stuck, not what went well.","그래서 잘된 것보다 막혔던 것 위주로 쓰려고 합니다."],["I'd like to share what I've been through, and learn a lot from you too :)","제가 겪은 걸 나누고, 저도 많이 배우고 싶습니다 :)"]]],"fix":[["I'm thrilled to announce...","It took me exactly nine years and two months.","발표문 대신 정확한 숫자로 엽니다. 원문의 첫 줄 그대로입니다."]]},
+{"id":"y4","ch":"li","src":"LinkedIn 9/24 글을 영어로","topic":"story","t":"첫 사수 이야기, LinkedIn 글","sit":"발행하신 글을 영어로 옮길 때","todo":["대사로 열기","인턴 첫 주","묻지 않은 이유","지금의 나와 첫날 하는 말","안부로 닫기"],"ps":[[["\"I get paid more than you because this is part of my job.\"","\"제가 월급을 더 받는 건, 그걸 하라고 받는 겁니다.\""],["Over the Chuseok holiday, this sentence came back to me.","추석 연휴에 문득 이 말이 떠올랐습니다."]],[["In my first week as an intern, I struggled with one blog post for days.","인턴 첫 주, 블로그 글 한 편을 며칠을 끙끙댔습니다."],["I'm not good enough yet, I thought, so I shouldn't eat into my mentor's time as well.","'역량도 부족한 내가, 사수의 시간까지 갉아먹으면 안 된다.' 이렇게 생각했습니다."],["I believed that not asking was being considerate.","묻지 않는 게 배려라고 믿었습니다."]],[["When my mentor asked why, I said they had looked busy. The answer was that one calm sentence.","사수가 이유를 물었을 때 바빠 보이셨다고 했습니다. 돌아온 건 담담한 그 한마디였습니다."]],[["Now I'm in that seat, and on day one I say: \"Even if I look busy, ask me anytime.\"","지금은 제가 그 자리에 있습니다. 첫날 이렇게 말합니다. \"바빠 보여도 언제든 물어보세요.\""]],[["I'm going to get in touch with my first mentor.","첫 사수에게 안부를 전하려고 합니다."],["A hello after a long time stays with people longer than you'd think.","오랜만의 안부는 생각보다 오래 마음에 남으니까요."]]],"fix":[["Communication is very important in the workplace.","I get paid more than you because this is part of my job.","주장으로 열지 말고 들은 말로 엽니다. 원문의 첫 줄입니다."]]},
+{"id":"d4","ch":"li","src":"LinkedIn 9/25 글을 영어로","topic":"late","t":"\"그거 어떻게 되고 있어요?\", LinkedIn 글","sit":"늦은 보고에서 배운 것을 나눌 때","todo":["들은 말로 열기","일곱 글자","지금도 놓치는 글자","문장으로 바꾼 예"],"ps":[[["\"How's that going?\"","\"그거 어떻게 되고 있어요?\""],["Every time I hear this, I know one letter was missing from my report.","이 말을 들을 때마다 보고에서 한 글자가 빠졌다는 것을 압니다."]],[["I go through seven letters in my head. A senior colleague gave them to me early in my career.","속으로 짚는 일곱 글자가 있습니다. 초년생 때 선배가 건네준 것입니다."],["The question at the top comes when I miss number six: speak up before you're asked.","맨 위의 질문은 6번, 묻기 전에 먼저 말하기를 놓쳤을 때 나옵니다."],["It's still the one I miss the most.","지금도 가장 자주 놓치는 글자입니다."]],[["Memorizing them wasn't enough. I had to turn them into sentences.","외우기만 해서는 쓰지 못했습니다. 문장으로 바꿔야 했습니다."],["\"What should we do?\" became \"Of the two options, I recommend A.\"","\"어떻게 할까요?\"는 \"두 가지 안 중 A를 권합니다.\"가 됐습니다."]],[["We now use them to onboard new people on the team.","지금은 팀 신입 온보딩에 쓰고 있습니다."]]],"fix":[["Here are 7 tips for better reporting.","\"How's that going?\"","조언 목록 대신 누구나 들어 본 한마디로 엽니다. 원문의 첫 줄입니다."]]},
+{"id":"l4","ch":"li","src":"LinkedIn 9/23 웨비나 글을 영어로","t":"웨비나 초대 글","sit":"담당자의 말 한마디로 행사에 초대할 때","todo":["들은 말로 열기","내 경험 한 줄","행사와 이어지는 생각","초대와 인사"],"ps":[[["\"In the end, everything changes. So what should we hold on to?\"","\"결국 다 바뀌는데, 뭘 붙잡고 가야 하는 걸까요.\""],["Someone who has worked in HR for fifteen years said this to me.","HR 일을 15년째 하고 계신 담당자분의 말입니다."]],[["My own role has changed many times, but I didn't have to learn everything from scratch each time.","저도 자리가 여러 번 바뀌었지만, 매번 처음부터 다시 배우지는 않았습니다."],["Some things still worked in the new seat, though I find them hard to put into words.","자리가 바뀌어도 그대로 쓰이는 게 있었는데, 말로 설명하기는 어렵습니다."]],[["The way we hire will change, and so will the tools we use to evaluate people.","채용 방식도 평가 도구도 바뀔 겁니다."],["But I don't think we'll rebuild how we read people and earn trust every time.","그래도 사람을 보는 눈과 신뢰를 얻는 방식까지 매번 새로 짜지는 않을 겁니다."]],[["I'll be hosting, and listening from the front row.","진행은 제가 맡습니다. 저도 제일 앞에서 듣겠습니다."],["Meeting you at events like this is what I enjoy most, so please say hi.","이런 자리에서 담당자분들을 뵙는 게 제일 반갑습니다. 오시면 인사드리겠습니다."]]],"fix":[["We are pleased to invite you to our webinar.","Someone who has worked in HR for fifteen years said this to me.","행사 안내가 아니라 누군가의 고민으로 엽니다."]]},
+{"id":"l8","ch":"li","src":"원고 시트에 영어로 써 두신 초안, 고객사 이름은 빼고 햇수는 고침","t":"영어 원고 · 한 회사, 세 개의 사업","sit":"해외 독자에게 커리어를 소개할 때","todo":["한 줄 이력","두 나라의 반응","세 시장","변하지 않은 역할","독자에게 질문"],"ps":[[["I joined an 8-person startup in Seoul as a marketing intern.","서울의 8명짜리 스타트업에 마케팅 인턴으로 들어갔습니다."],["More than nine years later, I'm still here, running my third business inside the same company.","9년이 넘은 지금도 같은 회사에서 세 번째 사업을 맡고 있습니다."]],[["That sentence usually gets one of two reactions.","이 말에는 보통 두 가지 반응이 나옵니다."],["In Korea, admiration for loyalty. Globally, mild concern for my career.","한국에서는 한 곳에 오래 있었다는 감탄, 해외에서는 제 커리어에 대한 가벼운 걱정이죠."]],[["Three markets. Three completely different customers. Same company.","세 개의 시장, 완전히 다른 세 고객, 같은 회사."],["What stayed constant was the job underneath the job.","변하지 않은 건 직함 아래에 있는 진짜 일이었습니다."],["Every time the company moved toward a new market, it needed someone standing next to the customer.","회사가 새 시장으로 갈 때마다, 고객 옆에 서 있을 사람이 필요했습니다."]],[["If you've built something across markets, what transferred, and what didn't?","여러 시장에서 무언가를 만들어 보셨다면, 무엇이 통했고 무엇이 통하지 않았나요?"]]],"fix":[["Ten years later, I am still here.","More than nine years later, I'm still here.","2017년 8월 입사라 아직 10년이 아닙니다. 발행한 첫 글과도 숫자를 맞췄습니다.","초안 문장"]]},
+{"id":"l9","ch":"li","src":"원고 시트에 영어로 써 두신 초안","t":"영어 원고 · 서울에서 운영한 미국 출장","sit":"해외 파트너에게 현장 경험을 보여 줄 때","todo":["장면 세 개로 열기","세 번의 출장","배운 것 하나","출장을 한 단어로"],"ps":[[["I have set up a Boston office, hosted meetups in San Mateo, and put up a thousand posters at Harvard.","보스턴 사무실을 차렸고, 샌머테이오에서 밋업을 열었고, 하버드에 포스터 천 장을 붙였습니다."],["My desk is in Seoul.","제 책상은 서울에 있습니다."]],[["Over three years, I ran three field trips to the U.S. for Ringle, a Korean edtech company.","3년 동안 한국 에듀테크 회사 링글의 미국 출장을 세 번 운영했습니다."],["Not as a traveler, but as the operator responsible for making each trip pay for itself.","여행자가 아니라, 출장마다 비용 이상의 결과를 내야 하는 운영자로요."]],[["The trip is won before the flight.","출장의 승부는 비행기를 타기 전에 납니다."],["On-site time is too expensive to spend on logistics, so we spent it on people.","현지 시간은 준비에 쓰기엔 너무 비싸서, 저희는 사람에게 썼습니다."]],[["A field trip is not an event. It is a deposit.","출장은 행사가 아니라 적금입니다."],["What does your home-desk version of global work look like?","여러분이 책상에서 하는 글로벌 업무는 어떤 모습인가요?"]]],"fix":[["What does your Seoul-desk equivalent look like?","What does your home-desk version of global work look like?","초안의 Seoul-desk equivalent는 해외 독자가 바로 알아듣기 어렵습니다.","초안 문장"]]},
+{"id":"l10","ch":"li","src":"원고 시트 초안을 영어로","t":"글 · AI를 들이며 받은 질문","sit":"AI 도입 경험을 과장 없이 나눌 때","todo":["기술 질문이 아니었다","질문과 답 두세 개","모르는 것은 모른다고","지금 상태와 질문"],"ps":[[["I'm helping bring AI into our whole company, and the questions I hear most aren't technical.","회사 전체에 AI를 들이는 일을 함께 맡고 있는데, 가장 많이 받은 질문은 기술 질문이 아니었습니다."]],[["\"So, is my job going away?\" The job doesn't go away. The unit of work changes.","\"그래서 제 일이 없어지나요?\" 일이 없어지는 게 아니라 일의 단위가 바뀝니다."],["\"How far can I trust it?\" A person checks every number and every fact, and a person always presses send.","\"어디까지 믿어도 되나요?\" 숫자와 사실은 사람이 검증하고, 발송 버튼은 언제나 사람이 누릅니다."],["\"What should I hand over first?\" Not the fancy work. The boring work.","\"뭐부터 시켜야 하나요?\" 화려한 일이 아니라 지겨운 일부터요."]],[["\"What if this is just a trend?\" I don't know.","\"이거 유행 지나면 어떡하죠?\" 모르겠습니다."],["Bringing it in is easy. Making it stick is hard, and we're still in the middle of it.","도입은 쉽고 정착은 어렵습니다. 저희도 아직 정착의 한가운데에 있습니다."]],[["Which question comes up most where you work?","여러분 조직에서는 어떤 질문이 가장 많이 나왔나요?"]]],"fix":[["AI will revolutionize the way we work.","I don't know.","큰 전망 대신 모른다고 쓰면 나머지 문장을 믿게 됩니다."]]},
+{"id":"l11","ch":"li","src":"원고 시트 초안을 영어로, 재계약률은 공개 수치","t":"글 · 팔고 난 다음이 시작입니다","sit":"고객사와 오래 일하는 방식을 보여 줄 때","todo":["계약한 날의 장면","숫자 하나와 그 숫자가 나온 곳","하는 일 두 가지","질문"],"ps":[[["The day a contract is signed, a new project opens on our team's calendar.","계약서에 도장이 찍히는 날, 저희 팀 달력에는 새 프로젝트가 열립니다."],["It isn't a dinner to celebrate.","축하 회식이 아니라요."]],[["Our one-on-one program has a ninety-four percent renewal rate.","저희 1:1 프로그램의 재계약률은 94%입니다."],["That number wasn't made at the renewal table. It was made on every ordinary day of the contract.","이 숫자는 갱신 협상 테이블이 아니라 계약 기간의 매일에서 나왔습니다."]],[["When usage drops or the contact person changes, we reach out first, even if the renewal is far away.","이용률이 내려가거나 담당자가 바뀌면, 갱신이 멀었어도 먼저 연락합니다."],["And we help the person in charge report to their own company.","그리고 담당자의 사내 보고를 돕습니다."]],[["What does \"after the sale\" look like in your industry?","여러분 업계에서 \"팔고 난 다음\"은 어떤 모습인가요?"]]],"fix":[["Customer satisfaction is our top priority.","When usage drops, we reach out first.","다짐 대신 실제로 하는 일을 씁니다."]]},
+{"id":"l5","ch":"li","t":"연결 신청 메모","sit":"행사에서 만났거나 글을 읽고 연결을 신청할 때","todo":["어디서 만났는지","기억나는 말 하나","부탁 없이 끝내기"],"ps":[[["Hi Alex, I really enjoyed your session on learning culture today.","알렉스 님, 오늘 학습 문화 세션 정말 잘 들었습니다."],["Your point about managers going first stuck with me.","관리자가 먼저 해야 한다는 말씀이 기억에 남습니다."],["I work on corporate learning in Seoul, and I'd love to stay in touch.","저는 서울에서 기업 교육 일을 하고 있고, 계속 연락하며 지내고 싶습니다."]]],"fix":[["I'd like to add you to my professional network.","Your point about managers going first stuck with me.","기본 문구 대신 그 사람만 아는 한 줄을 넣습니다."]],"src":"상황 예시"},
+{"id":"l6","ch":"li","t":"댓글 세 가지","sit":"다른 사람 글에 의미 있는 댓글을 남길 때","todo":["공감에 내 경험 한 줄 붙이기","질문 하나 하기","부드럽게 다른 생각 더하기"],"ps":[[["This matches what I see too. The first month decides almost everything.","저도 똑같이 느낍니다. 첫 달이 거의 모든 걸 결정하죠."]],[["Thank you for sharing this. How did you get the managers on board?","나눠 주셔서 감사합니다. 관리자들은 어떻게 설득하셨나요?"]],[["I'd add one thing. It also depends on who asks the first question in the room.","하나 보태고 싶습니다. 그 자리에서 누가 첫 질문을 하느냐도 중요하더라고요."]]],"fix":[["Great post! Thanks for sharing!","This matches what I see too.","짧은 칭찬에 내가 본 것 하나를 붙이면 대화가 됩니다."]],"src":"상황 예시"},
+{"id":"l7","ch":"li","t":"DM에 답하기, 커피챗 잡기","sit":"글을 보고 연락 온 사람에게 답할 때","todo":["연락에 대한 감사","상대 메시지에서 하나 짚기","짧은 통화 제안과 선택권"],"ps":[[["Hi Alex, thank you for reaching out.","알렉스 님, 연락 주셔서 감사합니다."],["I'm glad the post made you think of your own first week.","제 글을 보고 본인의 첫 주를 떠올리셨다니 기쁩니다."]],[["I'd be happy to share what worked for us, and what didn't.","저희에게 잘된 것과 잘 안된 것을 기꺼이 나누겠습니다."],["Would a short call next week suit you, or would you rather keep it to messages?","다음 주에 짧게 통화하실까요, 아니면 메시지가 더 편하실까요?"]]],"fix":[["Let's have a meeting.","Would a short call suit you, or would you rather keep it to messages?","편한 방법을 고르게 해 주면 부담이 줄어듭니다."]],"src":"상황 예시"},
+{"id":"y1","ch":"say","src":"LinkedIn 9/24 글","topic":"story","t":"첫 사수 이야기, 말로 30초","sit":"회의나 식사 자리에서 짧게 꺼낼 때","todo":["언제, 무엇이 막혔는지","왜 묻지 않았는지","대사 한 줄","그래서 지금"],"ps":[[["In my first week as an intern, I was stuck on one blog post for days, and I didn't ask anyone.","인턴 첫 주에 블로그 글 하나를 며칠이나 끙끙댔는데 아무에게도 묻지 않았어요."],["My mentor asked me why, and I said, \"You looked busy.\"","사수가 이유를 묻길래 바빠 보이셨다고 했죠."],["And my mentor said, \"I get paid more than you because this is part of my job.\"","그랬더니 \"제가 월급을 더 받는 건, 그걸 하라고 받는 겁니다\"라고 하셨어요."],["From that day on, I asked right away.","그날 이후로는 바로 여쭤봤어요."]]],"fix":[["I learned a very important lesson.","I get paid more than you because this is part of my job.","교훈을 설명하지 말고 대사를 들려주세요."]]},
+{"id":"g1","ch":"say","topic":"good","t":"파일럿 결과, 말로 보고","sit":"회의에서 30초 안에 좋은 결과를 알릴 때","todo":["결과 한 문장","숫자 하나와 비교 기준","왜 잘됐는지","다음 제안"],"ps":[[["Good news on the pilot. It worked, and I think I know why.","파일럿 좋은 소식입니다. 잘됐고, 이유도 알 것 같습니다."],["Eighteen out of twenty people finished, and the client wants to talk about the next step.","20명 중 18명이 마쳤고, 고객사가 다음 단계를 이야기하고 싶어 합니다."],["What made the difference was a weekly nudge from their team lead.","차이를 만든 건 팀 리드의 주간 독려였습니다."],["So I'd like to build that into every program from now on.","그래서 앞으로 모든 과정에 이걸 넣고 싶습니다."]]],"fix":[["We did our best and the result was good.","Eighteen out of twenty people finished.","노력보다 숫자 하나가 먼저입니다."]],"src":"상황 예시"},
+{"id":"d1","ch":"say","topic":"late","t":"지연, 전화로 먼저 알리기","sit":"메일을 보내기 전에 짧게 전화할 때","todo":["늦는다는 사실 먼저","새 날짜","이유 한 줄","지금 줄 수 있는 것"],"ps":[[["Hi Alex, I'm calling because I want you to hear this from me.","알렉스 님, 직접 말씀드리고 싶어 전화드렸습니다."],["The report will be three days late. You'll have it on Friday instead of Tuesday.","리포트가 사흘 늦어집니다. 화요일이 아니라 금요일에 받으실 거예요."],["We found an error in the data, and I'd rather be late than wrong.","데이터에서 오류를 발견했는데, 틀리는 것보다 늦는 게 낫다고 판단했습니다."],["I can send you the parts we've already checked today, if that helps.","도움이 된다면 확인을 마친 부분은 오늘 보내 드릴 수 있습니다."]]],"fix":[["There is a little bit of a problem.","The report will be three days late.","돌려 말하면 더 크게 들립니다. 날짜부터 말하세요."]],"src":"상황 예시"}
 ];
 const WITEMS=WR.flatMap(w=>w.ps.flat().map((l,i)=>({id:`wr.${w.id}.${i}`,en:l[0],kr:l[1],tip:'',sec:'wr',w:w.id})));
 
@@ -1641,19 +1530,19 @@ VOC.push(
  ['r_narrow','narrow it down','narrowed it down','(후보를) 좁히다','선택지를 줄였다고 말할 때','Let\'s {narrow it down} to three names.','후보를 세 명으로 좁혀 보죠.'],
  ['r_pushback','push back','push back on','반대 의견을 내다','부드럽게 반대할 때. be pushed back은 미뤄지다','Feel free to {push back} if you disagree.','동의하지 않으면 편하게 반대해 주세요.'],
  ['r_stay','stay with someone','stay(?:ed|s) with me','마음에 오래 남다','인상 깊은 말을 전할 때','That story {stayed with me} all week.','그 이야기가 일주일 내내 마음에 남았어요.'],
- ['r_outgrow','outgrow','outgrown','(자라서) ~이 작아지다','역할이나 도구가 더는 맞지 않을 때','We\'ve {outgrown} this office.','이 사무실은 이제 저희에게 작아요.'],
+ ['r_middle','in the middle of','in the middle of','한창 ~하는 중인','아직 끝나지 않았다고 솔직하게 말할 때','We\'re {in the middle of} a big change.','저희는 큰 변화의 한가운데에 있어요.'],
  ['r_openup','open it up for questions','open it up for questions','질문을 받다','발표를 마칠 때','Let\'s {open it up for questions}.','이제 질문을 받겠습니다.'],
- ['r_accident','by accident','By accident','우연히','계획 없이 시작된 일을 말할 때','We found the problem {by accident}.','우연히 그 문제를 발견했어요.']]},
+ ['r_putwords','put something into words','put into words','말로 표현하다','설명하기 어렵다고 말할 때','It\'s hard to {put into words}.','말로 표현하기 어려워요.']]},
 {t:'메일과 Slack',en:'Email & Slack',items:[
- ['w_checkin','check in on','check in on','상황을 확인하다','재촉하지 않고 진행을 물을 때','I\'ll {check in on} the project next week.','다음 주에 프로젝트 상황을 확인할게요.'],
- ['w_norush','no rush','no rush','급하지 않다','상대의 부담을 덜어 줄 때','There\'s {no rush}. Friday is fine.','급하지 않아요. 금요일이면 됩니다.'],
+ ['w_sendover','send over','send over','(자료를) 보내 주다','파일이나 명단을 부탁할 때','Could you {send over} the slides?','슬라이드를 보내 주시겠어요?'],
+ ['w_hearback','hear back','hear back','답을 받다','회신을 기다린다고 말할 때','I haven\'t {heard back} from them yet.','아직 그쪽에서 답을 못 받았어요.'],
  ['w_goahead','go-ahead','go-ahead','승인, 진행 허락','시작해도 된다는 허락을 말할 때','We\'re waiting for the {go-ahead} from legal.','법무팀 승인을 기다리고 있어요.'],
  ['w_onhold','on hold','on hold','보류 중인','잠시 멈춘 일을 말할 때','The hiring plan is {on hold} for now.','채용 계획은 지금 보류 중이에요.'],
  ['w_uprunning','up and running','up and running','제대로 돌아가는','준비가 끝나 운영되는 상태','The new site is {up and running}.','새 사이트가 잘 돌아가고 있어요.'],
  ['w_goodfit','a good fit','a good fit','잘 맞는 상대','고객, 채용, 협업에 두루 쓴다','I think you\'d be {a good fit} for this role.','이 역할에 잘 맞으실 것 같아요.'],
  ['w_aspromised','as promised','As promised','약속드린 대로','약속한 자료를 보낼 때 첫 단어로','{As promised}, here are the slides.','약속드린 대로 슬라이드를 보냅니다.'],
  ['w_asis','as is','as is','있는 그대로','고치지 않고 써도 된다고 할 때','You can use the template {as is}.','양식은 그대로 쓰셔도 됩니다.'],
- ['w_musthave','a must-have','must-have','꼭 있어야 하는 것','요청의 우선순위를 나눌 때. 반대는 nice to have','For us, security is {a must-have}.','저희에게 보안은 필수예요.'],
+ ['w_rightaway','right away','right away','바로, 곧바로','빠르게 처리하겠다고 할 때','I\'ll send it {right away}.','바로 보내 드릴게요.'],
  ['w_turn','turn around','turned our request around','(요청을) 처리해 돌려주다','빠른 처리를 칭찬하거나 요청할 때','Can you {turn} this {around} by noon?','정오까지 처리해 주실 수 있어요?'],
  ['w_sumup','sum up','sum up','요약하다','긴 논의를 짧게 정리할 때','Let me {sum up} the main points.','주요 내용을 요약할게요.'],
  ['w_cover','cover for','covering for me','대신 맡아 주다','휴가나 부재를 알릴 때','Who\'s {covering for} you next week?','다음 주에는 누가 대신 맡나요?'],
@@ -2152,7 +2041,7 @@ function copyText(t){const ok=()=>toast('복사했습니다. Claude에 붙여 �
 R.sim=function(){
   const m=$('#main');
   if(!SM.id){
-    m.innerHTML=`<h2>실전<small>Live practice</small></h2><p class="desc">상대방이 영어로 말을 겁니다. 글을 보지 말고 듣고, 소리 내어 답한 뒤 모범 답안과 비교하세요. 한 상황에 5분쯤 걸립니다.</p>
+    m.innerHTML=`<h2>실전<small>Live practice</small></h2><p class="desc">상대방이 영어로 말을 겁니다. 글을 보지 말고 듣고, 소리 내어 답한 뒤 모범 답안과 비교하세요. 한 상황에 5분쯤 걸립니다. 내 이야기를 묻는 질문의 답은 발행한 글과 원고에서 가져왔고, 나머지 상황과 숫자는 예시입니다.</p>
      <div class="ll">${SIMS.map(s=>{const r=st.sim[s.id];return `<button data-sim="${s.id}"><i>${I.play}</i><span><b>${esc(s.t)}</b><small>${esc(s.who)} · ${esc(s.goal)}</small></span><em>${r?`${r.n}회${r.stuck.length?` · 막힘 ${r.stuck.length}`:''}`:'새 상황'}</em></button>`}).join('')}</div>
      <div class="gh"><h3>이동 중 듣기<small>Listen to the whole talk</small></h3></div><button class="btn wide" data-ll="simall">${I.play} ${SIMS.length}개 상황 이어 듣기 · ${mins(SITEMS.filter(x=>!x.id.endsWith('.a')))}</button>`;
     $$('[data-sim]').forEach(b=>b.onclick=()=>simOpen(b.dataset.sim));return}
@@ -2191,11 +2080,12 @@ const dayN=Math.round(new Date(TODAY+'T00:00:00')/864e5);
 /* ================= 발표 연습: 대본에서 손을 떼는 3단계 ================= */
 const TK={id:null,lv:null,step:'list',t0:0,sec:0,tm:0};
 const talkOf=id=>TALKS.find(t=>t.id===id);
+const talkSrc=t=>{const [a,b]=t.s.split('.');return BIZ.find(x=>x.id===a).scripts.find(x=>x.id===b).src||'상황 예시'};
 const talkItems=t=>{const [a,b]=t.s.split('.');return BIZ.find(x=>x.id===a).scripts.find(x=>x.id===b).lines.map((l,i)=>ITEMS[`${t.s}.${i}`])};
 const talkWords=t=>talkItems(t).reduce((n,x)=>n+plain(x.en).split(/\s+/).length,0);
 /* 목표 시간은 1분에 125단어 기준. 외국어 발표에서 편하게 들리는 속도다 */
 const talkSec=t=>t.sec||Math.round(talkWords(t)/125*12)*5;
-const talkParts=t=>t.parts||[[0,'처음과 지금','one step at a time · 2017'],[2,'세 시장, 매번 새로 시작','three markets · starting over'],[4,'직접 써 본다','six hundred lessons · where people get stuck'],[7,'일하는 방식을 바꿨다','reached out first · both sides come out ahead'],[9,'결과와 가장 자랑스러운 것','sixty percent · ninety-four · still working with us'],[11,'한 줄로 닫기','get rich slow']];
+const talkParts=t=>t.parts||[[0,'처음과 지금','one step at a time · eight of us'],[2,'세 시장, 매번 새로 시작','three markets · started over'],[4,'직접 써 본다','six hundred lessons · where people get stuck'],[7,'일하는 방식을 바꿨다','reached out first · both sides come out ahead'],[9,'결과와 오래 뵙는 분들','sixty percent · ninety-four · meeting for years'],[11,'한 줄로 닫기','work together for a long time']];
 const LV=[['대본 보고','전체 문장을 보면서 소리 내어 읽습니다'],['첫 단어만','문장마다 앞 단어 세 개만 보고 이어 말합니다'],['큐카드','키워드만 보고 내 말로 이야기합니다. 문장이 대본과 달라도 괜찮습니다']];
 const talkNext=()=>TALKS.slice().sort((a,b)=>{const x=st.talk[a.id],y=st.talk[b.id];return (x?x.last:'')<(y?y.last:'')?-1:(x?x.last:'')>(y?y.last:'')?1:0})[0];
 function talkQuit(){if(TK.tm){clearInterval(TK.tm);TK.tm=0;keepAwake(false);if(TK.step==='run')TK.step='ready'}}
@@ -2205,11 +2095,11 @@ R.stage=function(){
   if(!TK.id){
     m.innerHTML=`<h2>발표 연습<small>Off the script, step by step</small></h2><p class="desc">대본 → 첫 단어 → 큐카드 순서로 손을 뗍니다. 한 이야기를 큐카드까지 끝내면 어디서든 꺼낼 수 있습니다.</p>
      <div class="ll">${TALKS.map(t=>{const r=st.talk[t.id];return `<button data-tk="${t.id}" class="${r&&r.lv>=2?'dn':''}"><i>${r?(r.lv>=2?'✓':r.lv+1):I.play}</i><span><b>${esc(t.t)}</b><small>${esc(t.who)} · 목표 ${fmt(talkSec(t))}</small></span><em>${r?`${r.n}회 · ${LV[r.lv][0]}`:'새 이야기'}</em></button>`}).join('')}</div>
-     <p class="small muted">내 이야기는 공개한 소개 글에서, 보고 대본의 숫자와 상황은 예시로 만들었습니다. 실제 발표 전에는 숫자를 바꿔 말하세요.</p>`;
+     <p class="small muted">내 이야기는 발행한 글, 소개 글, 이력서에서 가져왔고 이야기마다 출처를 적었습니다. 출처에 "초안"이 있으면 아직 발행하지 않은 원고이니 사실을 확인하고 말하세요.</p>`;
     $$('[data-tk]').forEach(b=>b.onclick=()=>{TK.id=b.dataset.tk;TK.step='ready';TK.lv=null;R.stage();window.scrollTo(0,0)});return}
   const t=talkOf(TK.id),its=talkItems(t),ps=talkParts(t),goal=talkSec(t),r=st.talk[t.id];
   if(TK.lv===null)TK.lv=r?Math.min(2,r.lv+(r.ok?1:0)):0;
-  const top=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="tkBack">← 이야기 목록</button><span class="small muted">${esc(t.who)}</span></div><h2 style="margin-top:12px">${esc(t.t)}<small>목표 ${fmt(goal)} · ${talkWords(t)} words</small></h2>`;
+  const top=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="tkBack">← 이야기 목록</button><span class="small muted">${esc(t.who)}</span></div><h2 style="margin-top:12px">${esc(t.t)}<small>목표 ${fmt(goal)} · ${talkWords(t)} words</small></h2><p class="small muted" style="margin:0">출처: ${esc(talkSrc(t))}</p>`;
   const cue=(p,i)=>`<div class="tkc"><b>${i+1}. ${esc(p[1])}</b><span>${esc(p[2])}</span></div>`;
   const back=()=>{$('#tkBack').onclick=()=>{talkQuit();TK.id=null;R.stage();applyShow();window.scrollTo(0,0)}};
   if(TK.step==='run'){
@@ -2260,16 +2150,16 @@ R.write=function(){
     const row=w=>{const r=st.wr[w.id];return `<button data-wr="${w.id}" class="${r&&r.n?'dn':''}"><i>${r&&r.n?'✓':WCH[w.ch][0][0]}</i><span><b>${esc(w.t)}</b><small>${esc(w.sit)}</small></span><em>${r&&r.n?r.n+'회 씀':''}</em></button>`};
     const body=WV.ch==='topic'?`<p class="desc">같은 소식도 말, Slack, 메일, LinkedIn에서 길이와 첫 문장이 달라집니다. 위에서 아래로 읽으며 무엇이 바뀌는지 보세요.</p>`+Object.entries(WTOP).map(([k,[t,d]])=>`<div class="gh"><h3>${esc(t)}<small>${esc(d)}</small></h3></div><div class="ll">${WR.filter(w=>w.topic===k).map(w=>`<button data-wr="${w.id}"><i>${WCH[w.ch][0][0]}</i><span><b>${WCH[w.ch][0]}</b><small>${esc(w.sit)}</small></span><em>${wrText(w).split(/\s+/).length}단어</em></button>`).join('')}</div>`).join('')
      :`<div class="ll">${WR.filter(w=>w.ch===WV.ch).map(row).join('')}</div>`;
-    m.innerHTML=`<h2>글쓰기<small>Email, Slack and LinkedIn</small></h2><p class="desc">상황을 고르고, 먼저 써 본 뒤 모범 글과 비교합니다. 바로 써야 할 때는 복사해서 고쳐 쓰세요. 이름, 날짜, 숫자는 예시입니다.</p>
+    m.innerHTML=`<h2>글쓰기<small>Email, Slack and LinkedIn</small></h2><p class="desc">상황을 고르고, 먼저 써 본 뒤 모범 글과 비교합니다. 바로 써야 할 때는 복사해서 고쳐 쓰세요. 실제로 보낸 메일과 발행한 글을 바탕으로 쓴 글이 위에 있고, 이름과 숫자는 바꿨습니다.</p>
      <div class="chips">${[...['mail','slack','li'].map(k=>[k,WCH[k][0]]),['topic','한 소식, 네 가지로']].map(([k,l])=>`<button class="chip" data-wc="${k}" aria-pressed="${WV.ch===k}">${l}</button>`).join('')}</div>${body}`;
     $$('[data-wc]').forEach(b=>b.onclick=()=>{WV.ch=b.dataset.wc;re()});
     $$('[data-wr]').forEach(b=>b.onclick=()=>{WV.id=b.dataset.wr;WV.mode='read';WV.open=false;re();window.scrollTo(0,0)});return}
   const w=wrOf(WV.id),its=wrItems(w.id),d=st.wr[w.id]||{};let k=0;
   const letter=()=>{k=0;return `<div class="letter">${w.sub?`<p class="sub"><small>제목</small><b>${esc(w.sub)}</b></p>`:''}${w.ps.map(p=>`<div class="pg">${p.map(()=>{const x=its[k++];return `<div class="ln" data-id="${x.id}" data-wl="${k-1}"><p class="en">${hlv(x)}</p><p class="kr">${esc(x.kr)}</p></div>`}).join('')}</div>`).join('')}</div>`};
-  const fix=`<div class="gh"><h3>이렇게 바꿔 쓰세요<small>Say it better</small></h3></div>${w.fix.map(f=>`<div class="card"><p class="bad"><span>흔한 표현</span>${esc(f[0])}</p><p class="en" style="font-size:18px">${esc(f[1])}</p><p class="tip">${esc(f[2])}</p></div>`).join('')}`;
+  const fix=`<div class="gh"><h3>이렇게 바꿔 쓰세요<small>Say it better</small></h3></div>${w.fix.map(f=>`<div class="card"><p class="bad"${f[3]?' style="text-decoration:none"':''}><span>${f[3]||'흔한 표현'}</span>${esc(f[0])}</p><p class="en" style="font-size:18px">${esc(f[1])}</p><p class="tip">${esc(f[2])}</p></div>`).join('')}`;
   const sib=w.topic?`<div class="gh"><h3>같은 소식, 다른 채널<small>${esc(WTOP[w.topic][0])}</small></h3></div><div class="chips">${WR.filter(x=>x.topic===w.topic).map(x=>`<button class="chip" data-wr="${x.id}" aria-pressed="${x===w}">${WCH[x.ch][0]}</button>`).join('')}</div>`:'';
   const ids=its.map(x=>x.id);
-  m.innerHTML=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="wBack">← 목록</button><span class="small muted">${WCH[w.ch][0]}</span></div><h2 style="margin-top:12px">${esc(w.t)}<small>${WCH[w.ch][1]}</small></h2><p class="desc">${esc(w.sit)}</p>
+  m.innerHTML=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="wBack">← 목록</button><span class="small muted">${WCH[w.ch][0]}</span></div><h2 style="margin-top:12px">${esc(w.t)}<small>${WCH[w.ch][1]}</small></h2><p class="desc">${esc(w.sit)}<br><small class="muted">출처: ${esc(w.src)}</small></p>
    <div class="seg">${[['read','읽고 듣기'],['try','직접 써 보기']].map(([a,l])=>`<button data-wm="${a}" aria-pressed="${WV.mode===a}">${l}</button>`).join('')}</div>`+(WV.mode==='read'?
    `<div class="row"><button class="btn p" data-ll="wr:${w.id}" style="flex:1">${I.play} 듣기 · ${mins(its)}</button><button class="btn" id="wPl" style="flex:1">따라하기</button>${w.ch==='say'?'':'<button class="btn" id="wCp" style="flex:1">글 복사</button>'}</div>${showBar()}${letter()}${vChips(ids)?`<div class="sc">${vChips(ids)}</div>`:''}${fix}${sib}
     <a class="btn k wide" href="${esc(claudeUrl(wrMake(w)))}" target="_blank" rel="noopener">Claude와 내 상황으로 바꿔 쓰기</a>`
@@ -2398,7 +2288,7 @@ R.sec=function(id){
     body=`<button class="btn p wide" data-ll="sec:${id}">${I.play} 스크립트 전체 이어 듣기 · ${mins(flat(partsOf(id)))}</button><p class="desc">"듣기"는 끝까지 이어서 들려주고, "따라하기"는 한 문장씩 따라 말할 시간을 줍니다. 문장을 누르면 거기서부터 따라 하고, 밑줄 친 표현을 누르면 뜻이 나옵니다.</p>`+showBar()+
       sec.scripts.map((s,si)=>({s,si})).sort((a,b)=>cats.indexOf(a.s.cat)-cats.indexOf(b.s.cat)||a.si-b.si).map(({s,si},k,arr)=>{const ids=s.lines.map((l,li)=>`${id}.${s.id}.${li}`);
         const h=s.cat&&(!k||arr[k-1].s.cat!==s.cat)?`<div class="gh"><h3>${esc(s.cat)}</h3></div>`:'';
-        return h+`<div class="sc" data-script data-title="${esc(s.t)}" data-ids='${esc(JSON.stringify(ids))}'><div class="top"><b>${esc(s.t)}<small>${ids.length}문장 · ${mins(ids.map(x=>ITEMS[x]))}</small></b><span class="sb"><button class="btn sm k" data-ll="sc:${id}:${si}">${I.play} 듣기</button><button class="btn sm" data-line="0">따라하기</button></span></div>
+        return h+`<div class="sc" data-script data-title="${esc(s.t)}" data-ids='${esc(JSON.stringify(ids))}'><div class="top"><b>${esc(s.t)}<small>${ids.length}문장 · ${mins(ids.map(x=>ITEMS[x]))}${s.src?`<br>출처: ${esc(s.src)}`:''}</small></b><span class="sb"><button class="btn sm k" data-ll="sc:${id}:${si}">${I.play} 듣기</button><button class="btn sm" data-line="0">따라하기</button></span></div>
           <ol>${ids.map((iid,li)=>`<li class="${ITEMS[iid].q?'q':''}" data-line="${li}" data-id="${esc(iid)}"><p class="en">${ITEMS[iid].q?'<span class="qb">Q</span>':''}${hlv(ITEMS[iid])}</p><p class="kr">${esc(ITEMS[iid].kr)}</p></li>`).join('')}</ol>${vChips(ids)}</div>`}).join('');
   }else{
     body=flashHtml(id);
@@ -2534,7 +2424,7 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-const BUILD='2026-12-23 발표·글쓰기';
+const BUILD='2026-12-23 내 기록으로 다시 씀';
 /* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;

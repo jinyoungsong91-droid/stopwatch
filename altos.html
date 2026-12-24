@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
 <style>
 :root{--bg:#fff;--ink:#14110f;--ink2:#5b554f;--ink3:#8f8881;--line:#ebe7e2;--tint:#f6f3ef;--acc:#e8462a;--accs:#fdeee9;--ok:#1f7a4d;--oks:#e7f4ec;--mark:#fff1c2;
  --en:"Source Serif 4",Georgia,serif;--kr:"Noto Sans KR",system-ui,sans-serif}
@@ -31,11 +31,11 @@ h1{font:900 20px/1.2 var(--kr);margin:0;letter-spacing:-.02em}
 h1 span{color:var(--acc)}
 .hs{display:flex;gap:14px;font-size:12px;color:var(--ink3);text-align:center}
 .hs b{display:block;font:700 18px/1.1 var(--kr);color:var(--ink)}
-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 8px}
-nav div{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}
-nav div::-webkit-scrollbar{display:none}
-nav button{flex:none;border:0;background:none;padding:12px 10px 10px;font-weight:700;font-size:15px;color:var(--ink3);border-bottom:3px solid transparent;min-height:46px;cursor:pointer}
-nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+header+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 8px}
+header+nav div{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}
+header+nav div::-webkit-scrollbar{display:none}
+header+nav button{flex:none;border:0;background:none;padding:12px 10px 10px;font-weight:700;font-size:15px;color:var(--ink3);border-bottom:3px solid transparent;min-height:46px;cursor:pointer}
+header+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 h2{font:900 26px/1.2 var(--kr);margin:22px 0 2px;letter-spacing:-.02em}
 h2 small{display:block;font:600 15px/1.3 var(--en);color:var(--ink3);letter-spacing:0;margin-top:4px}
 .desc{color:var(--ink2);margin:6px 0 14px;font-size:15px}
@@ -204,6 +204,36 @@ body.playing main,body.playing #main{padding-bottom:380px}
 .ok-l{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.ok-l input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);flex:none}
 .wr textarea.tall{min-height:220px;line-height:1.6}
 a.btn{text-decoration:none;text-align:center}
+/* 아래 메뉴 */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+#dock button{flex:1;max-width:140px;border:0;background:none;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--ink3);cursor:pointer;padding:0}
+#dock svg{width:23px;height:23px}#dock [aria-current=page]{color:var(--acc)}
+body.playing #dock{visibility:hidden}
+header+nav button[hidden]{display:none}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+/* 오늘의 이야기 */
+.next{background:var(--tint);border-radius:20px;padding:22px 20px 20px;margin:16px 0 0}
+.next>small{font-size:13px;font-weight:700;color:var(--acc)}.next h2{margin:4px 0 14px;font-size:24px}
+.next .en{font-size:21px;line-height:1.5;text-wrap:pretty}.next .kr{margin:8px 0 18px}
+.goal{display:flex;align-items:center;gap:8px;margin:14px 0 0}.goal b{font:900 26px/1 var(--kr)}.goal span{font-size:14px;color:var(--ink2);white-space:nowrap}.goal .bar{flex:1}
+.fold{border-top:1px solid var(--line)}.folds{margin-top:26px;border-bottom:1px solid var(--line)}
+.fold summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:15px 34px 15px 2px;cursor:pointer;position:relative}.fold summary::-webkit-details-marker{display:none}
+.fold summary b{font:900 18px/1.4 var(--kr)}.fold summary small{font-size:13px;color:var(--ink3)}
+.fold summary::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}.fold[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+/* 끊어 읽기 */
+.sco b{font-weight:700;border-bottom:1.5px solid var(--ink3)}
+.sco .br{display:inline-block;width:2px;height:.95em;border-radius:2px;background:var(--acc);vertical-align:-.1em;margin:0 3px}
+.sco .en{line-height:1.75}
+.lens{display:grid;gap:10px}.lens button{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;text-align:left;cursor:pointer}
+.lens b{font:900 15px/1 var(--kr);color:var(--acc)}.lens .en{display:block;font-size:18px;margin:6px 0 4px}.lens small{font-size:14px;color:var(--ink2)}
+.hide-en .lens .en{display:none}.hide-kr .lens small{display:none}
+@media (min-width:640px){.lens{grid-template-columns:1fr 1fr}}
+/* 선과 색을 줄이고 여백으로 나눈다. 빨강은 지금 누를 것 하나에만 */
+.gh{border-bottom:0;padding-bottom:0;margin:34px 0 10px}.gh h3{font-size:19px}.gh h3 small{font:400 13px/1.4 var(--kr)}
+.ll{border:0;border-radius:0;overflow:visible;margin:0}.ll button{padding:13px 0;min-height:64px}
+.ll i{background:var(--tint);color:var(--ink)}.ll button.dn i{background:var(--oks);color:var(--ok)}
+.tiles{margin:0}.tile{border-color:transparent;background:var(--tint)}.tile.qt{min-height:70px;justify-content:center;gap:2px}
+.tile span{font-family:var(--kr)}.goal{margin:18px 0 0}.goal b{font-size:22px}
 </style>
 </head>
 <body>
@@ -216,6 +246,7 @@ a.btn{text-decoration:none;text-align:center}
 <div class="install" id="install" hidden><div id="installMsg"></div><div id="installAct" class="row"></div></div>
 <main id="main"></main>
 </div>
+<nav id="dock" aria-label="큰 메뉴"></nav>
 <div class="player" id="player" hidden>
  <div class="pin">
   <div class="pl-top"><span><span class="pl-st" id="plSt">준비</span> · <span id="plPos">1/1</span></span><button class="x2" id="plClose" aria-label="플레이어 닫기">✕</button></div>
@@ -1554,6 +1585,66 @@ const VITEMS=VOC.flatMap((g,gi)=>g.items.map(v=>({id:'v.'+v[0],en:v[1],re:v[2],k
 const SITEMS=SIMS.flatMap(s=>s.turns.flatMap((t,i)=>[
  {id:`sim.${s.id}.${i}.q`,en:t[0],kr:t[1],tip:'',sec:'sim',q:true},{id:`sim.${s.id}.${i}.a`,en:t[3],kr:t[4],tip:'',sec:'sim'},{id:`sim.${s.id}.${i}.b`,en:t[5],kr:t[6],tip:'',sec:'sim'}]));
 
+/* ================= 말하기 전달: 끊어 읽기, 짧은 버전, 후속 질문 =================
+   say: 대본과 글자가 같아야 한다. |는 쉬는 곳, *단어*는 힘을 주는 곳(이 구분은 연습용 제안이다)
+   one: 10초, half: 30초, q: 대본에 이미 있는 사실로만 답한다. mine: 기록에 답이 없어 직접 채우는 질문 */
+const DL={
+s5:{one:["I started as a marketing intern in 2017, and now I lead corporate learning at the same company.","2017년에 마케팅 인턴으로 시작했고, 지금은 같은 회사에서 기업교육을 맡고 있습니다."],
+ half:[["In 2017, I was a marketing intern, stuck for days on one blog post.","2017년에 저는 블로그 글 하나를 며칠째 붙잡고 있던 마케팅 인턴이었습니다."],["Five role changes and three markets later, I lead the corporate learning team at the same company.","역할이 다섯 번, 시장이 세 번 바뀐 지금, 같은 회사에서 기업교육팀을 맡고 있습니다."],["What I like to talk about is how two companies can work together for a long time.","제가 나누고 싶은 이야기는 회사와 회사가 오래 일하는 방식입니다."]],
+ q:[["What did the three markets have in common?","세 시장에 공통점이 있었나요?","The work was similar. I had to build a team, find the people, and redraw how we worked.","일이 비슷했어요. 팀을 만들고, 사람을 찾고, 일하는 방식을 다시 그려야 했습니다."],["What's different about corporate learning now?","지금 기업교육은 무엇이 달라졌나요?","We used to wait for inquiries. Now we go out and meet clients first.","예전엔 문의를 기다렸어요. 지금은 먼저 찾아가 고객을 만납니다."]],
+ mine:["Which of the three was the hardest?","셋 중 어디가 가장 어려웠나요?","The hardest one was ___, because ___."],
+ say:["In *2017*, | I was a marketing *intern*, | stuck for *days* | on a single *blog* post.","*Today*, | I *lead* the corporate learning team | at the *same* company.","In between, | my role changed *five* times, | and I took on *three* markets, | one after *another*.","*Adult* learners, | *teenagers* and their parents, | and now *companies*.","All three were *similar* work. | Build a new *team*, | find the *people*, | and *redraw* how we work | from *scratch*.","When I took on corporate learning *again*, | we stopped *waiting* for inquiries | and went out to meet clients *first*.","How two companies can work *together* | for a *long* time. | *That's* what I like to talk about."]},
+s1:{one:["My first mentor taught me to ask, and now I tell my own team to ask me anytime.","첫 사수가 저에게 묻는 법을 알려 줬고, 지금은 제가 팀에 언제든 물어보라고 말합니다."],
+ half:[["In my first week as an intern, I was stuck on one blog post for days.","인턴 첫 주에 블로그 글 하나에 며칠을 막혀 있었습니다."],["I didn't ask, because my mentor looked busy.","사수가 바빠 보여서 묻지 않았어요."],["My mentor said: I get paid more than you because this is part of my job.","사수가 말했습니다. 제가 월급을 더 받는 건, 그걸 하라고 받는 겁니다."],["Now I tell everyone on day one: even if I look busy, ask me anytime.","이제는 제가 첫날 모두에게 말합니다. 바빠 보여도 언제든 물어보세요."]],
+ q:[["Why didn't you just ask?","왜 그냥 묻지 않았어요?","I thought I was being considerate. I wasn't good enough yet, and I didn't want to eat into my mentor's time.","배려라고 생각했어요. 아직 역량이 부족한데 사수의 시간까지 갉아먹고 싶지 않았거든요."],["Did anything change after that?","그 뒤로 달라진 게 있었나요?","Yes. I asked right away from that day on. The work got faster, and I learned a lot.","네. 그날부터는 바로 여쭤봤어요. 일이 빨라졌고 많이 배웠습니다."]],
+ mine:["Have you been in touch with that mentor since?","그 뒤로 그 사수와 연락해 보셨어요?","Yes, I wrote to them ___, and ___."],
+ say:["Over the *Chuseok* holiday, | one *sentence* | from my first week at work | came *back* to me.","I was an *intern*. | I'd *never* even used social media, | and I had to write a *blog* post.","I *struggled* with that one post | for *days*.","I kept *thinking*: | I'm not good enough *yet*, | so I shouldn't eat into my *mentor's* time | as well.","I *believed* | that *not* asking | was being *considerate*.","Then my mentor took me *aside* | and asked *why* | I hadn't *said* anything.","You looked *busy*, | I said, | so I *couldn't* ask.","My mentor said, | very *calmly*: | I get paid *more* than you | because *this* | is part of my *job*.","No *anger*. | No *lecture*.","From *that* day on, | I asked right *away*. | The work got *faster*, | and I learned a *lot*.","Now *I'm* the one | in that *seat*. | I only understood how much that *meant* | after I had a team of my *own*.","So on day *one*, | I tell people: | even if I look *busy*, | ask me *anytime*."]},
+s2:{one:["It took me nine years and two months to write my first post, because I wasn't sure one company was enough to talk about.","첫 글을 쓰기까지 9년 2개월이 걸렸어요. 한 회사 이야기로 충분한지 확신이 없었거든요."],
+ half:[["It took me nine years and two months to write my first post on LinkedIn.","링크드인 첫 글을 쓰기까지 9년 2개월이 걸렸습니다."],["I'd only worked at one company, so I wasn't sure I had anything worth sharing.","한 회사만 다녀서, 나눌 만한 게 있는지 확신이 없었어요."],["Then I counted: five role changes, across three markets.","그러다 세어 봤습니다. 역할이 다섯 번 바뀌었고, 시장은 세 개였어요."],["So now I write mostly about where I got stuck.","그래서 지금은 주로 막혔던 이야기를 씁니다."]],
+ q:[["What finally made you start?","결국 시작하게 된 계기는 뭐였어요?","I kept explaining things to new teammates that I'd always taken for granted. If I didn't share them, only I would know.","새 팀원들에게 제가 당연하게 여기던 걸 계속 설명하고 있더라고요. 꺼내지 않으면 저만 알고 지나갈 것들이었어요."],["Why write about where you got stuck?","왜 막혔던 이야기를 쓰세요?","I think those stories are more useful than the ones where everything went well.","모든 게 잘된 이야기보다 그런 이야기가 더 쓸모 있다고 생각해요."]],
+ mine:["Which post got the most response?","어떤 글의 반응이 가장 좋았어요?","The one about ___. People told me ___."],
+ say:["It took me *exactly* | nine *years* and two *months* | to write my *first* post on LinkedIn.","I kept *thinking*: | I've only worked at *one* company. | Do I have anything worth *sharing*?","Reading posts by people who'd been at *several* companies | made me feel that even *more*.","I *assumed* | that what I knew | only worked *inside* this company.","Then, | not long *ago*, | I *counted*.","I joined as a marketing *intern* | in August *2017*. | Since then, | my role has changed *five* times, | across *three* markets.","I hadn't changed *companies*. | But *every* year | I was thrown into something *new*, | as if I'd changed *jobs*.","And when I talked with new *teammates*, | I found myself *explaining* things | I'd taken for *granted*.","If I don't bring those things *out*, | I'll be the *only* one | who ever *knows* them.","So I write mostly about where I got *stuck*, | not what went *well*. | I think *those* stories | are more *useful*.","I'll *share* what I've been through, | and I'd like to *learn* a lot | from *you* too."]},
+t1:{one:["I've been at one company for more than nine years, but it felt like changing jobs every year.","한 회사에 9년 넘게 있었지만, 매년 이직하는 것 같았습니다."],
+ half:[["When you stay at one company, people say you become a frog in a well.","한 회사에 있으면 우물 안 개구리가 된다고들 합니다."],["That used to scare me, until I counted: five role changes and three markets.","저도 그 말이 무서웠는데, 세어 보니 역할이 다섯 번, 시장이 세 번 바뀌었더라고요."],["Every time was my first time, but two things still worked: asking, and using what we sell.","매번 처음이었지만 두 가지는 그대로 쓰였습니다. 묻는 일, 그리고 우리가 파는 것을 써 보는 일이요."]],
+ q:[["What carried over from one market to the next?","시장이 바뀌어도 이어진 건 무엇이었나요?","Two things. Asking right away, and using what we sell, so I can say where people get stuck.","두 가지예요. 바로 묻는 것, 그리고 우리가 파는 걸 직접 써 보는 것이요. 그래야 어디서 막히는지 말할 수 있거든요."],["How did you build the team for teenagers?","청소년 사업 팀은 어떻게 만드셨어요?","I pulled together seven people from inside the company, and we rebuilt a U.S. pilot for Korea.","사내에서 일곱 명을 모았고, 미국에서 파일럿한 사업을 한국에 맞게 다시 만들었어요."]],
+ mine:["Did you ever think about leaving?","떠날 생각을 해 본 적은 없으세요?","There was a time when ___. I stayed because ___."],
+ say:["I joined an *eight*-person company | as a marketing *intern*. | More than nine years *later*, | I'm *still* there.","When you stay at one company for a *long* time, | people *warn* you. | Your *market* value drops. | You become a *frog* in a well.","There was a *time* | when those words scared *me* too.","Then I *counted*. | *Five* role changes, | and *three* different markets.","I started with *adult* learners. | I met customers one-on-*one*, | about *eighteen* hundred times.","Next came *teenagers* | and their *parents*. | We took a program piloted in the *U.S.* | and *rebuilt* it for Korea.","I pulled together *seven* people | from *inside* the company, | and *that* was our team.","Now it's *companies*. | I lead *four* functions | with very different *personalities* | as *one* team.","The *customers* were different, | and so was the way we *sold*. | *Every* time, | it was my *first* time.","But I didn't have to learn *everything* again | from *zero*. | Some things *still* worked | in a new *seat*.","One is *asking*. | In my first week, | I *didn't* ask, | because my mentor looked *busy*.","My mentor *told* me: | I get paid *more* than you | because *this* | is part of my *job*.","The other is *using* what we sell. | After more than six *hundred* lessons, | I can tell clients | where people get *stuck*.","So let me leave you | with a *question*.","*Staying* at one company for a long time, | or growing by *moving*. | Which one taught you *more*?"]},
+s4:{one:["If someone has to ask me how it's going, I should have spoken up first.","누가 저에게 어떻게 되고 있냐고 물어야 한다면, 제가 먼저 말했어야 하는 겁니다."],
+ half:[["When I hear \"How's that going?\", I know something was missing from my report.","\"그거 어떻게 되고 있어요?\"를 들으면 제 보고에 무언가 빠졌다는 걸 압니다."],["I check seven things before I report, and number six is speaking up before I'm asked.","보고 전에 일곱 가지를 짚는데, 여섯 번째가 묻기 전에 먼저 말하기예요."],["It's still the one I miss the most.","지금도 가장 자주 놓치는 글자입니다."],["So I don't ask what we should do. I say which option I recommend.","그래서 어떻게 할지 묻지 않고, 어떤 안을 권하는지 말합니다."]],
+ q:[["What are the seven things?","일곱 가지가 뭐예요?","Think of the reader, give it structure, start with the conclusion, look ahead, bring a proposal, speak up first, and be careful.","고객지향, 구조적 사고, 두괄식, 미래지향, 건의형, 적극성, 그리고 조심성이요."],["How do you get them to stick?","어떻게 몸에 익히셨어요?","Memorizing wasn't enough for me. They stuck once I turned them into sentences I could actually say.","외우는 것만으로는 안 됐어요. 실제로 말할 수 있는 문장으로 바꾸고 나서야 익었습니다."]],
+ mine:["When did you last miss number six?","마지막으로 6번을 놓친 건 언제예요?","Last ___, I ___. I should have told them ___."],
+ say:["*Every* time I hear | \"How's that *going*?\", | I know *one* letter was missing | from my *report*.","For *years*, | I've gone through *seven* letters in my head | before I *report*.","Early in my *career*, | a *senior* colleague shared them with me. | They come from a Korean book on *reporting*.","Think of the *reader*. | Give it *structure*. | Start with the *conclusion*. | Look *ahead*.","Bring a *proposal*. | Speak up *before* you're asked. | And be *careful*, | because that's the *brake*.","That question comes | when I miss number *six*, | speaking up *first*.","Number *six* | is *still* the one | I miss the *most*.","*Memorizing* them wasn't enough. | They only *stuck* | once I turned them into *sentences*.","*Not* \"What should we do?\" | but \"Of the two options, | I recommend *A*.\"","*Now* we use them | to onboard *new* people on the team."]},
+s3:{one:["I've taken more than six hundred of the lessons I sell, so I can tell you where people get stuck.","제가 파는 수업을 600번 넘게 들어서, 어디서 막히는지 말씀드릴 수 있어요."],
+ half:[["I've taken more than six hundred lessons on the service I sell.","제가 파는 서비스에서 수업을 600번 넘게 들었습니다."],["I think the person selling it should try it first.","파는 사람이 먼저 써 봐야 한다고 생각해요."],["That's why I can talk about where people get stuck, not just what's good.","그래서 좋은 점만이 아니라 어디서 막히는지 말할 수 있습니다."]],
+ q:[["How did it start?","어떻게 시작하게 됐어요?","I ran orientations for new customers, so I had to work out how to use it from their side.","신규 고객 오리엔테이션을 맡아서, 고객 입장에서 활용하는 방법을 고민해야 했어요."],["How does that help your clients?","그게 고객사에는 어떻게 도움이 되나요?","When I talk with people who run training, I can be honest about where learners get stuck.","교육 담당자분들과 이야기할 때, 학습자가 어디서 막히는지 솔직하게 말씀드릴 수 있어요."]],
+ mine:["So where do people get stuck?","그래서 사람들은 어디서 막히나요?","Most people get stuck when ___. What helped me was ___."],
+ say:["I've taken more than six *hundred* one-on-one lessons | on *Ringle*. | That's the service I *sell*.","At one *webinar*, | I was introduced as the person on the team | with the *most* lessons.","The reason is *simple*. | I think the person *selling* something | should *try* it first.","Early *on*, | I ran *orientations* for new customers, | so I had to work out how to *use* it | from *their* side.","*Today*, | this experience helps me *most* | when I talk with people | who run *training*.","I can talk about where people get *stuck*, | not *just* | what's *good* about it."]},
+s6:{one:["My desk is in Seoul, but I've run three field trips to the U.S.","제 책상은 서울에 있지만, 미국 출장을 세 번 운영했습니다."],
+ half:[["My desk is in Seoul, but over three years I ran three field trips to the U.S.","제 책상은 서울에 있지만, 3년 동안 미국 출장을 세 번 운영했습니다."],["I learned that the trip is won before the flight.","승부는 비행기를 타기 전에 난다는 걸 배웠어요."],["We spent our time there on people, and some came back years later as partners and customers.","현지 시간은 사람에게 썼고, 몇 년 뒤 파트너와 고객으로 돌아온 분들이 있습니다."]],
+ q:[["How did you make each trip pay for itself?","어떻게 출장마다 비용 이상의 결과를 내셨어요?","We did the logistics before the flight. Time on the ground is expensive, so we spent it on people.","준비는 비행기를 타기 전에 끝냈어요. 현지 시간은 비싸니까 사람에게 썼습니다."],["What came out of those trips?","그 출장에서 무엇이 남았나요?","People we met came back years later as speakers, partners, and customers. That's why I call it a deposit.","만났던 분들이 몇 년 뒤 연사, 파트너, 고객으로 돌아왔어요. 그래서 적금이라고 부릅니다."]],
+ mine:["What went wrong on the first trip?","첫 출장에서 잘 안 된 건 뭐였어요?","On the first trip, ___ went wrong. The next time, I ___."],
+ say:["I've set up a *Boston* office, | hosted *meetups* in San Mateo, | and put up a *thousand* posters at Harvard. | My desk is in *Seoul*.","Over three *years*, | I ran *three* field trips | to the *U.S.* for Ringle.","A *month* in San Francisco, | two *weeks* back in the Bay Area the next year, | then *three* weeks in Boston.","*Not* as a traveler. | As the person *responsible* | for making each trip *pay* for itself.","Here's what I *learned*. | The trip is *won* | *before* the flight.","Time on the ground is too *expensive* | to spend on *logistics*. | We spent it on *people*.","People I met at those *meetups* | came *back* years later | as *speakers*, | *partners*, | and *customers*.","A field trip is not an *event*. | It's a *deposit*."]},
+t2:{one:["The question I hear most about AI isn't technical. It's whether our jobs are going away.","AI를 두고 가장 많이 듣는 질문은 기술이 아니라, 우리 일이 없어지느냐는 겁니다."],
+ half:[["The questions I hear most about AI aren't technical.","AI를 두고 가장 많이 듣는 질문은 기술 질문이 아닙니다."],["People ask if their job is going away. We say the unit of work changes.","사람들은 자기 일이 없어지는지 물어요. 저희는 일의 단위가 바뀐다고 답합니다."],["Start with the boring work, and let a person press the send button.","지겨운 일부터 시작하고, 발송 버튼은 사람이 누르게 하세요."],["Bringing it in is easy. Making it stick is hard.","도입은 쉽고 정착은 어렵습니다."]],
+ q:[["What did you hand over first?","가장 먼저 맡긴 일은 뭐였어요?","Meeting notes and sorting leads. They repeat, they follow rules, and we can fix them if something goes wrong.","미팅 정리와 리드 분류요. 반복되고, 규칙이 있고, 틀려도 고칠 수 있는 일이거든요."],["What if the AI gets a number wrong?","AI가 숫자를 틀리면 어떻게 하세요?","A person checks every number before it goes out, and a person presses send.","나가기 전에 사람이 모든 숫자를 확인하고, 발송도 사람이 합니다."]],
+ mine:["What's one thing that didn't stick?","정착하지 못한 건 뭐가 있었나요?","We tried ___, but people stopped using it because ___."],
+ say:["*This* year, | I'm helping bring *AI* | into our *whole* company.","The questions I heard *most* | weren't *technical* questions.","The most *honest* one was this: | \"So, | is my *job* going away?\"","Our *answer* was | that the job *doesn't* go away. | The *unit* of work changes.","If two hours of sorting leads *disappear*, | those two hours | go to *meeting* clients.","The *next* one: | \"How far can I *trust* it?\"","A *person* checks every number | and every *fact*. | And a person *always* | presses the *send* button.","*Then*: | \"What should I hand over *first*?\"","Start with work that *repeats*, | follows *rules*, | and can be *fixed* if it goes wrong. | Not the *fancy* work. | The *boring* work.","And *finally*: | \"What if this is just a *trend*?\" | I *don't* know.","But a team that can answer clients *faster* | and more *accurately* | has no *reason* | to slow *down* again.","Bringing it in is *easy*. | Making it *stick* | is *hard*. | We're *still* right in the middle of that.","Which question comes up *most* | in *your* company?"]},
+t3:{one:["We're four functions working as one team, and we don't just wait for clients to call.","저희는 네 파트가 한 팀으로 일하고, 고객의 연락을 기다리고만 있지 않습니다."],
+ half:[["Our team has four functions: marketing, sales development, sales, and customer success.","저희 팀은 마케팅, SDR, AE, CSM 네 파트입니다."],["We used to wait for inquiries. Now we also go to companies first.","예전에는 문의를 기다렸어요. 지금은 먼저 찾아가기도 합니다."],["In one year, we grew the number of client companies by about sixty percent.","1년 동안 고객사가 약 60% 늘었습니다."]],
+ q:[["What does all-bound mean?","올바운드가 무슨 뜻이에요?","We take good care of the companies that come to us, and we also go directly to the ones likely to need us.","찾아오는 회사를 놓치지 않으면서, 저희가 필요할 만한 회사에는 직접 찾아간다는 뜻이에요."],["What do you spend most of your time on?","시간을 가장 많이 쓰는 일은 뭐예요?","Every company has different conditions, so we look for a structure that works for both sides.","회사마다 조건이 달라서, 양쪽이 남는 구조를 찾는 데 씁니다."]],
+ mine:["What was the hardest part of changing how you work?","일하는 방식을 바꾸면서 가장 어려웠던 건요?","The hardest part was ___. What helped was ___."],
+ say:["Let me *introduce* | the corporate *learning* team | at *Ringle*.","We have *four* functions: | *marketing*, | sales *development*, | *sales*, | and customer *success*.","We *used* to wait | for companies to contact *us*.","*Now* | we also go to them *first*, | while taking good *care* | of the ones who come to *us*.","Inside the *team*, | we call this *all*-bound.","In one *year*, | the number of client companies *grew* | by about *sixty* percent.","Every company has *different* conditions, | so we spend our time finding a *structure* | that works for *both* sides."]},
+s7:{one:["When I moved to corporate clients, I had to let go of speed, but I kept meeting customers in person.","기업 고객으로 옮기면서 속도는 버려야 했지만, 고객을 직접 만나는 습관은 가져왔습니다."],
+ half:[["When I moved from consumers to companies, I had to let go of my sense of speed.","B2C에서 B2B로 옮기면서 속도의 감각을 버려야 했습니다."],["A seed you plant today comes back as a contract six months later.","오늘 심은 씨앗이 여섯 달 뒤에 계약서로 돌아오거든요."],["What I kept was the habit of meeting customers in person.","가져온 것은 고객을 직접 만나는 습관입니다."]],
+ q:[["What was the hardest part at the beginning?","처음에 가장 힘들었던 건 뭐예요?","The silence. For the first three months, it felt like failure.","침묵이요. 처음 석 달은 실패한 것처럼 느껴졌어요."],["What stayed the same?","그대로였던 건 뭐예요?","Meeting customers in person. When you know the person behind the contract, renewal is a different conversation.","고객을 직접 만나는 일이요. 계약서 뒤의 사람을 알면 갱신 대화가 달라져요."]],
+ mine:["How did you get through those three months?","그 석 달을 어떻게 버티셨어요?","I got through it by ___. Then ___."],
+ say:["When I moved from *consumers* | to *companies*, | senior colleagues tried to talk me *out* of it. | They said it was a different *world*.","They were *half* right.","What I had to let *go* of | was my sense of *speed*.","With *consumers*, | you change a pricing page *today* | and see the numbers *tomorrow*.","With *companies*, | a seed you plant *today* | comes back as a contract | six *months* later.","For the first three *months*, | that *silence* felt like failure, | and I got *impatient*.","What I *brought* with me | was the habit of meeting customers | in *person*.","Once you know the *person* | behind the *contract*, | the renewal conversation | is *completely* different.","What did you leave *behind* | when you changed roles, | and what did you *take* with you?"]},
+i120:{one:["I've been at one company since 2017, and I like to talk about how companies can work together for a long time.","2017년부터 한 회사에 있었고, 회사와 회사가 오래 일하는 방식을 이야기하는 걸 좋아합니다."],
+ half:[["I joined Ringle when there were eight of us, and I've taken on three markets since then.","여덟 명이던 링글에 들어와서 지금까지 세 개의 시장을 맡았습니다."],["I've taken more than six hundred of our lessons, so I can tell clients where people get stuck.","저희 수업을 600번 넘게 들어서, 고객에게 어디서 막히는지 말씀드릴 수 있어요."],["When I took over corporate learning again, we stopped waiting and reached out first.","기업교육을 다시 맡으면서는 기다리지 않고 먼저 찾아갔습니다."]],
+ q:[["What changed when you took over?","맡으신 뒤로 무엇이 달라졌나요?","We stopped waiting for inquiries. In my first year, our client base grew by about sixty percent.","문의를 기다리지 않게 됐어요. 첫해에 고객사가 약 60% 늘었습니다."],["Do clients stay with you?","고객사가 계속 함께하나요?","Our renewal rate on the one-on-one program is ninety-four percent. Some of the people who run training there, I've been meeting for years.","1:1 프로그램 재계약률이 94%예요. 교육 담당자분들 중에는 몇 년째 뵙는 분들도 있어요."]],
+ mine:["What do you want to do next?","앞으로 무엇을 하고 싶으세요?","Next year, I'd like to ___, because ___."],
+ say:["I've been at *one* company | since *2017*, | and I've come this *far* | one *step* at a time.","I joined Ringle as a marketing *intern*, | back when there were *eight* of us.","Since *then*, | I've taken on *three* markets in a row: | *adult* learners, | then *teens* and parents, | and now *corporate* clients.","Every move felt like starting *over*, | but each one | *expanded* my circle of competence.","One thing I've *always* believed | is that the people who *sell* a product | should *use* it first.","So I've taken more than six *hundred* | one-on-one lessons *myself*.","*That's* what helps me most with clients, | because I can tell them not just what *works*, | but where people get *stuck*.","When I took over corporate learning *again*, | I *changed* how we work. | Instead of *waiting* for inquiries, | we reached out *first*.","And we spent our time designing deals | where *both* sides come out ahead, | even when every company's conditions are *different*.","In my first *year*, | our client base grew by about *sixty* percent, | and our renewal rate on the one-on-one program | is ninety-*four* percent.","And some of the people who run *training* at those companies, | I've been meeting for *years*.","What I like to *talk* about | is how two companies can work together | for a *long* time. | Altos calls that kind of thinking | get rich *slow*."]}
+};
 
 const CORE = new Set([1,4,8,12,13,14,15,17,19,23,24,25,26,28,29,30,31,33,34,35,38,39,40,41,42,45,46,47,48,50,51,53,54,58,59,60,61,66,70,71,73,77,81,83,90,92,93,95,96,98,103,105,107,108,110,111,112]);
 /* ================= helpers ================= */
@@ -1876,6 +1967,8 @@ const favList=()=>Object.entries(st.fav).filter(([id])=>ITEMS[id]).sort((a,b)=>b
 const LISTS={
   me:['내 소개 전체','업무 자리, 편한 자리, 내 이야기',()=>partsOf('intro')],
   story:['내 이야기만','스토리텔링 대본',()=>partsOf('intro','내 이야기')],
+  short:['내 이야기, 짧게','10초와 30초 버전',()=>TALKS.filter(t=>DL[t.id]).map(t=>({t:t.t,items:[ITEMS[`dl.${t.id}.one`],...dlHalf(t.id)]}))],
+  fq:['이야기 뒤에 나올 질문','질문과 답을 이어서',()=>TALKS.filter(t=>DL[t.id]).map(t=>({t:t.t,items:DL[t.id].q.flatMap((_,i)=>[ITEMS[`dl.${t.id}.q${i}`],ITEMS[`dl.${t.id}.a${i}`]])}))],
   pres:['보고·발표','발표 3개, 보고 4개',()=>partsOf('pres')],
   wrall:['이메일·Slack·LinkedIn','모범 글 전체를 소리로',()=>Object.entries(WCH).map(([k,c])=>({t:c[0],items:WITEMS.filter(x=>wrOf(x.w).ch===k)}))],
   talk:['스몰토크 대화','미팅 앞뒤 가벼운 대화',()=>partsOf('small')],
@@ -1885,8 +1978,8 @@ const LISTS={
   valt:['알토스 표현 노트','다큐에서 배우는 표현과 예문',()=>VOC.map((g,gi)=>({t:g.t.replace('알토스: ',''),items:VITEMS.filter(v=>v.g===gi&&v.alt)})).filter(p=>p.items.length)],
   fav:['내 문장','♡로 담아 둔 문장',()=>[{t:'내 문장',items:favList()}]]};
 const flat=ps=>ps.flatMap(p=>p.items);
-const listenCard=()=>`<div class="gh"><h3>이동 중 듣기<small>Listen on the go</small></h3></div><div class="ll">${Object.entries(LISTS).map(([k,[t,d,f]])=>{const ps=f().filter(p=>p.items.length);if(!ps.length)return '';
-  return `<button data-ll="${k}"><i>${I.play}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span><em>${mins(flat(ps))}</em></button>`}).join('')}</div><p class="small muted">한 번 누르면 끝까지 이어지고, 화면을 꺼도 계속 나오도록 만들었습니다. 이어폰 버튼으로 문장을 앞뒤로 넘길 수 있습니다.</p>`;
+const listenCard=()=>`<details class="fold"><summary><b>이동 중 듣기</b><small>이어폰 끼고 한 번만 누르면 끝까지</small></summary><div class="ll">${Object.entries(LISTS).map(([k,[t,d,f]])=>{const ps=f().filter(p=>p.items.length);if(!ps.length)return '';
+  return `<button data-ll="${k}"><i>${I.play}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span><em>${mins(flat(ps))}</em></button>`}).join('')}</div><p class="small muted">한 번 누르면 끝까지 이어지고, 화면을 꺼도 계속 나오도록 만들었습니다. 이어폰 버튼으로 문장을 앞뒤로 넘길 수 있습니다.</p></details>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ll]');if(!b)return;const k=b.dataset.ll;
   if(LISTS[k])return listenOpen(LISTS[k][2](),k);
   const [kind,id,x]=k.split(':');
@@ -1932,8 +2025,15 @@ const showBar=()=>`<div class="show">보기 <button data-show="both" aria-presse
 const secTab=id=>[id,BIZ.find(s=>s.id===id).name];
 const TABS=[['today','오늘'],['stage','발표 연습'],['write','글쓰기'],['sim','실전'],secTab('intro'),secTab('pres'),['vocab','표현 노트'],['fav','내 문장'],['prep','미팅 전 5분'],...['small','pitch','meet','nego','pers','fix'].map(secTab),['altos','알토스 표현'],['search','찾기'],['log','기록']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-t="${k}">${l}</button>`).join('');
+/* 아래 메뉴 5개가 큰 갈래, 위 탭은 그 갈래 안의 화면만 보여 준다 */
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NAV=[['오늘',['today','prep','log'],'<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>'],['내 이야기',['stage','intro','pres'],'<path d="M5 20V4m0 1c4-2.500 7 2.500 14 0v8.500c-7 2.500-10-2.500-14 0"/>'],['글쓰기',['write','fav'],'<path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/>'],['실전',['sim','small','pitch','meet','nego','pers'],'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'],['표현',['vocab','altos','fix','search'],'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zm0 13a3 3 0 0 1 3-3h10"/>']];
+const navAt={};
+$('#dock').innerHTML=NAV.map(([l,,p],i)=>`<button data-n="${i}">${ic(p)}<span>${l}</span></button>`).join('');
+$$('#dock button').forEach(b=>b.onclick=()=>{const i=+b.dataset.n,ts=NAV[i][1];if(ts.includes(tab)){TK.id=null;SM.id=null;WV.id=null;show(ts[0])}else show(navAt[i]||ts[0])});
+function navMark(t){const i=NAV.findIndex(n=>n[1].includes(t));navAt[i]=t;$$('#dock button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'page':'false'));$$('#tabs button').forEach(b=>b.hidden=!NAV[i][1].includes(b.dataset.t))}
 let tab='today';const V={};
-function show(t){tab=t;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+function show(t){tab=t;navMark(t);$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   const sb=$(`#tabs [data-t="${t}"]`);if(sb)sb.scrollIntoView({inline:'center',block:'nearest'});
   talkQuit();stopSpeak();resetCardBtn();(R[t]||R.sec)(t);applyShow();head();if(L.on&&L.cue[L.i])markNow(L.cue[L.i].it.id,true);window.scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
 $$('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
@@ -2077,6 +2177,16 @@ R.sim=function(){
 };
 
 const dayN=Math.round(new Date(TODAY+'T00:00:00')/864e5);
+/* ================= 짧은 버전, 후속 질문, 끊어 읽기 ================= */
+Object.entries(DL).forEach(([id,d])=>{const add=(k,en,kr,q)=>{const o={id:`dl.${id}.${k}`,en,kr,tip:'',sec:'dl',q:!!q};ITEMS[o.id]=o};
+  add('one',...d.one);d.half.forEach((l,i)=>add('h'+i,...l));d.q.forEach((x,i)=>{add('q'+i,x[0],x[1],1);add('a'+i,x[2],x[3])});add('m',d.mine[0],d.mine[1],1)});
+const dlHalf=id=>DL[id].half.map((_,i)=>ITEMS[`dl.${id}.h${i}`]);
+st.ans=st.ans||{};if(st.prefs.score===undefined)st.prefs.score=true;
+/* 대본의 i번째 문장을 쉬는 곳과 힘주는 곳으로 */
+const score=(id,i,x)=>{const s=DL[id]&&DL[id].say[i];return s?s.split(' | ').map(g=>`<span class="ph">${esc(g).replace(/\*(.+?)\*/g,'<b>$1</b>')}</span>`).join(' <i class="br" aria-hidden="true"></i> '):hl(x.en)};
+/* 다음에 연습할 이야기 한 편. 10초 버전을 바로 읽고 들을 수 있게 */
+const nextHtml=()=>{const t=talkNext(),d=DL[t.id],x=d?{en:d.one[0],kr:d.one[1]}:talkItems(t)[0],r=st.talk[t.id];return `<section class="next"><small>오늘의 이야기</small><h2>${esc(t.t)}</h2><p class="en">${hl(x.en)}</p><p class="kr">${esc(x.kr)}</p><div class="row"><button class="btn p" id="nxGo" style="flex:1">${r?'이어서 연습':'연습하기'}</button><button class="btn" id="nxOne">${I.play} 듣기</button></div></section>`};
+function nextBind(){const t=talkNext();$('#nxGo').onclick=()=>{TK.id=t.id;TK.step='ready';TK.lv=null;show('stage')};$('#nxOne').onclick=()=>playerOpen([DL[t.id]?ITEMS[`dl.${t.id}.one`]:talkItems(t)[0]],t.t)}
 /* ================= 발표 연습: 대본에서 손을 떼는 3단계 ================= */
 const TK={id:null,lv:null,step:'list',t0:0,sec:0,tm:0};
 const talkOf=id=>TALKS.find(t=>t.id===id);
@@ -2089,6 +2199,15 @@ const talkParts=t=>t.parts||[[0,'처음과 지금','one step at a time · eight 
 const LV=[['대본 보고','전체 문장을 보면서 소리 내어 읽습니다'],['첫 단어만','문장마다 앞 단어 세 개만 보고 이어 말합니다'],['큐카드','키워드만 보고 내 말로 이야기합니다. 문장이 대본과 달라도 괜찮습니다']];
 const talkNext=()=>TALKS.slice().sort((a,b)=>{const x=st.talk[a.id],y=st.talk[b.id];return (x?x.last:'')<(y?y.last:'')?-1:(x?x.last:'')>(y?y.last:'')?1:0})[0];
 function talkQuit(){if(TK.tm){clearInterval(TK.tm);TK.tm=0;keepAwake(false);if(TK.step==='run')TK.step='ready'}}
+/* 이야기마다 따라올 질문. 앞의 두 개는 기록에 있는 사실로 답을 붙였고, 마지막 하나는 본인만 답할 수 있어 비워 둔다 */
+const FQ={};
+const fqHtml=t=>`<div id="fq">${DL[t.id].q.map((x,i)=>`<div class="bub"><small>질문 ${i+1}</small><p class="qe">${esc(x[0])}</p><p class="kr" style="margin:0">${esc(x[1])}</p><div class="row" style="margin-top:8px"><button class="ic play" data-play="dl.${t.id}.q${i}">${I.play} 듣기</button>${FQ[t.id+i]?'':`<button class="ic" data-fq="${i}">답 보기</button>`}</div>${FQ[t.id+i]?`<div class="vl"><small>이렇게 답할 수 있습니다</small><p class="en">${esc(x[2])}</p><p class="kr">${esc(x[3])}</p><div class="row" style="margin-top:8px"><button class="ic play" data-play="dl.${t.id}.a${i}">${I.play} 듣기</button></div></div>`:''}</div>`).join('')}
+  <div class="bub me wr"><small>질문 3 · 직접 채우는 답</small><p class="qe">${esc(DL[t.id].mine[0])}</p><p class="kr" style="margin:0 0 8px">${esc(DL[t.id].mine[1])} 쓰신 글과 메일에서 답을 찾지 못해 비워 두었습니다.</p><button class="ic play" data-play="dl.${t.id}.m">${I.play} 듣기</button><label class="f" for="fqA">틀: ${esc(DL[t.id].mine[2])}</label><textarea id="fqA" rows="3" lang="en">${esc(st.ans[t.id]||'')}</textarea><div class="row"><button class="btn p" id="fqS" style="flex:1">저장</button><button class="btn" id="fqC" style="flex:1">Claude에 교정 요청</button></div></div></div>`;
+function fqBind(t){const re=()=>{const v=$('#fqA').value;$('#fq').outerHTML=fqHtml(t);$('#fqA').value=v;fqBind(t);applyShow()};
+  $$('[data-fq]').forEach(b=>b.onclick=()=>{FQ[t.id+b.dataset.fq]=1;re()});
+  const v=()=>$('#fqA').value.trim();
+  $('#fqS').onclick=()=>{if(v())st.ans[t.id]=v();else delete st.ans[t.id];save();toast(v()?'답을 저장했습니다':'답을 비웠습니다')};
+  $('#fqC').onclick=()=>{if(v().length<5){toast('답을 먼저 적어 주세요. 한국어로 적어도 됩니다');return}st.ans[t.id]=v();save();window.open(claudeUrl(`영어 발표 뒤 질문에 답하는 연습 중이야.\n질문: ${DL[t.id].mine[0]}\n내 답: ${v()}\n\n내 답의 사실은 바꾸거나 더하지 말고 말하기 좋은 영어 두 문장으로 고쳐 줘. 1) 고친 답 2) 바꾼 이유(한국어) 3) 이어서 나올 질문 하나`),'_blank','noopener')}}
 const talkAsk=t=>`I'm practicing a short talk in English. Act as a curious but tough audience member (${t.who}).\nTopic: "${t.t}". My key points: ${talkParts(t).map(p=>p[2]).join(' / ')}.\nAsk me one question at a time and wait for my answer. After five questions, tell me in Korean which two answers to improve, with a better English version of each.`;
 R.stage=function(){
   const m=$('#main');
@@ -2096,14 +2215,14 @@ R.stage=function(){
     m.innerHTML=`<h2>발표 연습<small>Off the script, step by step</small></h2><p class="desc">대본 → 첫 단어 → 큐카드 순서로 손을 뗍니다. 한 이야기를 큐카드까지 끝내면 어디서든 꺼낼 수 있습니다.</p>
      <div class="ll">${TALKS.map(t=>{const r=st.talk[t.id];return `<button data-tk="${t.id}" class="${r&&r.lv>=2?'dn':''}"><i>${r?(r.lv>=2?'✓':r.lv+1):I.play}</i><span><b>${esc(t.t)}</b><small>${esc(t.who)} · 목표 ${fmt(talkSec(t))}</small></span><em>${r?`${r.n}회 · ${LV[r.lv][0]}`:'새 이야기'}</em></button>`}).join('')}</div>
      <p class="small muted">내 이야기는 발행한 글, 소개 글, 이력서에서 가져왔고 이야기마다 출처를 적었습니다. 출처에 "초안"이 있으면 아직 발행하지 않은 원고이니 사실을 확인하고 말하세요.</p>`;
-    $$('[data-tk]').forEach(b=>b.onclick=()=>{TK.id=b.dataset.tk;TK.step='ready';TK.lv=null;R.stage();window.scrollTo(0,0)});return}
+    $$('[data-tk]').forEach(b=>b.onclick=()=>{TK.id=b.dataset.tk;TK.step='ready';TK.lv=null;R.stage();applyShow();window.scrollTo(0,0)});return}
   const t=talkOf(TK.id),its=talkItems(t),ps=talkParts(t),goal=talkSec(t),r=st.talk[t.id];
   if(TK.lv===null)TK.lv=r?Math.min(2,r.lv+(r.ok?1:0)):0;
   const top=`<div class="row smt" style="justify-content:space-between"><button class="btn sm" id="tkBack">← 이야기 목록</button><span class="small muted">${esc(t.who)}</span></div><h2 style="margin-top:12px">${esc(t.t)}<small>목표 ${fmt(goal)} · ${talkWords(t)} words</small></h2><p class="small muted" style="margin:0">출처: ${esc(talkSrc(t))}</p>`;
   const cue=(p,i)=>`<div class="tkc"><b>${i+1}. ${esc(p[1])}</b><span>${esc(p[2])}</span></div>`;
   const back=()=>{$('#tkBack').onclick=()=>{talkQuit();TK.id=null;R.stage();applyShow();window.scrollTo(0,0)}};
   if(TK.step==='run'){
-    const body=TK.lv===0?`<ul>${its.map(x=>`<li>${hl(x.en)}</li>`).join('')}</ul>`:TK.lv===1?`<ul>${its.map(x=>`<li>${esc(plain(x.en).split(/\s+/).slice(0,3).join(' '))} <span class="dim">······</span></li>`).join('')}</ul>`:ps.map(cue).join('');
+    const body=TK.lv===0?`<ul class="sco">${its.map((x,i)=>`<li>${st.prefs.score?score(t.id,i,x):hl(x.en)}</li>`).join('')}</ul>`:TK.lv===1?`<ul>${its.map(x=>`<li>${esc(plain(x.en).split(/\s+/).slice(0,3).join(' '))} <span class="dim">······</span></li>`).join('')}</ul>`:ps.map(cue).join('');
     m.innerHTML=`<div class="tkt"><strong id="tkT">0:00</strong><div class="bar"><i id="tkB" style="width:0"></i></div><span class="small muted">${fmt(goal)}</span><button class="btn p sm" id="tkEnd">끝</button></div><div class="tk">${body}</div><button class="btn p wide" id="tkEnd2">다 말했어요</button>`;
     TK.t0=Date.now();keepAwake(true);
     TK.tm=setInterval(()=>{const s=(Date.now()-TK.t0)/1000,e=$('#tkT');if(!e)return;e.textContent=fmt(s);$('#tkB').style.width=Math.min(100,s/goal*100)+'%'},250);
@@ -2115,11 +2234,11 @@ R.stage=function(){
     m.innerHTML=top+`<div class="flash" style="min-height:170px"><div class="q">${fmt(TK.sec)} <span class="muted" style="font-size:15px">/ 목표 ${fmt(goal)}</span></div><div class="meta">${msg}${TK.lv<2?` · 분당 ${w}단어`:''}</div></div>
      <div class="gh"><h3>막힌 부분을 고르세요<small>Tap where you got stuck</small></h3></div>${ps.map((p,i)=>`<label class="ok-l"><input type="checkbox" data-st="${i}"><span><b>${esc(p[1])}</b><br><span class="muted">${esc(p[2])}</span></span></label>`).join('')}
      <button class="btn wide" id="tkFix" style="margin-top:14px">고른 부분만 따라하기</button><button class="btn p wide" id="tkOk">${TK.lv<2?`막힘없이 했어요, 다음 단계(${LV[TK.lv+1][0]})로`:'큐카드로 끝까지 했어요'}</button><button class="btn wide" id="tkRe">같은 단계 다시</button>
-     <div class="gh"><h3>질문까지 연습<small>Handle the Q&A</small></h3></div>${t.s==='pres.t1'||/^s/.test(t.id)||t.id==='i120'?'<button class="btn wide" data-sm2="qa">이 이야기 뒤에 나올 질문 6개</button>':/^r[123]$/.test(t.id)?'<button class="btn wide" data-sm2="ceo">보고 뒤에 나올 질문 6개</button>':''}
+     <div class="gh"><h3>질문까지 연습<small>Handle the Q&A</small></h3></div>${DL[t.id]?fqHtml(t):''}${t.s==='pres.t1'||/^s/.test(t.id)||t.id==='i120'?'<button class="btn wide" data-sm2="qa">이 이야기 뒤에 나올 질문 6개</button>':/^r[123]$/.test(t.id)?'<button class="btn wide" data-sm2="ceo">보고 뒤에 나올 질문 6개</button>':''}
      <div class="row"><a class="btn k" style="flex:1" href="${esc(claudeUrl(talkAsk(t)))}" target="_blank" rel="noopener">Claude에게 질문 받기</a><button class="btn" id="tkCp" style="flex:1">요청문 복사</button></div>`;
     const keep=ok=>{const o=st.talk[t.id]||{n:0,lv:0};if(!TK.saved){o.n++;TK.saved=true;st.days[TODAY]=(st.days[TODAY]||0)+its.length}
       o.last=new Date().toISOString();o.sec=Math.round(TK.sec);if(TK.lv>=o.lv){o.ok=TK.lv===o.lv&&o.ok||ok;o.lv=TK.lv}st.talk[t.id]=o;courseDone('sim');save();head()};
-    keep(false);back();
+    keep(false);back();if(DL[t.id])fqBind(t);
     const go=lv=>{TK.lv=lv;TK.step='ready';R.stage();applyShow();window.scrollTo(0,0)};
     $('#tkOk').onclick=()=>{keep(true);if(TK.lv<2)go(TK.lv+1);else{TK.id=null;R.stage();window.scrollTo(0,0);toast('이 이야기는 이제 꺼내 쓸 수 있습니다')}};
     $('#tkRe').onclick=()=>go(TK.lv);
@@ -2127,9 +2246,12 @@ R.stage=function(){
     $('#tkCp').onclick=()=>copyText(talkAsk(t));const q=$('[data-sm2]');if(q)q.onclick=()=>simOpen(q.dataset.sm2);return}
   m.innerHTML=top+`<div class="seg">${LV.map(([l],i)=>`<button data-lv="${i}" aria-pressed="${TK.lv===i}">${i+1}. ${l}</button>`).join('')}</div><p class="desc">${LV[TK.lv][1]}</p>
    <button class="btn p wide" id="tkGo">시작 (시간이 바로 갑니다)</button><button class="btn wide" data-ll="tk:${t.id}">${I.play} 먼저 듣기 · ${mins(its)}</button><p class="tip" style="margin:0 0 14px">${esc(t.tip)}</p>
+   ${DL[t.id]?`<div class="gh"><h3>길이 고르기<small>Same story, three lengths</small></h3></div><div class="lens"><button data-len="one"><b>10초</b><span class="en">${esc(DL[t.id].one[0])}</span><small>${esc(DL[t.id].one[1])}</small></button><button data-len="half"><b>30초</b><span class="en">${DL[t.id].half.map(l=>esc(l[0])).join(' ')}</span><small>${DL[t.id].half.map(l=>esc(l[1])).join(' ')}</small></button></div>`:''}
    <div class="gh"><h3>이야기의 뼈대<small>The shape of the talk</small></h3></div>${ps.map(cue).join('')}
-   <div class="gh"><h3>전체 대본<small>Full script</small></h3><button class="btn sm" id="tkAll">${I.play} 따라하기</button></div>${showBar()}<div class="letter">${its.map(x=>`<div class="ln" data-id="${x.id}"><p class="en">${hlv(x)}</p><p class="kr">${esc(x.kr)}</p></div>`).join('')}</div>`;
-  back();$$('[data-lv]').forEach(b=>b.onclick=()=>{TK.lv=+b.dataset.lv;R.stage();applyShow()});
+   <div class="gh"><h3>전체 대본<small>Full script</small></h3><button class="btn sm" id="tkAll">${I.play} 따라하기</button></div>${DL[t.id]?`<div class="seg"><button data-sco="1" aria-pressed="${st.prefs.score}">끊어 읽기</button><button data-sco="0" aria-pressed="${!st.prefs.score}">표현 뜻</button></div>${st.prefs.score?'<p class="small muted" style="margin:0 0 8px">빨간 세로줄에서 짧게 쉬고, 굵은 단어에 힘을 줍니다. 영어 말하기 관례에 맞춘 제안이니 편한 대로 바꿔도 됩니다.</p>':''}`:''}${showBar()}<div class="letter sco">${its.map((x,i)=>`<div class="ln" data-id="${x.id}"><p class="en">${st.prefs.score&&DL[t.id]?score(t.id,i,x):hlv(x)}</p><p class="kr">${esc(x.kr)}</p></div>`).join('')}</div>${DL[t.id]?`<div class="gh"><h3>이 이야기 뒤에 나올 질문<small>What they may ask next</small></h3></div>${fqHtml(t)}`:''}`;
+  back();if(DL[t.id])fqBind(t);
+  $$('[data-len]').forEach(b=>b.onclick=()=>playerOpen(b.dataset.len==='one'?[ITEMS[`dl.${t.id}.one`]]:dlHalf(t.id),t.t+' · '+(b.dataset.len==='one'?'10초':'30초')));
+  $$('[data-sco]').forEach(b=>b.onclick=()=>{const y=scrollY;st.prefs.score=b.dataset.sco==='1';save();R.stage();applyShow();window.scrollTo(0,y)});$$('[data-lv]').forEach(b=>b.onclick=()=>{TK.lv=+b.dataset.lv;R.stage();applyShow()});
   $('#tkGo').onclick=()=>{if(P.on)playerStop();if(L.on)listenStop();stopSpeak();TK.step='run';R.stage();window.scrollTo(0,0)};
   $('#tkAll').onclick=()=>playerOpen(its,t.t);
 };
@@ -2259,18 +2381,14 @@ function todaySet(){
 }
 R.today=function(){
   const set=todaySet(), n=st.days[TODAY]||0, goal=30;
-  $('#main').innerHTML=`<div class="hero"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="big">${n}<span style="font-size:16px;font-weight:700;color:#c9c3bc"> / ${goal}회</span></div><p>오늘 따라 말한 횟수 · ${streak()}일 연속</p></div>
-     <button class="btn p" data-go="prep">미팅 전 5분</button></div>
-     <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100,n/goal*100)}%"></i></div></div>
+  $('#main').innerHTML=`${nextHtml()}
+   <div class="goal"><b>${n}</b><span>/ ${goal}회</span><div class="bar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><button class="btn k sm" data-go="prep">미팅 전 5분</button></div>
    ${courseHtml()}
    <div class="gh"><h3>지금 필요한 것<small>What do you need right now?</small></h3></div><div class="tiles">${[['stage','','내 이야기 발표하기','Tell my story'],['pres','','보고하기','Report'],...['mail','slack','li'].map(c=>['write',c,WCH[c][0]+' 쓰기',c==='li'?'Posts, comments, DMs':'Templates to practice'])  ,['write','topic','한 소식, 네 가지로','One story, four ways']].map(([t,c,k,e])=>`<button class="tile qt" data-go="${t}" data-c="${c}"><b>${k}</b><span>${e}</span></button>`).join('')}</div>
-   ${listenCard()}
-   <div class="gh"><h3>주제별 연습<small>Topics</small></h3></div><div class="tiles">${BIZ.map(s=>`<button class="tile" data-go="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.en)}</span><div class="bar"><i style="width:${pct(s.id)}%"></i></div><small>${pct(s.id)}% · ${SECITEMS[s.id].length}문장 · 스크립트 ${s.scripts.length}</small></button>`).join('')}
-     <button class="tile" data-go="altos"><b>알토스 표현</b><span>Altos expressions</span><div class="bar"><i style="width:${pct('altos')}%"></i></div><small>${pct('altos')}% · 표현 ${E.length} · 문장 ${S.length}</small></button></div>
-   ${showBar()}
-   <div class="gh"><h3>오늘의 10문장<small>Today's set</small></h3><button class="btn sm" id="goToday2">${I.play} 전체 따라하기</button></div>
-   ${set.map(card).join('')||'<p class="muted">모든 문장을 익혔습니다.</p>'}`;
-  $('#goToday2').onclick=()=>playerOpen(set,'오늘의 10문장');
+   <div class="folds">${listenCard()}
+   <details class="fold"><summary><b>오늘의 10문장</b><small>익히지 않은 문장에서 날마다 새로</small></summary>${set.length?`<button class="btn wide" id="goToday2">${I.play} 전체 따라하기</button>`:''}${showBar()}${set.map(card).join('')||'<p class="muted">모든 문장을 익혔습니다.</p>'}</details></div>`;
+  nextBind();
+  if($('#goToday2'))$('#goToday2').onclick=()=>playerOpen(set,'오늘의 10문장');
   $$('[data-course]').forEach(b=>b.onclick=()=>courseGo(b.dataset.course));
   $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.c){WV.ch=b.dataset.c;WV.id=null}if(b.dataset.go==='stage')TK.id=null;show(b.dataset.go)});
 };
@@ -2288,12 +2406,12 @@ R.sec=function(id){
     body=`<button class="btn p wide" data-ll="sec:${id}">${I.play} 스크립트 전체 이어 듣기 · ${mins(flat(partsOf(id)))}</button><p class="desc">"듣기"는 끝까지 이어서 들려주고, "따라하기"는 한 문장씩 따라 말할 시간을 줍니다. 문장을 누르면 거기서부터 따라 하고, 밑줄 친 표현을 누르면 뜻이 나옵니다.</p>`+showBar()+
       sec.scripts.map((s,si)=>({s,si})).sort((a,b)=>cats.indexOf(a.s.cat)-cats.indexOf(b.s.cat)||a.si-b.si).map(({s,si},k,arr)=>{const ids=s.lines.map((l,li)=>`${id}.${s.id}.${li}`);
         const h=s.cat&&(!k||arr[k-1].s.cat!==s.cat)?`<div class="gh"><h3>${esc(s.cat)}</h3></div>`:'';
-        return h+`<div class="sc" data-script data-title="${esc(s.t)}" data-ids='${esc(JSON.stringify(ids))}'><div class="top"><b>${esc(s.t)}<small>${ids.length}문장 · ${mins(ids.map(x=>ITEMS[x]))}${s.src?`<br>출처: ${esc(s.src)}`:''}</small></b><span class="sb"><button class="btn sm k" data-ll="sc:${id}:${si}">${I.play} 듣기</button><button class="btn sm" data-line="0">따라하기</button></span></div>
+        return h+`<div class="sc" data-script data-title="${esc(s.t)}" data-ids='${esc(JSON.stringify(ids))}'><div class="top"><b>${esc(s.t)}<small>${ids.length}문장 · ${mins(ids.map(x=>ITEMS[x]))}<br>출처: ${esc(s.src||'상황 예시')}</small></b><span class="sb"><button class="btn sm k" data-ll="sc:${id}:${si}">${I.play} 듣기</button><button class="btn sm" data-line="0">따라하기</button></span></div>
           <ol>${ids.map((iid,li)=>`<li class="${ITEMS[iid].q?'q':''}" data-line="${li}" data-id="${esc(iid)}"><p class="en">${ITEMS[iid].q?'<span class="qb">Q</span>':''}${hlv(ITEMS[iid])}</p><p class="kr">${esc(ITEMS[iid].kr)}</p></li>`).join('')}</ol>${vChips(ids)}</div>`}).join('');
   }else{
     body=flashHtml(id);
   }
-  $('#main').innerHTML=`<h2>${esc(sec.name)}<small>${esc(sec.en)}</small></h2><p class="desc">${esc(sec.desc)}</p>
+  $('#main').innerHTML=`<h2>${esc(sec.name)}<small>${esc(sec.en)}</small></h2><p class="desc">${esc(sec.desc)}${id==='intro'||id==='fix'?'':'. 문장 속 상황과 숫자는 예시이니 실제 값으로 바꿔 쓰세요.'}</p>
     <div class="seg">${[['lines','문장'],...(sec.scripts.length?[['script','스크립트']]:[]),['test','테스트']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>${body}`;
   $$('[data-mode]').forEach(b=>b.onclick=()=>{SV[id]=b.dataset.mode;R.sec(id);applyShow()});
   $$('[data-grp]').forEach(b=>b.onclick=()=>playerOpen(SECITEMS[id].filter(x=>x.g===+b.dataset.grp),sec.groups[+b.dataset.grp].t));
@@ -2424,7 +2542,7 @@ R.log=function(){
   window.addEventListener('appinstalled',()=>{box.hidden=true});
   if(android)setTimeout(()=>{if(!deferred&&box.hidden)showI('<b>홈 화면에 추가하기</b><br>Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>. 이미 설치했다면 홈 화면의 "알토스 영어"를 여세요.')},2500);
 })();
-const BUILD='2026-12-23 내 기록으로 다시 씀';
+const BUILD='2026-12-24 말하기 보강';
 /* 새 버전이 올라오면 앱을 다시 열거나 화면으로 돌아올 때 자동으로 바꾼다 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;
